@@ -1,4 +1,4 @@
-# 시장박사
+# 시장박사 (dr-market)
 
 장 보기 전에 동네 전통시장(길동복조리·둔촌역·암사종합시장)이 마트보다 싼지 알려주는 웹 페이지.
 
@@ -10,6 +10,6 @@
 
 ## 설정 (한 번만)
 1. Settings → Secrets and variables → Actions → **Secrets**: `KAMIS_KEY` = 공공데이터포털 인증키
-2. (선택) 주소를 바꿀 때만 Variables에 `SITE_URL` 설정. 기본값은 https://sinjhya.github.io/baechu-dosa
+2. (선택) 주소를 바꿀 때만 Variables에 `SITE_URL` 설정. 기본값은 https://sinjhya.github.io/dr-market
 3. Settings → Pages → Source: **GitHub Actions**
 4. Actions 탭 → "가격 갱신과 배포" → Run workflow 로 첫 배포

@@ -155,7 +155,7 @@ def build():
     ic = open(os.path.join(HERE, 'ic.js'), encoding='utf-8').read()
     out = (t.replace('/*IC*/', ic).replace('/*DATA*/null', j('data.json')).replace('/*SURVEY*/null', j('survey.json'))
             .replace('/*YEAR*/{}', j('year.json')).replace('/*NEWS*/null', j('news.json'))
-            .replace('%SITE%', (os.environ.get('SITE_URL') or 'https://sinjhya.github.io/baechu-dosa').rstrip('/'))
+            .replace('%SITE%', (os.environ.get('SITE_URL') or 'https://sinjhya.github.io/dr-market').rstrip('/'))
             .replace('<!--ANALYTICS-->', analytics()))
     os.makedirs(os.path.join(HERE, 'site'), exist_ok=True)
     open(os.path.join(HERE, 'site', 'index.html'), 'w', encoding='utf-8').write(out)
