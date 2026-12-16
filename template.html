@@ -388,7 +388,7 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;track('category_select',{category:cat});document.getElementById('v-price').innerHTML=renderPrice()}
 });
 const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
-document.getElementById('shareBtn').addEventListener('click',async()=>{track('share_click',{view:curView});try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('링크를 복사했어요. 카톡에 붙여넣어 보내세요')}catch(e){toast('주소창의 링크를 복사해 주세요')}});
+document.getElementById('shareBtn').addEventListener('click',async()=>{track('share_click',{view:curView});const sl=location.origin+location.pathname+'?ch=share'+(location.hash&&location.hash!=='#msg'?location.hash:'');try{await navigator.clipboard.writeText(sl);toast('링크를 복사했어요. 카톡에 붙여넣어 보내세요')}catch(e){toast('주소창의 링크를 복사해 주세요')}});
 window.addEventListener('hashchange',route);
 route();
 </script>
