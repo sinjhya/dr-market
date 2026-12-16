@@ -82,6 +82,7 @@ main{padding-bottom:110px}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .seas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sea{background:var(--sub);border-radius:14px;padding:12px 10px;border:2px solid transparent}.sea.now{border-color:var(--blue);background:#fff}.sea .sn{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:2px;flex-wrap:wrap}.sea .sn .tag{margin-left:2px;padding:1px 5px;font-size:11px}.sea .sr{font-size:17px;margin-top:6px}.sea .sr b{font-weight:700}.sea .ss{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}
+.fb{margin:44px 0 0;padding:20px;border-radius:18px;background:var(--sub);text-align:center}.fbq{margin:0;font-size:15px;font-weight:600;color:var(--ink)}.fbb{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}.fbb button{font-size:15px;font-weight:600;padding:10px 16px;border-radius:12px;background:#fff;border:1px solid var(--line)}.fbb button:active{background:var(--bluebg);border-color:var(--blue)}.fbb.why button{font-size:14px;font-weight:500;padding:8px 12px}
 .about h3{font-size:17px;margin:28px 0 8px}
 .about li,.about p{font-size:15px;line-height:1.7;color:var(--ink2)}
 .about ol{padding-left:20px;margin:0}
@@ -225,6 +226,7 @@ function renderNews(){
   h+=shelf('시장 가서 사세요',cheap,'cheap');
   h+=shelf('제철이에요',season,'season');
   h+=shelf('이건 마트가 더 싸요',mart,'mart');
+  h+=fb('news','이번 주 시장 소식, 도움 됐나요?');
  }
  return h;
 }
@@ -287,6 +289,14 @@ function seasons(i,y){
   return `<div class="sea${s.now?' now':''}"><div class="sn">${s.n}${s.now?'<span class="tag">지금</span>':''}</div><div class="sr">${lab}</div><div class="ss">${sub}</div></div>`};
  return `<div class="sec"><div class="sech"><h2>계절마다 어디가 쌀까요</h2><span>지난 1년</span></div><p class="herosub" style="margin:0 0 12px;font-size:16px;color:var(--ink);font-weight:600">${esc(i.name)}${i.name.match(/[가-힣]$/)&&((i.name.charCodeAt(i.name.length-1)-0xAC00)%28)?'은':'는'} ${line}</p><div class="seas">${S.map(cell).join('')}</div><p class="note">전통시장(복조리·경동)과 대형마트의 주별 가격 차이를 계절별로 모아, 가운데 값이 5% 넘게 차이 나면 싼 쪽으로 표시했어요. 1년치 기록이라 해마다 달라질 수 있어요.</p></div>`;
 }
+const FB_WHY=['가격이 실제와 달라요','단위가 헷갈려요','정보가 부족해요','보기 어려워요'];
+const fbGet=k=>{try{return localStorage.getItem('fb:'+k)}catch(e){return null}};
+const fbSet=(k,v)=>{try{localStorage.setItem('fb:'+k,v)}catch(e){}};
+function fb(key,q){
+ const done=fbGet(key);
+ if(done)return `<div class="fb"><p class="fbq">${done==='up'?'좋게 봐주셔서 고마워요':'알려주셔서 고마워요. 더 낫게 고칠게요'}</p></div>`;
+ return `<div class="fb" data-fbkey="${esc(key)}"><p class="fbq">${q}</p><div class="fbb"><button type="button" data-vote="up" aria-label="도움 됐어요">👍 도움 됐어요</button><button type="button" data-vote="down" aria-label="아쉬워요">👎 아쉬워요</button></div></div>`;
+}
 function renderItem(id){
  const i=IT[id];if(!i||!i.cur)return '<a class="back" href="#price">‹ 오늘 가격</a><p class="herosub">아직 조사된 가격이 없어요.</p>';
  const v=vsMart(i),y=yr(id),c=chg(i);
@@ -304,6 +314,7 @@ function renderItem(id){
  h+=`<div class="sec ladder"><div class="sech"><h2>어디서 얼마</h2><span>${md(i.cur.to)}까지 · ${esc(i.unit)}</span></div>${rows.map(([n,p,s,me])=>`<div class="row"><div class="l"><div class="nm">${n}${me?'<span class="tag">우리 동네</span>':''}</div>${s?`<div class="un ${s.includes('▼')?'blue':s.includes('▲')?'red':''}">${s}</div>`:''}</div><div class="r"><div class="pr ${p?'':'mute'}" style="${p?'':'font-weight:500;font-size:14px'}">${p?won(p):'—'}</div></div></div>`).join('')}</div>`;
  h+=lineChart(i);
  h+=seasons(i,y);
+ h+=fb('item:'+id,'이 정보, 도움 됐나요?');
  if(false){const cells=y.g.slice(-52).map(([,g])=>`<i class="${g<=-5?'t':g>=5?'m':''}"></i>`).join('');
   h+=`<div class="sec"><div class="sech"><h2>지난 1년, 어디가 쌌나</h2><span>한 칸 = 한 주</span></div><div class="strip">${cells}</div><div class="legend"><span><i style="background:#2f6fed"></i>시장이 쌈 ${y.trad}주</span><span><i style="background:#e8ebf0"></i>비슷 ${y.same}주</span><span><i style="background:#b8c0cc"></i>마트가 쌈 ${y.mart}주</span></div><p class="note">전통시장(복조리·경동)과 대형마트의 주별 가운데 값을 비교해, 5% 넘게 차이 나면 싼 쪽으로 셌어요.</p></div>`}
  return h;
@@ -331,6 +342,12 @@ function route(){
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#item/"]');if(a)track('item_click',{item_id:a.getAttribute('href').slice(6),from:where(a),view:curView,market:mk});
+ const vb=e.target.closest('[data-vote]');if(vb){const box=vb.closest('.fb'),key=box.dataset.fbkey,v=vb.dataset.vote;fbSet(key,v);
+  const [ctx,item]=key.split(':');track('feedback',{vote:v,context:ctx,item_id:item||'',view:curView,market:mk});
+  if(v==='up'){box.innerHTML='<p class="fbq">좋게 봐주셔서 고마워요</p>'}
+  else{box.innerHTML=`<p class="fbq">어떤 점이 아쉬웠나요?</p><div class="fbb why">${FB_WHY.map(w=>`<button type="button" data-why="${w}">${w}</button>`).join('')}</div>`;box.dataset.fbkey=key}
+  return}
+ const wb=e.target.closest('[data-why]');if(wb){const box=wb.closest('.fb'),[ctx,item]=(box.dataset.fbkey||'').split(':');track('feedback_reason',{reason:wb.dataset.why,context:ctx,item_id:item||'',view:curView});box.innerHTML='<p class="fbq">알려주셔서 고마워요. 더 낫게 고칠게요</p>';return}
  const tb=e.target.closest('nav.tabs a');if(tb)track('tab_click',{tab:tb.dataset.tab});
  if(e.target.closest('a[href="#about"]'))track('about_click',{});
  const m=e.target.closest('[data-mk]');if(m){track('market_select',{market:m.dataset.mk});mk=m.dataset.mk;try{localStorage.setItem('mk',mk)}catch(_){}document.getElementById('v-news').innerHTML=renderNews();return}
