@@ -164,6 +164,12 @@ def build():
             .replace("/*CHAT*/''", json.dumps(cfg().get('chat', ''))))
     os.makedirs(os.path.join(HERE, 'site'), exist_ok=True)
     open(os.path.join(HERE, 'site', 'index.html'), 'w', encoding='utf-8').write(out)
+    import seo
+    c = cfg(); c['site'] = (os.environ.get('SITE_URL') or 'https://sinjhya.github.io/dr-market').rstrip('/')
+    c['_analytics'] = analytics().replace('send_page_view:false', 'send_page_view:true')
+    ld = lambda f: json.load(open(os.path.join(HERE, 'data', f)))
+    n = seo.build_static(HERE, os.path.join(HERE, 'site'), ld('data.json'), ld('year.json'), ld('news.json'), c)
+    print(f'static pages: {n}')
     print('built site/index.html')
 
 if __name__ == '__main__':

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['template.html', 'ic.js', 'data/**', 'pipeline.py', 'kamis.py', 'static/**', '.github/workflows/**']
+    paths: ['template.html', 'ic.js', 'data/**', 'pipeline.py', 'seo.py', 'kamis.py', 'static/**', '.github/workflows/**']
 
 permissions:
   contents: write
