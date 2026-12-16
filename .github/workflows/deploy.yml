@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['template.html', 'ic.js', 'data/survey.json', 'pipeline.py', 'static/**']
+    paths: ['template.html', 'ic.js', 'data/**', 'pipeline.py', 'kamis.py', 'static/**', '.github/workflows/**']
 
 permissions:
   contents: write
@@ -23,26 +23,28 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      ANALYTICS_SNIPPET: ${{ vars.ANALYTICS_SNIPPET }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: aT 가격 받기와 빌드
+      - name: aT 서버 연결 확인
         if: github.event_name != 'push'
+        run: curl -s -o /dev/null -w "HTTP %{http_code}, %{time_total}s\n" --max-time 20 "https://apis.data.go.kr/B552845/perDay/price" || echo "aT 서버에 연결하지 못함"
+      - name: aT 가격 받기
+        id: collect
+        if: github.event_name != 'push'
+        continue-on-error: true
         env:
           KAMIS_KEY: ${{ secrets.KAMIS_KEY }}
-          SITE_URL: ${{ vars.SITE_URL }}
-          ANALYTICS_SNIPPET: ${{ vars.ANALYTICS_SNIPPET }}
         run: python -u pipeline.py "$(TZ=Asia/Seoul date +%Y%m%d)"
-      - name: 빌드만 (화면 수정 때)
-        if: github.event_name == 'push'
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          ANALYTICS_SNIPPET: ${{ vars.ANALYTICS_SNIPPET }}
+      - name: 페이지 빌드 (저장된 데이터로)
         run: python -u pipeline.py build
       - name: 받은 데이터 저장
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.collect.outcome == 'success'
         run: |
           git config user.name "baechu-bot"
           git config user.email "baechu-bot@users.noreply.github.com"
@@ -50,7 +52,7 @@ jobs:
           git diff --cached --quiet || git commit -m "가격 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
           git push
       - name: 정적 파일 복사
-        run: cp -r static/. site/ 2>/dev/null || true
+        run: cp -r static/. site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

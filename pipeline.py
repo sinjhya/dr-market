@@ -32,7 +32,8 @@ def fetch(c, i, d1, d2):
     for t in range(5):
         try: return get(c, i, d1, d2, {'cond[se_cd::EQ]':'01','cond[sgg_cd::EQ]':'1101'})
         except Exception as ex:
-            print('  retry', ex, flush=True); time.sleep(5)
+            print('  retry', type(ex).__name__, str(ex)[:200], flush=True); time.sleep(5)
+            if t >= 2 and 'timed out' in str(ex): break
     raise RuntimeError('fetch failed')
 
 def main():
