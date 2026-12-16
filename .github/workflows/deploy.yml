@@ -25,7 +25,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      SITE_URL: ${{ vars.SITE_URL }}
       ANALYTICS_SNIPPET: ${{ vars.ANALYTICS_SNIPPET }}
     steps:
       - uses: actions/checkout@v4
