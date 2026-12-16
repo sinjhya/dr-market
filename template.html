@@ -101,7 +101,7 @@ footer a{text-decoration:underline}
 <body>
 <header><div class="wrap">
 <a class="logo" href="#news"><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-5 2-8 7-7 13 2-4 4-6 7-6s5 2 7 6c1-6-2-11-7-13z" fill="#fff"/><path d="M12 5v15" stroke="#2f6fed" stroke-width="2"/></svg></i>시장박사</a>
-<button class="share" id="shareBtn" type="button">링크 복사</button>
+<button class="share" id="shareBtn" type="button">이웃에게 알리기</button>
 </div></header>
 
 <main><div class="wrap">
@@ -388,7 +388,10 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;track('category_select',{category:cat});document.getElementById('v-price').innerHTML=renderPrice()}
 });
 const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
-document.getElementById('shareBtn').addEventListener('click',async()=>{track('share_click',{view:curView});const sl=location.origin+location.pathname+'?ch=share'+(location.hash&&location.hash!=='#msg'?location.hash:'');try{await navigator.clipboard.writeText(sl);toast('링크를 복사했어요. 카톡에 붙여넣어 보내세요')}catch(e){toast('주소창의 링크를 복사해 주세요')}});
+document.getElementById('shareBtn').addEventListener('click',async()=>{const sl=location.origin+location.pathname+'?ch=share'+(location.hash&&location.hash!=='#msg'?location.hash:'');
+ const it=location.hash.startsWith('#item/')&&IT[location.hash.slice(6)];const txt=it?`${it.name}, 이번 주 시장이 싼지 마트가 싼지 시장박사에서 봐봐`:'장 보기 전에 이번 주 시장에서 뭐가 싼지 시장박사에서 봐봐';
+ if(navigator.share){try{await navigator.share({title:'시장박사',text:txt,url:sl});track('share_click',{view:curView,method:'share_sheet'})}catch(e){}return}
+ track('share_click',{view:curView,method:'copy'});try{await navigator.clipboard.writeText(txt+'\n'+sl);toast('복사했어요. 카톡에 붙여넣어 이웃에게 알려주세요')}catch(e){toast('주소창의 링크를 복사해 주세요')}});
 window.addEventListener('hashchange',route);
 route();
 </script>
