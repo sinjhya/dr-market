@@ -33,7 +33,9 @@ jobs:
           python-version: '3.12'
       - name: aT 서버 연결 확인
         if: github.event_name != 'push'
-        run: curl -s -o /dev/null -w "HTTP %{http_code}, %{time_total}s\n" --max-time 20 "https://apis.data.go.kr/B552845/perDay/price" || echo "aT 서버에 연결하지 못함"
+        run: |
+          r=$(curl -s -o /dev/null -w "HTTP %{http_code}, %{time_total}s" --max-time 20 "https://apis.data.go.kr/B552845/perDay/price" || echo "연결 실패")
+          echo "::notice title=aT 연결::$r"
       - name: aT 가격 받기
         id: collect
         if: github.event_name != 'push'
