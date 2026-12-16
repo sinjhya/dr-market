@@ -1,4 +1,5 @@
 name: 가격 갱신과 배포
+# 시장박사 (dr-market)
 
 on:
   schedule:
