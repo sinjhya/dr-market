@@ -108,6 +108,7 @@ footer a{text-decoration:underline}
 <section class="view" id="v-news" aria-label="시장 소식"></section>
 <section class="view" id="v-price" aria-label="오늘 가격"></section>
 <section class="view" id="v-item" aria-label="품목 상세"></section>
+<section class="view" id="v-msg" aria-label="소식 메시지"></section>
 <section class="view about" id="v-about" aria-label="조사 방법">
 <a class="back" href="#news">‹ 돌아가기</a>
 <h1 class="title">이렇게 조사하고 비교해요</h1>
@@ -304,6 +305,27 @@ function sub(where){
  if(!CHAT)return '';
  return `<div class="sub"><div><b>시장 소식, 카톡으로 받아보세요</b><small>장 보기 전에 시장박사가 먼저 알려드려요</small></div><a class="subbtn" href="${esc(CHAT)}" target="_blank" rel="noopener" data-sub="${where}">알림 받기</a></div>`;
 }
+function buildMsg(){
+ const d=ymd(D.end),tag=`alarm-${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+ const L=[`🥬 시장박사 오늘의 시장 소식 (${d.getMonth()+1}/${d.getDate()} 조사)`,'길동복조리시장 기준이에요',''];
+ const cheap=ALL.filter(i=>{const v=vsMart(i);return v&&v.pct<=-5}).sort((a,b)=>(W[b.id]||0)-(W[a.id]||0)).slice(0,3);
+ if(cheap.length){L.push('👍 시장 가서 사세요');cheap.forEach(i=>{const v=vsMart(i),s=YS[i.id];L.push(`· ${i.name} ${i.unit} ${won(v.p)} (마트보다 ${num(r10(v.d))}원 싸요)${chg(i)!==null&&chg(i)<=-15?`, 지난주보다 ${Math.round(-chg(i))}% 내렸어요`:s&&s.streak>=4?` → ${s.streak}주째 시장이 더 싸요`:''}`)});L.push('')}
+ const used=new Set(cheap.map(i=>i.id)),down=[];
+ ((NJ&&NJ.auto)||[]).forEach(f=>{const i=IT[f.id];if(!i||!i.cur||used.has(f.id))return;used.add(f.id);
+  if(f.t==='drop')down.push(`· ${i.name} ${i.unit} ${won(price(i))}, 지난주보다 ${f.pct}% 내렸어요`);
+  else if(f.t==='low')down.push(`· ${i.name} ${i.unit} ${won(price(i))}, 최근 6개월 중 제일 싸요`);
+  else if(f.t==='streak')down.push(`· ${i.name} ${i.unit} ${won(price(i))}, ${f.n}주째 시장이 더 싸요`)});
+ if(down.length){L.push('📉 눈여겨볼 소식');L.push(...down.slice(0,3));L.push('')}
+ L.push('📲 품목별 가격은 여기서',`👉 ${location.origin}${location.pathname}?ch=${tag}`,'','오늘 시장에서 싸게 산 게 있으면 여기 제보해 주세요 😊');
+ return {text:L.join('\n'),tag};
+}
+function renderMsg(){
+ const m=buildMsg();
+ return `<h1 class="title">오늘 소식 메시지</h1><p class="date" style="margin-top:4px">${md(D.end)} 조사 데이터로 만들었어요 · 꼬리표 ${m.tag}</p>
+ <pre id="msgtext" style="white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.6;background:var(--sub);border-radius:18px;padding:18px;margin:20px 0 0">${esc(m.text)}</pre>
+ <button class="btn" type="button" id="copyMsg" style="width:100%;margin-top:16px;padding:14px;font-size:16px">메시지 복사하기</button>
+ <p class="note">복사한 뒤 카톡 '시장박사 소식방'에 붙여넣어 보내세요. 조사일이 어제와 같으면 aT가 아직 새 가격을 올리지 않은 거예요.</p>`;
+}
 function renderItem(id){
  const i=IT[id];if(!i||!i.cur)return '<a class="back" href="#price">‹ 오늘 가격</a><p class="herosub">아직 조사된 가격이 없어요.</p>';
  const v=vsMart(i),y=yr(id),c=chg(i);
@@ -336,11 +358,12 @@ window.addEventListener('scroll',()=>{const h=document.documentElement;const pct
 document.addEventListener('scroll',e=>{const s=e.target;if(!(s instanceof Element)||!s.classList.contains('shelf'))return;const h=s.closest('.sec')?.querySelector('h2')?.textContent||'';const k=curView+h;if(s.scrollLeft>40&&!seenShelf[k]){seenShelf[k]=1;track('shelf_scroll',{view:curView,shelf:h})}},{capture:true,passive:true});
 function route(){
  const hs=location.hash.slice(1)||'news';const [v,arg]=hs.split('/');
- const view=['news','price','item','about'].includes(v)?v:'news';
+ const view=['news','price','item','about','msg'].includes(v)?v:'news';
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
  if(view==='news')document.getElementById('v-news').innerHTML=renderNews();
  if(view==='price')document.getElementById('v-price').innerHTML=renderPrice();
  if(view==='item')document.getElementById('v-item').innerHTML=renderItem(arg);
+ if(view==='msg')document.getElementById('v-msg').innerHTML=renderMsg();
  const tab=view==='item'||view==='about'?null:view;
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0);
@@ -350,6 +373,7 @@ function route(){
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#item/"]');if(a)track('item_click',{item_id:a.getAttribute('href').slice(6),from:where(a),view:curView,market:mk});
+ if(e.target.closest('#copyMsg')){const tx=document.getElementById('msgtext').textContent;navigator.clipboard.writeText(tx).then(()=>toast('복사했어요. 소식방에 붙여넣으세요'),()=>toast('글을 길게 눌러 직접 복사해 주세요'));return}
  const sb=e.target.closest('[data-sub]');if(sb)track('subscribe_click',{where:sb.dataset.sub,view:curView,market:mk});
  const vb=e.target.closest('[data-vote]');if(vb){const box=vb.closest('.fb'),key=box.dataset.fbkey,v=vb.dataset.vote;fbSet(key,v);
   const [ctx,item]=key.split(':');track('feedback',{vote:v,context:ctx,item_id:item||'',view:curView,market:mk});
