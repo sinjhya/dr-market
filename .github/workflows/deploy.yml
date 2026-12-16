@@ -1,0 +1,65 @@
+name: 가격 갱신과 배포
+
+on:
+  schedule:
+    # 평일 한국시간 11:13, 17:43 (UTC 02:13, 08:43)
+    - cron: '13 2 * * 1-5'
+    - cron: '43 8 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['template.html', 'ic.js', 'data/survey.json', 'pipeline.py', 'static/**']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: aT 가격 받기와 빌드
+        if: github.event_name != 'push'
+        env:
+          KAMIS_KEY: ${{ secrets.KAMIS_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          ANALYTICS_SNIPPET: ${{ vars.ANALYTICS_SNIPPET }}
+        run: python -u pipeline.py "$(TZ=Asia/Seoul date +%Y%m%d)"
+      - name: 빌드만 (화면 수정 때)
+        if: github.event_name == 'push'
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          ANALYTICS_SNIPPET: ${{ vars.ANALYTICS_SNIPPET }}
+        run: python -u pipeline.py build
+      - name: 받은 데이터 저장
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "baechu-bot"
+          git config user.email "baechu-bot@users.noreply.github.com"
+          git add data/*.json
+          git diff --cached --quiet || git commit -m "가격 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          git push
+      - name: 정적 파일 복사
+        run: cp -r static/. site/ 2>/dev/null || true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

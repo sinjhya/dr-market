@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>배추도사무도사</title>
+<meta name="claude:search" content="장보기 전에 동네 전통시장에 갈 이유를 알려주는 모바일 웹 페이지. 강동구 길동복조리시장·둔촌역전통시장·암사종합시장의 이번 주 소식과, 품목별 시장 가격·대형마트 가격·지난주 대비 가격 변동을 보여준다. 한국농수산식품유통공사 소매가격 데이터와 현장 조사를 쓴다.">
+<meta name="description" content="장 보기 전에 동네 전통시장이 마트보다 싼지 확인하세요. 길동복조리·둔촌역·암사종합시장의 이번 주 가격과 소식.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="배추도사무도사 · 오늘 시장이 싼지 확인해요">
+<meta property="og:description" content="길동복조리·둔촌역·암사종합시장, 이번 주 시장에서 사면 좋은 것과 마트보다 얼마 싼지 알려드려요.">
+<meta property="og:image" content="%SITE%/og.png">
+<meta property="og:url" content="%SITE%/">
+<meta name="twitter:card" content="summary_large_image">
+<!--ANALYTICS-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--bg:#fff;--sub:#f4f6f9;--line:#e8ebf0;--ink:#191f28;--ink2:#4e5968;--mute:#8b95a1;--blue:#2f6fed;--bluebg:#ebf2fe;--blue2:#1b4fc4;--red:#e5484d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.wrap{max-width:480px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;letter-spacing:-.3px}
+.logo i{width:24px;height:24px;border-radius:8px;background:var(--blue);display:inline-flex;align-items:center;justify-content:center}
+.share{font-size:14px;color:var(--blue);font-weight:600;padding:8px 12px;border-radius:10px;background:var(--bluebg)}
+main{padding-bottom:110px}
+.view{display:none}.view.on{display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px -20px 0;padding:0 20px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:15px;font-weight:500;padding:8px 16px;border-radius:999px;background:var(--sub);color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.date{font-size:13px;color:var(--mute);margin:28px 0 0}
+.pre{font-size:19px;color:var(--ink2);margin:10px 0 0;font-weight:500}
+.hero{font-size:30px;line-height:1.3;font-weight:700;letter-spacing:-.6px;margin:2px 0 0}
+.hero em{font-style:normal;color:var(--blue)}
+.herosub{font-size:15px;color:var(--ink2);margin:10px 0 0;line-height:1.5}
+.dots{display:flex;gap:5px;margin:16px 0 0}
+.dots b{width:6px;height:6px;border-radius:3px;background:var(--line)}
+.dots b.on{width:16px;background:var(--blue)}
+.sec{margin:40px 0 0}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
+.sech h2{font-size:19px;font-weight:700;margin:0;letter-spacing:-.3px}
+.sech span{font-size:13px;color:var(--mute)}
+.news{display:flex;gap:14px;align-items:center;padding:12px 0}
+.news+.news{border-top:1px solid var(--line)}
+.thumb{width:56px;height:56px;border-radius:14px;background:var(--sub);flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.news b{display:block;font-size:16px;font-weight:600}
+.news small{display:block;font-size:13px;color:var(--ink2);margin-top:3px}
+.shelf{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-snap-type:x mandatory;scroll-padding:0 20px}
+.shelf::-webkit-scrollbar{display:none}
+.card{flex:none;width:136px;background:var(--sub);border-radius:18px;padding:14px;scroll-snap-align:start;display:block}
+.card .ic{margin:-2px 0 6px}
+.card .nm{font-size:15px;font-weight:600}
+.card .un{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:1px}
+.card .pr{font-size:17px;font-weight:700;margin-top:6px}
+.card .df{font-size:13px;margin-top:2px;color:var(--ink2)}
+.blue{color:var(--blue)!important}.red{color:var(--red)!important}.mute{color:var(--mute)!important}
+.empty{background:var(--sub);border-radius:18px;padding:20px;font-size:15px;line-height:1.6;color:var(--ink2)}
+.empty b{color:var(--ink)}
+.btn{display:inline-block;margin-top:12px;font-size:15px;font-weight:600;color:var(--blue);background:var(--bluebg);padding:10px 16px;border-radius:12px}
+.title{font-size:26px;font-weight:700;letter-spacing:-.5px;margin:20px 0 0}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .l{flex:1}
+.row .nm{font-size:16px;font-weight:600}
+.row .un{font-size:13px;color:var(--mute);margin-top:2px}
+.row .r{text-align:right}
+.row .pr{font-size:16px;font-weight:700}
+.row .ch{font-size:13px;font-weight:500;margin-left:4px}
+.row .mk{font-size:13px;color:var(--mute);margin-top:2px}
+.note{font-size:13px;color:var(--mute);line-height:1.6;margin:20px 0 0}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:15px;color:var(--ink2);margin-top:8px;padding:6px 0}
+.ladder .row .nm{font-weight:500}
+.tag{font-size:12px;font-weight:600;color:var(--blue);background:var(--bluebg);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.strip{display:grid;grid-template-columns:repeat(52,1fr);gap:2px;margin-top:6px}
+.strip i{height:28px;border-radius:2px;background:var(--line)}
+.strip i.t{background:var(--blue)}.strip i.m{background:#b8c0cc}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.seas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sea{background:var(--sub);border-radius:14px;padding:12px 10px;border:2px solid transparent}.sea.now{border-color:var(--blue);background:#fff}.sea .sn{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:2px;flex-wrap:wrap}.sea .sn .tag{margin-left:2px;padding:1px 5px;font-size:11px}.sea .sr{font-size:17px;margin-top:6px}.sea .sr b{font-weight:700}.sea .ss{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}
+.about h3{font-size:17px;margin:28px 0 8px}
+.about li,.about p{font-size:15px;line-height:1.7;color:var(--ink2)}
+.about ol{padding-left:20px;margin:0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .wrap{display:flex}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 10px;font-size:12px;font-weight:500;color:var(--mute)}
+nav.tabs a[aria-current=page]{color:var(--ink)}
+nav.tabs svg{width:24px;height:24px}
+footer{font-size:12px;color:var(--mute);line-height:1.6;padding:40px 0 0}
+footer a{text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#news"><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-5 2-8 7-7 13 2-4 4-6 7-6s5 2 7 6c1-6-2-11-7-13z" fill="#fff"/><path d="M12 5v15" stroke="#2f6fed" stroke-width="2"/></svg></i>배추도사무도사</a>
+<button class="share" id="shareBtn" type="button">링크 복사</button>
+</div></header>
+
+<main><div class="wrap">
+<section class="view" id="v-news" aria-label="시장 소식"></section>
+<section class="view" id="v-price" aria-label="오늘 가격"></section>
+<section class="view" id="v-item" aria-label="품목 상세"></section>
+<section class="view about" id="v-about" aria-label="조사 방법">
+<a class="back" href="#news">‹ 돌아가기</a>
+<h1 class="title">이렇게 조사하고 비교해요</h1>
+<h3>데이터</h3><ol>
+<li>시장·마트 가격은 한국농수산식품유통공사(aT)가 평일마다 조사하는 서울 소매가격이에요. 상품 등급, 같은 품종·단위끼리만 비교해요.</li>
+<li>복조리시장은 aT 조사값, 둔촌역전통시장·암사종합시장은 배추도사무도사가 직접 가서 가격표를 기록해요.</li>
+<li>대형마트는 aT가 조사하는 서울 대형유통업체들의 가운데 값이에요. 업체명은 공개되지 않아요.</li>
+<li>한 근 = 375g, 풋고추 한 봉 = 200g, 느타리 한 팩 = 200g, 새송이 한 팩 = 400g으로 보고 aT 조사 단위에서 비율대로 환산해요(10원 단위 반올림). 실제 판매 무게는 가게마다 달라요.</li>
+<li>이번 주 가격은 최근 5개 조사일의 가운데 값(중앙값), 지난주는 그 직전 5개 조사일이에요. 변동률 = 이번 주 ÷ 지난주 − 1.</li></ol>
+<h3>첫 문장은 이렇게 골라요</h3>
+<p>그 주에 사실인 것만 써요. 순서는 ① 시장 행사 ② 새로 들어온 상품 ③ 지난주보다 15% 넘게 내린 품목 ④ 마트보다 5% 넘게 싼 품목(많이 사는 품목 먼저)이에요. 후보가 여러 개면 날마다 바꿔서 보여줘요. 하나도 없으면 지난 1년 중 75% 넘는 주에 시장이 쌌던 품목을 보여줘요.</p>
+<h3>알아두세요</h3>
+<p>시장 가격은 가게·크기·시간대마다 달라요. aT 조사는 시장 안 몇몇 가게의 값이라, 며칠씩 같은 값이 이어지기도 해요. 어느 가게에서 살지는 직접 보고 골라주세요.</p>
+</section>
+<footer>가격 출처: 한국농수산식품유통공사 일별 소매가격(서울), 배추도사무도사 현장 조사 · <a href="#about">조사 방법</a></footer>
+</div></main>
+
+<nav class="tabs" aria-label="메뉴"><div class="wrap">
+<a href="#news" data-tab="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l8-6 8 6v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>시장 소식</a>
+<a href="#price" data-tab="price"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M5 15l4-4 3 3 6-7"/></svg>오늘 가격</a>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const D=/*DATA*/null;
+const SURVEY=/*SURVEY*/null;
+const Y=/*YEAR*/{};
+const NJ=/*NEWS*/null;const YS=(NJ&&NJ.ys)||{};
+/*IC*/
+const ico=(id,sz=40)=>`<svg width="${sz}" height="${sz}" viewBox="6 6 36 36" aria-hidden="true">${IC[id]||'<circle cx="24" cy="24" r="14" fill="#cfe0fb"/>'}</svg>`;
+const MKT=[
+ {id:'bokjori',name:'복조리',full:'길동복조리시장'},
+ {id:'dunchon',name:'둔촌',full:'둔촌역전통시장'},
+ {id:'amsa',name:'암사',full:'암사종합시장'}];
+const FIRST='12월 21일';
+const W={apple:2.3,tangerine:1.8,strawberry:1.5,cabbage:1.3,tomato:1.3,garlic:1.3,sweetpotato:1.0,leek:.9,onion:.7,lettuce:.6,radish:.6,potato:.6,cucumber:.6,pepper:.6,paprika:.6,zucchini:.5,spinach:.3,oyster:.3,enoki:.3,king:.3,hallabong:.5};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const num=n=>Math.round(n).toLocaleString('ko-KR');
+const r10=n=>Math.round(n/10)*10;
+const ga=w=>{const c=w.charCodeAt(w.length-1);return(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'가'};
+const ymd=s=>new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));
+const md=s=>{const d=ymd(s);return `${d.getMonth()+1}월 ${d.getDate()}일`};
+const UNIT={spinach:['한 근',3.75,'375g'],lettuce:['한 근',3.75,'375g'],pepper:['한 봉',2,'200g'],potato:['1kg',10,''],oyster:['한 팩',2,'200g'],king:['한 팩',4,'400g'],enoki:['한 봉',1,'150g'],cucumber:['1개',.1,''],apple:['1개',.1,''],tangerine:['1개',.1,''],leek:['한 단',1,'1kg'],strawberry:['한 팩',1,'500g']};
+const PK=['bokjori','gyeongdong','mart','martLo','martHi','dept','ssm'];
+D.items.forEach(i=>{const u=UNIT[i.id];if(!u)return;const f=u[1];const sc=o=>{if(o)PK.forEach(k=>{if(typeof o[k]==='number')o[k]=Math.round(o[k]*f/10)*10})};sc(i.cur);sc(i.prv);(i.weeks||[]).forEach(sc);i.unit=u[0]+(u[2]?`(${u[2]})`:'');i.aunit=true});
+const ALL=D.items.filter(i=>i.cur);
+const IT=Object.fromEntries(D.items.map(i=>[i.id,i]));
+const NEWS=(SURVEY&&SURVEY.news)||[];
+const price=i=>i.cur.bokjori??null;
+const prevp=i=>i.prv?.bokjori??null;
+const chg=i=>{const a=price(i),b=prevp(i);return a&&b?(a/b-1)*100:null};
+const vsMart=i=>{const p=price(i),m=i.cur.mart;return p&&m?{p,m,d:m-p,pct:(p/m-1)*100}:null};
+const fac=id=>(UNIT[id]?UNIT[id][1]:1);const sc=(id,v)=>Math.round(v*fac(id)/10)*10;
+const eun=w=>{const c=w.charCodeAt(w.length-1);return(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'은':'는'};
+function autoNews(){return((NJ&&NJ.auto)||[]).map(f=>{const i=IT[f.id];if(!i||!i.cur)return null;const n=i.name,u=i.unit,p=price(i),m=i.cur.mart,y=YS[f.id]||{};let title,desc;
+ if(f.t==='drop'){title=`${n} 값이 ${f.pct}% 내렸어요`;desc=`${u} ${num(prevp(i))}원 → ${won(p)} · 지난주보다`}
+ else if(f.t==='martup'){title=`마트 ${n}${ga(n)} ${f.m}% 오를 때 시장은 ${f.b<0?`${-f.b}% 내렸어요`:f.b===0?'그대로예요':`${f.b}%만 올랐어요`}`;desc=`${u} 시장 ${won(p)}, 마트 ${won(m)} · 지난주보다`}
+ else if(f.t==='yoy'){title=`${n}${ga(n)} 작년 이맘때보다 ${f.pct}% 싸요`;desc=y.ly?`${u} 작년 ${num(sc(f.id,y.ly))}원 → 올해 ${won(p)}`:''}
+ else if(f.t==='low'){title=`${n}값이 최근 6개월 중 제일 싼 수준이에요`;desc=`${u} 6개월 사이 ${num(sc(f.id,y.lo))}~${num(sc(f.id,y.hi))}원, 지금 ${won(p)}`}
+ else if(f.t==='streak'){title=`${n}${eun(n)} ${f.n}주째 시장이 더 싸요`;desc=`${u} 시장 ${won(p)}, 마트 ${won(m)}`}
+ return{icon:f.id,title,desc,href:'#item/'+f.id}}).filter(Boolean)}
+const yr=id=>{const y=Y[id];return y&&y.n?y:null};
+let mk='bokjori';
+try{const s=localStorage.getItem('mk');if(MKT.some(m=>m.id===s))mk=s}catch(e){}
+let cat='전체';
+
+function reasons(){
+ const out=[];
+ NEWS.filter(n=>n.market===mk&&n.type==='event').forEach(n=>out.push({pre:'이번 주 시장에서',main:n.title,sub:n.desc||''}));
+ NEWS.filter(n=>n.market===mk&&n.type==='new').forEach(n=>out.push({pre:'이번 주 시장에',main:`${n.title}${ga(n.title)} 들어왔어요`,sub:n.desc||''}));
+ if(mk!=='bokjori')return out;
+ ALL.filter(i=>!i.prv?.bokjori&&i.cur.bokjori).forEach(i=>out.push({pre:'이번 주 시장에',main:`${i.name}${ga(i.name)} 들어왔어요`,sub:`${i.unit} ${won(price(i))}`,id:i.id}));
+ ALL.filter(i=>chg(i)!==null&&chg(i)<=-15).sort((a,b)=>chg(a)-chg(b)).forEach(i=>out.push({pre:'이번 주 시장은',main:`${i.name}${ga(i.name)} <em>${Math.round(-chg(i))}%</em> 내렸어요`,sub:`${i.unit} ${num(prevp(i))}원 → ${won(price(i))}`,id:i.id}));
+ ALL.filter(i=>{const v=vsMart(i);return v&&v.pct<=-5}).sort((a,b)=>(W[b.id]||0)-(W[a.id]||0)).slice(0,3).forEach(i=>{const v=vsMart(i);out.push({pre:'이번 주 시장은',main:`${i.name}${ga(i.name)} <em>${num(r10(v.d))}원</em> 싸요`,sub:`${i.unit} 기준 · 시장 ${won(v.p)}, 마트 ${won(v.m)}`,id:i.id})});
+ if(!out.length){const f=ALL.filter(i=>yr(i.id)&&Y[i.id].dom==='trad'&&Y[i.id].trad/Y[i.id].n>=.75).sort((a,b)=>Y[b.id].trad/Y[b.id].n-Y[a.id].trad/Y[a.id].n)[0];
+  if(f)out.push({pre:'시장은',main:`${f.name}${ga(f.name)} 늘 싸요`,sub:`지난 1년 ${Y[f.id].n}주 중 ${Y[f.id].trad}주는 시장이 쌌어요`,id:f.id})}
+ return out.slice(0,5);
+}
+const dayIdx=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
+
+function card(i,mode){
+ const p=price(i);let pr='',df='';
+ if(mode==='mart'){const v=vsMart(i);pr=won(v.p);df=`마트 ${won(v.m)}`}
+ else if(mode==='cheap'){const v=vsMart(i);pr=won(v.p);df=`<span class="mute">마트보다</span><br><b class="blue" style="font-weight:600">${num(r10(v.d))}원 싸요</b>`}
+ else{pr=p?won(p):'—';const c=chg(i);df=c===null?'':Math.round(c)===0?'<span class="mute">지난주와 같아요</span>':`<span class="mute">지난주보다</span> ${c<0?`<span class="blue">▼${Math.round(-c)}%</span>`:`<span class="red">▲${Math.round(c)}%</span>`}`}
+ return `<a class="card" href="#item/${i.id}"><div class="ic">${ico(i.id,34)}</div><div class="nm">${esc(i.name)}<span class="un">${esc(i.unit)}</span></div><div class="pr">${pr}</div><div class="df">${df}</div></a>`;
+}
+function shelf(title,list,mode,sub){
+ if(!list.length)return '';
+ return `<div class="sec"><div class="sech"><h2>${title}</h2><span>${sub??list.length+'개'}</span></div><div class="shelf">${list.map(i=>card(i,mode)).join('')}</div></div>`;
+}
+function chips(){
+ return `<div class="chips" role="group" aria-label="시장 선택">${MKT.map(m=>`<button class="chip" type="button" data-mk="${m.id}" aria-pressed="${m.id===mk}">${m.name}</button>`).join('')}</div>`;
+}
+function renderNews(){
+ const M=MKT.find(m=>m.id===mk);let h=chips();
+ if(mk!=='bokjori'&&!NEWS.some(n=>n.market===mk)){
+  h+=`<p class="date">${M.full}</p><p class="pre">${FIRST}부터</p><h1 class="hero">직접 가서<br>조사해 알려드려요</h1><p class="herosub">가격표를 보고 기록한 가격과 시장 소식을 이곳에 올려요.</p>
+  <div class="sec"><div class="empty"><b>그 전엔 복조리시장 소식을 먼저 보세요.</b><br>aT가 평일마다 조사하는 가격으로 바로 알려드려요.<br><button class="btn" type="button" data-mk="bokjori">복조리시장 보기</button></div></div>`;
+  return h;
+ }
+ const R=reasons();const k=R.length?dayIdx()%R.length:0;const r=R[k];
+ h+=`<p class="date">${M.full} · ${md(D.end)} 업데이트</p>`;
+ if(r){h+=`<p class="pre">${r.pre}</p><h1 class="hero">${r.id?`<a href="#item/${r.id}">${r.main}</a>`:esc(r.main)}</h1><p class="herosub">${esc(r.sub)}</p>`;
+  if(R.length>1)h+=`<div class="dots" aria-label="오늘의 이유 ${k+1}/${R.length}, 날마다 바뀌어요">${R.map((_,j)=>`<b class="${j===k?'on':''}"></b>`).join('')}</div>`}
+ const auto=mk==='bokjori'?autoNews():[];
+ const field=NEWS.filter(n=>n.market===mk).map(n=>({photo:n.photo,title:n.type==='new'?`${n.title} 들어왔어요`:n.title,desc:n.desc}));
+ const all=[...field,...auto];
+ if(all.length)h+=`<div class="sec"><div class="sech"><h2>이번 주 시장 소식</h2><span>${all.length}개</span></div>${all.map(n=>`<a class="news" ${n.href?`href="${n.href}"`:''}><div class="thumb">${n.photo?`<img src="${esc(n.photo)}" alt="">`:ico(n.icon,40)}</div><div><b>${esc(n.title)}</b><small>${esc(n.desc)}</small></div></a>`).join('')}</div>`;
+ if(mk==='bokjori'){
+  const cheap=ALL.filter(i=>{const v=vsMart(i);return v&&v.pct<=-5}).sort((a,b)=>vsMart(a).pct-vsMart(b).pct);
+  const mart=ALL.filter(i=>{const v=vsMart(i);return v&&v.pct>=5}).sort((a,b)=>vsMart(b).pct-vsMart(a).pct);
+  const season=ALL.filter(i=>i.season&&price(i)).sort((a,b)=>(chg(a)??99)-(chg(b)??99));
+  h+=shelf('시장 가서 사세요',cheap,'cheap');
+  h+=shelf('제철이에요',season,'season');
+  h+=shelf('이건 마트가 더 싸요',mart,'mart');
+ }
+ return h;
+}
+function renderPrice(){
+ const cats=['전체','채소','과일','버섯','제철'];
+ const pick=i=>cat==='전체'||(cat==='제철'?i.season:i.cat===cat);
+ const L=ALL.filter(pick);
+ const down=L.filter(i=>chg(i)!==null&&chg(i)<=-3).sort((a,b)=>chg(a)-chg(b));
+ const up=L.filter(i=>chg(i)!==null&&chg(i)>=3).sort((a,b)=>chg(b)-chg(a));
+ let h=`<h1 class="title">오늘 가격</h1><p class="date" style="margin-top:4px">${md(D.end)} 조사 · 복조리시장 · 지난주 대비</p>`;
+ h+=`<div class="chips" role="group" aria-label="분류" style="margin-top:16px">${cats.map(c=>`<button class="chip" type="button" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}</div>`;
+ h+=shelf('지난주보다 내렸어요',down,'chg');
+ h+=shelf('지난주보다 올랐어요',up,'chg');
+ h+=`<div class="sec"><div class="sech"><h2>전체 품목</h2><span>시장 가격 · 지난주보다</span></div>`;
+ h+=L.map(i=>{const p=price(i),c=chg(i),g=i.cur.gyeongdong;
+  const ch=!p?'<span class="mute">경동시장 가격</span>':c===null?'':Math.round(c)===0?'<span class="mute">지난주와 같아요</span>':c<0?`<span class="blue">지난주보다 ▼${Math.round(-c)}%</span>`:`<span class="red">지난주보다 ▲${Math.round(c)}%</span>`;
+  const main=p?won(p):g?won(g):'<span class="mute">조사 없음</span>';
+  return `<a class="row" href="#item/${i.id}">${ico(i.id,36)}<div class="l"><div class="nm">${esc(i.name)} <span style="font-size:13px;color:var(--mute);font-weight:400">${esc(i.unit)}</span></div><div class="un">마트 ${i.cur.mart?won(i.cur.mart):'—'}</div></div><div class="r"><div class="pr">${main}</div><div class="mk">${ch}</div></div></a>`}).join('');
+ h+=`</div><p class="note">시장 가격은 aT가 복조리시장에서 조사한 값이에요. 같은 값이 며칠씩 이어지기도 해요. 한 근(375g)·한 봉·한 팩·1개 가격은 aT 조사 단위(100g, 10개 등)를 무게나 개수 비율대로 환산한 값이에요. 둔촌·암사는 ${FIRST}부터 직접 조사해 더해요.</p>`;
+ return h;
+}
+function lineChart(i){
+ const ws=i.weeks.filter(w=>w.mart&&(w.bokjori||w.gyeongdong)).slice(-6);if(ws.length<2)return '';
+ const t=ws.map(w=>w.bokjori||w.gyeongdong),m=ws.map(w=>w.mart);
+ const lo=Math.min(...t,...m)*.92,hi=Math.max(...t,...m)*1.05,X=j=>10+j*(300/(ws.length-1)),Yv=v=>110-(v-lo)/(hi-lo)*95;
+ const pl=a=>a.map((v,j)=>`${X(j).toFixed(1)},${Yv(v).toFixed(1)}`).join(' ');
+ const lbl=ws.map((w,j)=>`<text x="${X(j)}" y="132" font-size="11" fill="#8b95a1" text-anchor="middle">${+w.w.slice(5,7)}/${+w.w.slice(8,10)}</text>`).join('');
+ return `<div class="sec"><div class="sech"><h2>최근 ${ws.length}주</h2><span>주별 가운데 값</span></div>
+ <svg viewBox="0 0 320 140" width="100%" role="img" aria-label="최근 ${ws.length}주 시장과 마트 가격 추이"><polyline fill="none" stroke="#b8c0cc" stroke-width="2.5" stroke-linejoin="round" points="${pl(m)}"/><polyline fill="none" stroke="#2f6fed" stroke-width="3" stroke-linejoin="round" points="${pl(t)}"/>
+ <circle cx="${X(ws.length-1)}" cy="${Yv(t[t.length-1])}" r="4" fill="#2f6fed"/><circle cx="${X(ws.length-1)}" cy="${Yv(m[m.length-1])}" r="4" fill="#b8c0cc"/>${lbl}</svg>
+ <div class="legend"><span><i style="background:#2f6fed"></i>시장 ${num(t[t.length-1])}원</span><span><i style="background:#b8c0cc"></i>마트 ${num(m[m.length-1])}원</span></div></div>`;
+}
+function recent(i){
+ const ws=i.weeks.filter(w=>w.bokjori&&w.mart).slice(-4);if(ws.length<4)return '';
+ const g=ws.map(w=>(w.bokjori/w.mart-1)*100),t=g.filter(x=>x<=-5).length,m=g.filter(x=>x>=5).length;
+ if(t===4)return '<b class="blue">최근 한 달 내내 시장이 더 쌌어요</b>';
+ if(t===3)return '<b class="blue">최근 한 달은 시장이 더 싼 편이에요</b>';
+ if(m===4)return '최근 한 달 내내 마트가 더 쌌어요';
+ if(m===3)return '최근 한 달은 마트가 더 싼 편이에요';
+ if(t+m===0)return '최근 한 달은 시장과 마트가 비슷했어요';
+ return '최근 한 달은 주마다 싼 곳이 바뀌었어요';
+}
+const SEA=[['봄',[3,4,5]],['여름',[6,7,8]],['가을',[9,10,11]],['겨울',[12,1,2]]];
+function seasons(i,y){
+ if(!y||!y.g||!y.g.length)return '';
+ const now=new Date().getMonth()+1;
+ const S=SEA.map(([n,ms])=>{const xs=y.g.filter(([d])=>ms.includes(+d.slice(0,2))).map(([,x])=>x).sort((a,b)=>a-b);
+  const med=xs.length?xs[Math.floor(xs.length/2)]:null;const r=!xs.length?'none':xs.length<4?'few':med<=-5?'t':med>=5?'m':'s';
+  return {n,r,med,now:ms.includes(now)}});
+ const nm=r=>S.filter(s=>s.r===r).map(s=>s.n);
+ const T=nm('t'),M=nm('m');let line;
+ if(T.length===4)line=`사계절 내내 시장이 싸요`;
+ else if(M.length===4)line=`사계절 내내 마트가 싸요`;
+ else if(T.length&&M.length)line=`${T.join('·')}엔 시장, ${M.join('·')}엔 마트가 싸요`;
+ else if(T.length)line=`${T.join('·')}엔 시장이 싸요`;
+ else if(M.length)line=`${M.join('·')}엔 마트가 싸요`;
+ else line='계절과 상관없이 비슷해요';
+ const cell=s=>{const lab=s.r==='t'?`<b class="blue">시장</b>`:s.r==='m'?'<b>마트</b>':s.r==='s'?'<b class="mute">비슷</b>':s.r==='few'?'<b class="mute">기록 적음</b>':'<b class="mute">잘 안 나와요</b>';
+  const sub=s.r==='t'?`보통 ${Math.round(-s.med)}% 싸요`:s.r==='m'?`보통 ${Math.round(s.med)}% 싸요`:s.r==='s'?'차이 5% 안쪽':s.r==='few'?'4주 미만 조사':'조사 기록 없음';
+  return `<div class="sea${s.now?' now':''}"><div class="sn">${s.n}${s.now?'<span class="tag">지금</span>':''}</div><div class="sr">${lab}</div><div class="ss">${sub}</div></div>`};
+ return `<div class="sec"><div class="sech"><h2>계절마다 어디가 쌀까요</h2><span>지난 1년</span></div><p class="herosub" style="margin:0 0 12px;font-size:16px;color:var(--ink);font-weight:600">${esc(i.name)}${i.name.match(/[가-힣]$/)&&((i.name.charCodeAt(i.name.length-1)-0xAC00)%28)?'은':'는'} ${line}</p><div class="seas">${S.map(cell).join('')}</div><p class="note">전통시장(복조리·경동)과 대형마트의 주별 가격 차이를 계절별로 모아, 가운데 값이 5% 넘게 차이 나면 싼 쪽으로 표시했어요. 1년치 기록이라 해마다 달라질 수 있어요.</p></div>`;
+}
+function renderItem(id){
+ const i=IT[id];if(!i||!i.cur)return '<a class="back" href="#price">‹ 오늘 가격</a><p class="herosub">아직 조사된 가격이 없어요.</p>';
+ const v=vsMart(i),y=yr(id),c=chg(i);
+ let main;
+ if(v)main=v.pct<=-5?`이번 주는<br>시장이 <em>${num(r10(v.d))}원</em> 싸요`:v.pct>=5?`이번 주는<br>마트가 ${num(r10(-v.d))}원 싸요`:'이번 주는<br>시장과 마트가 비슷해요';
+ else main=i.cur.mart?`마트 ${won(i.cur.mart)}`:'가격을 모으는 중이에요';
+ let h=`<button class="back" type="button" data-back>‹ 뒤로</button><div style="margin-top:16px">${ico(id,56)}</div>
+ <p class="pre">${esc(i.name)} ${esc(i.unit)}${i.variety?` · ${esc(i.variety)}`:''}</p><h1 class="hero">${main}</h1>`;
+ const rc=recent(i);if(rc)h+=`<p class="herosub">${rc}</p>`;
+ const s=YS[id],ex=[];if(s){if(s.rank!==null&&s.rank<=.1&&!s.stale)ex.push('<b class="blue">최근 6개월 중 제일 싼 때예요</b>');else if(s.rank!==null&&s.rank>=.9&&!s.stale)ex.push('최근 6개월 중 비싼 때예요');if(s.yoy!==null&&s.yoy<=-20)ex.push(`<b class="blue">작년 이맘때보다 ${Math.round(-s.yoy)}% 싸요</b>`);else if(s.yoy!==null&&s.yoy>=20)ex.push(`작년 이맘때보다 ${Math.round(s.yoy)}% 비싸요`)}
+ if(ex.length)h+=`<p class="herosub" style="margin-top:4px">${ex.join('<br>')}</p>`;
+ const rows=[['길동복조리시장',i.cur.bokjori,c!==null&&Math.round(c)!==0?`지난주보다 ${c<0?'▼':'▲'}${Math.abs(Math.round(c))}%`:'',true],
+  ['경동시장',i.cur.gyeongdong,'',false],['둔촌역전통시장',null,`${FIRST}부터 조사`,false],['암사종합시장',null,`${FIRST}부터 조사`,false],
+  ['대형마트',i.cur.mart,i.cur.martLo&&i.cur.martHi&&i.cur.martLo!==i.cur.martHi?`마트마다 ${num(i.cur.martLo)}~${num(i.cur.martHi)}원`:'',false]];
+ h+=`<div class="sec ladder"><div class="sech"><h2>어디서 얼마</h2><span>${md(i.cur.to)}까지 · ${esc(i.unit)}</span></div>${rows.map(([n,p,s,me])=>`<div class="row"><div class="l"><div class="nm">${n}${me?'<span class="tag">우리 동네</span>':''}</div>${s?`<div class="un ${s.includes('▼')?'blue':s.includes('▲')?'red':''}">${s}</div>`:''}</div><div class="r"><div class="pr ${p?'':'mute'}" style="${p?'':'font-weight:500;font-size:14px'}">${p?won(p):'—'}</div></div></div>`).join('')}</div>`;
+ h+=lineChart(i);
+ h+=seasons(i,y);
+ if(false){const cells=y.g.slice(-52).map(([,g])=>`<i class="${g<=-5?'t':g>=5?'m':''}"></i>`).join('');
+  h+=`<div class="sec"><div class="sech"><h2>지난 1년, 어디가 쌌나</h2><span>한 칸 = 한 주</span></div><div class="strip">${cells}</div><div class="legend"><span><i style="background:#2f6fed"></i>시장이 쌈 ${y.trad}주</span><span><i style="background:#e8ebf0"></i>비슷 ${y.same}주</span><span><i style="background:#b8c0cc"></i>마트가 쌈 ${y.mart}주</span></div><p class="note">전통시장(복조리·경동)과 대형마트의 주별 가운데 값을 비교해, 5% 넘게 차이 나면 싼 쪽으로 셌어요.</p></div>`}
+ return h;
+}
+function route(){
+ const hs=location.hash.slice(1)||'news';const [v,arg]=hs.split('/');
+ const view=['news','price','item','about'].includes(v)?v:'news';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
+ if(view==='news')document.getElementById('v-news').innerHTML=renderNews();
+ if(view==='price')document.getElementById('v-price').innerHTML=renderPrice();
+ if(view==='item')document.getElementById('v-item').innerHTML=renderItem(arg);
+ const tab=view==='item'||view==='about'?null:view;
+ document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const m=e.target.closest('[data-mk]');if(m){mk=m.dataset.mk;try{localStorage.setItem('mk',mk)}catch(_){}document.getElementById('v-news').innerHTML=renderNews();return}
+ if(e.target.closest('[data-back]')){if(history.length>1)history.back();else location.hash='#price';return}
+ const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;document.getElementById('v-price').innerHTML=renderPrice()}
+});
+const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
+document.getElementById('shareBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('링크를 복사했어요. 카톡에 붙여넣어 보내세요')}catch(e){toast('주소창의 링크를 복사해 주세요')}});
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

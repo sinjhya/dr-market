@@ -1,0 +1,153 @@
+"""배추도사무도사 데이터 수집과 페이지 빌드.
+aT 일별 소매가격(서울)을 품목마다 약 13개월치 받아서
+data.json(최근 가격), year.json(1년 시장-마트 차이), news.json(자동 소식)을 만들고
+template.html에 넣어 site/index.html을 만든다.
+사용: python pipeline.py [YYYYMMDD]   (기본: 오늘)
+"""
+import sys, os, json, time, statistics as st, datetime as dt
+from collections import Counter, defaultdict
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from kamis import get
+
+ITEMS = [('cabbage','배추',200,211,'채소',0),('leek','대파',200,246,'채소',0),('radish','무',200,231,'채소',0),('onion','양파',200,245,'채소',0),
+('garlic','깐마늘',200,258,'채소',0),('tomato','토마토',200,225,'채소',0),('potato','감자',100,152,'채소',0),('cucumber','오이',200,223,'채소',0),
+('lettuce','상추',200,214,'채소',0),('pepper','풋고추',200,242,'채소',0),('paprika','파프리카',200,256,'채소',0),('zucchini','애호박',200,224,'채소',0),
+('oyster','느타리버섯',300,315,'버섯',0),('enoki','팽이버섯',300,316,'버섯',0),('king','새송이버섯',300,317,'버섯',0),('apple','사과',400,411,'과일',0),
+('spinach','시금치',200,213,'채소',1),('sweetpotato','고구마',100,151,'채소',1),('tangerine','감귤',400,415,'과일',1),('strawberry','딸기',200,226,'과일',1),('hallabong','한라봉',400,439,'과일',1)]
+W = {'apple':2.3,'tangerine':1.8,'strawberry':1.5,'cabbage':1.3,'tomato':1.3,'garlic':1.3,'sweetpotato':1.0,'leek':.9,'onion':.7,'lettuce':.6,'radish':.6,'potato':.6,'cucumber':.6,'pepper':.6,'paprika':.6,'zucchini':.5,'spinach':.3,'oyster':.3,'enoki':.3,'king':.3}
+PREF = {'pepper':'풋고추(녹광 등)','lettuce':'청'}
+
+def grp(n):
+    if n == '복조리': return 'bokjori'
+    if n == '경동': return 'gyeongdong'
+    if n.endswith('-유통'): return 'mart'
+    return None
+
+def monday(s):
+    d = dt.datetime.strptime(s, '%Y%m%d').date()
+    return (d - dt.timedelta(days=d.weekday())).isoformat()
+
+def fetch(c, i, d1, d2):
+    for t in range(5):
+        try: return get(c, i, d1, d2, {'cond[se_cd::EQ]':'01','cond[sgg_cd::EQ]':'1101'})
+        except Exception as ex:
+            print('  retry', ex, flush=True); time.sleep(5)
+    raise RuntimeError('fetch failed')
+
+def main():
+    END = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().strftime('%Y%m%d')
+    e = dt.datetime.strptime(END, '%Y%m%d').date()
+    start = e - dt.timedelta(days=400)
+    halves = [(start, start + dt.timedelta(days=200)), (start + dt.timedelta(days=201), e)]
+    data = {'items': [], 'end': None}; year = {}; prices = {}; alldates = set()
+    for iid, name, c, i, cat, season in ITEMS:
+        r = []
+        for a, b in halves: r += fetch(c, i, a.strftime('%Y%m%d'), b.strftime('%Y%m%d'))
+        r = [x for x in r if x['grd_nm'] in ('상품','M과') and grp(x['mrkt_nm'])]
+        if iid in PREF and any(x['vrty_nm'] == PREF[iid] for x in r): r = [x for x in r if x['vrty_nm'] == PREF[iid]]
+        recent_from = (e - dt.timedelta(days=34)).strftime('%Y%m%d')
+        rr = [x for x in r if x['exmn_ymd'] >= recent_from]
+        if not rr:
+            print('none', name); data['items'].append(dict(id=iid, name=name, cat=cat, season=bool(season))); continue
+        cnt = Counter((x['vrty_nm'],x['unit'],x['unit_sz']) for x in rr if x['mrkt_nm']=='복조리') or Counter((x['vrty_nm'],x['unit'],x['unit_sz']) for x in rr if grp(x['mrkt_nm'])=='mart')
+        k = cnt.most_common(1)[0][0]
+        unit = (k[2] or '1') + k[1]
+        rr = [x for x in rr if (x['vrty_nm'],x['unit'],x['unit_sz']) == k]
+        days = sorted({x['exmn_ymd'] for x in rr}); alldates |= set(days)
+        wk = defaultdict(lambda: defaultdict(list))
+        for x in rr: wk[monday(x['exmn_ymd'])][grp(x['mrkt_nm'])].append(float(x['exmn_dd_prc']))
+        weeks = []
+        for mon in sorted(wk):
+            g = wk[mon]; row = {'w': mon}
+            for k2, v in g.items(): row[k2] = round(st.median(v))
+            if g.get('mart'): row['martLo'] = round(min(g['mart'])); row['martHi'] = round(max(g['mart']))
+            weeks.append(row)
+        def agg(ds):
+            g = defaultdict(list)
+            for x in rr:
+                if x['exmn_ymd'] in ds: g[grp(x['mrkt_nm'])].append(float(x['exmn_dd_prc']))
+            o = {k2: round(st.median(v)) for k2, v in g.items()}
+            if g.get('mart'): o['martLo'] = round(min(g['mart'])); o['martHi'] = round(max(g['mart']))
+            o['from'] = min(ds) if ds else None; o['to'] = max(ds) if ds else None
+            return o
+        cur = agg(set(days[-5:])); prv = agg(set(days[-10:-5]))
+        data['items'].append(dict(id=iid, name=name, variety=k[0] if k[0] != name else '', cat=cat, season=bool(season), unit=unit, lastDay=days[-1], cur=cur, prv=prv, weeks=weeks[-6:]))
+        # 1년치: 같은 단위끼리 주별 가운데 값
+        # 같은 단위, 같은 품종끼리 (배추·무는 철마다 품종 이름이 바뀌어서 단위만 맞춤)
+        ry = [x for x in r if (x['unit_sz'] or '1') + x['unit'] == unit and (iid in ('cabbage', 'radish') or x['vrty_nm'] == k[0])]
+        yw = defaultdict(lambda: defaultdict(list))
+        for x in ry: yw[monday(x['exmn_ymd'])][grp(x['mrkt_nm'])].append(float(x['exmn_dd_prc']))
+        ser = []
+        for mon in sorted(yw):
+            g = yw[mon]
+            ser.append([mon, st.median(g['bokjori']) if g['bokjori'] else None, st.median(g['mart']) if g['mart'] else None,
+                        st.median(g['bokjori'] + g['gyeongdong']) if (g['bokjori'] or g['gyeongdong']) else None])
+        prices[iid] = ser
+        y0 = (e - dt.timedelta(days=e.weekday() + 7*52)).isoformat()
+        gaps = [[m[5:], round((t/mk - 1)*100, 1)] for m, b, mk, t in ser if m >= y0 and t and mk]
+        if gaps:
+            lab = ['trad' if x <= -5 else 'mart' if x >= 5 else 'same' for _, x in gaps]
+            cn = Counter(lab); dom = cn.most_common(1)[0][0]
+            year[iid] = {'n': len(gaps), 'trad': cn['trad'], 'same': cn['same'], 'mart': cn['mart'], 'dom': dom,
+                         'chg': sum(1 for a, b in zip(lab, lab[1:]) if a != b), 'g': gaps}
+        print(name, unit, len(ser), 'weeks', flush=True)
+    data['end'] = max(alldates) if alldates else END
+    news = make_news(data, prices)
+    os.makedirs(os.path.join(HERE, 'data'), exist_ok=True)
+    for f, o in [('data.json', data), ('year.json', year), ('news.json', news)]:
+        json.dump(o, open(os.path.join(HERE, 'data', f), 'w'), ensure_ascii=False)
+    build()
+
+def make_news(data, P):
+    D = {i['id']: i for i in data['items']}
+    end = data['end']; e = dt.date(int(end[:4]), int(end[4:6]), int(end[6:]))
+    wk0 = (e - dt.timedelta(days=e.weekday() + 7)).isoformat()
+    h6 = (e - dt.timedelta(days=e.weekday() + 7 + 26*7)).isoformat()
+    YS = {}; F = {'drop': [], 'low': [], 'streak': []}
+    for iid, ser in P.items():
+        it = D.get(iid) or {}; c = it.get('cur') or {}; p = it.get('prv') or {}
+        b = c.get('bokjori'); m = c.get('mart')
+        if not b: continue
+        hist = [x for x in ser if x[1]]
+        past = [x[1] for x in hist if h6 <= x[0] < wk0]
+        rank = sum(v < b for v in past) / len(past) if len(past) >= 12 else None
+        last4 = [x[1] for x in hist if x[0] < wk0][-4:]; stale = len(set(last4)) <= 1
+        streak = 0
+        for w in reversed(hist):
+            if w[2] and w[1] <= w[2] * .95: streak += 1
+            else: break
+        YS[iid] = {'rank': round(rank, 3) if rank is not None else None, 'lo': min(past) if past else None, 'hi': max(past) if past else None, 'stale': stale, 'streak': streak}
+        bc = (b / p['bokjori'] - 1) * 100 if p.get('bokjori') else None
+        gap = (b / m - 1) * 100 if m else 0
+        if bc is not None and bc <= -15: F['drop'].append((-bc, {'t': 'drop', 'id': iid, 'pct': round(-bc)}))
+        if rank is not None and rank <= .10 and not stale and m and b <= m * 1.05: F['low'].append((W.get(iid, 0), {'t': 'low', 'id': iid}))
+        if streak >= 4: F['streak'].append((streak * 100 - gap, {'t': 'streak', 'id': iid, 'n': streak}))
+    for k in F: F[k].sort(key=lambda x: -x[0])
+    out = []; used = set()
+    while len(out) < 5:
+        added = False
+        for k in ['drop', 'low', 'streak']:
+            for s, f in list(F[k]):
+                F[k].remove((s, f))
+                if f['id'] in used: continue
+                out.append(f); used.add(f['id']); added = True; break
+            if len(out) >= 5: break
+        if not added: break
+    return {'auto': out, 'ys': YS}
+
+def build():
+    j = lambda f: json.dumps(json.load(open(os.path.join(HERE, 'data', f))), ensure_ascii=False).replace('<', '\\u003c')
+    t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
+    ic = open(os.path.join(HERE, 'ic.js'), encoding='utf-8').read()
+    out = (t.replace('/*IC*/', ic).replace('/*DATA*/null', j('data.json')).replace('/*SURVEY*/null', j('survey.json'))
+            .replace('/*YEAR*/{}', j('year.json')).replace('/*NEWS*/null', j('news.json'))
+            .replace('%SITE%', os.environ.get('SITE_URL', '').rstrip('/'))
+            .replace('<!--ANALYTICS-->', os.environ.get('ANALYTICS_SNIPPET', '')))
+    os.makedirs(os.path.join(HERE, 'site'), exist_ok=True)
+    open(os.path.join(HERE, 'site', 'index.html'), 'w', encoding='utf-8').write(out)
+    print('built site/index.html')
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'build': build()
+    else: main()
