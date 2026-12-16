@@ -82,6 +82,7 @@ main{padding-bottom:110px}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .seas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sea{background:var(--sub);border-radius:14px;padding:12px 10px;border:2px solid transparent}.sea.now{border-color:var(--blue);background:#fff}.sea .sn{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:2px;flex-wrap:wrap}.sea .sn .tag{margin-left:2px;padding:1px 5px;font-size:11px}.sea .sr{font-size:17px;margin-top:6px}.sea .sr b{font-weight:700}.sea .ss{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}
+.sub{display:flex;align-items:center;gap:12px;margin:32px 0 0;padding:16px 18px;border-radius:18px;background:var(--bluebg)}.sub div{flex:1}.sub b{display:block;font-size:15px;color:var(--blue2)}.sub small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}.subbtn{flex:none;font-size:15px;font-weight:700;color:#fff;background:var(--blue);padding:10px 14px;border-radius:12px}
 .fb{margin:44px 0 0;padding:20px;border-radius:18px;background:var(--sub);text-align:center}.fbq{margin:0;font-size:15px;font-weight:600;color:var(--ink)}.fbb{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}.fbb button{font-size:15px;font-weight:600;padding:10px 16px;border-radius:12px;background:#fff;border:1px solid var(--line)}.fbb button:active{background:var(--bluebg);border-color:var(--blue)}.fbb.why button{font-size:14px;font-weight:500;padding:8px 12px}
 .about h3{font-size:17px;margin:28px 0 8px}
 .about li,.about p{font-size:15px;line-height:1.7;color:var(--ink2)}
@@ -136,6 +137,7 @@ footer a{text-decoration:underline}
 const D=/*DATA*/null;
 const SURVEY=/*SURVEY*/null;
 const Y=/*YEAR*/{};
+const CHAT=/*CHAT*/'';
 const NJ=/*NEWS*/null;const YS=(NJ&&NJ.ys)||{};
 /*IC*/
 const ico=(id,sz=40)=>`<svg width="${sz}" height="${sz}" viewBox="6 6 36 36" aria-hidden="true">${IC[id]||'<circle cx="24" cy="24" r="14" fill="#cfe0fb"/>'}</svg>`;
@@ -219,6 +221,7 @@ function renderNews(){
  const field=NEWS.filter(n=>n.market===mk).map(n=>({photo:n.photo,title:n.type==='new'?`${n.title} 들어왔어요`:n.title,desc:n.desc}));
  const all=[...field,...auto];
  if(all.length)h+=`<div class="sec"><div class="sech"><h2>이번 주 시장 소식</h2><span>${all.length}개</span></div>${all.map(n=>`<a class="news" ${n.href?`href="${n.href}"`:''}><div class="thumb">${n.photo?`<img src="${esc(n.photo)}" alt="">`:ico(n.icon,40)}</div><div><b>${esc(n.title)}</b><small>${esc(n.desc)}</small></div></a>`).join('')}</div>`;
+ h+=sub('news');
  if(mk==='bokjori'){
   const cheap=ALL.filter(i=>{const v=vsMart(i);return v&&v.pct<=-5}).sort((a,b)=>vsMart(a).pct-vsMart(b).pct);
   const mart=ALL.filter(i=>{const v=vsMart(i);return v&&v.pct>=5}).sort((a,b)=>vsMart(b).pct-vsMart(a).pct);
@@ -297,6 +300,10 @@ function fb(key,q){
  if(done)return `<div class="fb"><p class="fbq">${done==='up'?'좋게 봐주셔서 고마워요':'알려주셔서 고마워요. 더 낫게 고칠게요'}</p></div>`;
  return `<div class="fb" data-fbkey="${esc(key)}"><p class="fbq">${q}</p><div class="fbb"><button type="button" data-vote="up" aria-label="도움 됐어요">👍 도움 됐어요</button><button type="button" data-vote="down" aria-label="아쉬워요">👎 아쉬워요</button></div></div>`;
 }
+function sub(where){
+ if(!CHAT)return '';
+ return `<div class="sub"><div><b>시장 소식, 카톡으로 받아보세요</b><small>장 보기 전에 시장박사가 먼저 알려드려요</small></div><a class="subbtn" href="${esc(CHAT)}" target="_blank" rel="noopener" data-sub="${where}">알림 받기</a></div>`;
+}
 function renderItem(id){
  const i=IT[id];if(!i||!i.cur)return '<a class="back" href="#price">‹ 오늘 가격</a><p class="herosub">아직 조사된 가격이 없어요.</p>';
  const v=vsMart(i),y=yr(id),c=chg(i);
@@ -314,6 +321,7 @@ function renderItem(id){
  h+=`<div class="sec ladder"><div class="sech"><h2>어디서 얼마</h2><span>${md(i.cur.to)}까지 · ${esc(i.unit)}</span></div>${rows.map(([n,p,s,me])=>`<div class="row"><div class="l"><div class="nm">${n}${me?'<span class="tag">우리 동네</span>':''}</div>${s?`<div class="un ${s.includes('▼')?'blue':s.includes('▲')?'red':''}">${s}</div>`:''}</div><div class="r"><div class="pr ${p?'':'mute'}" style="${p?'':'font-weight:500;font-size:14px'}">${p?won(p):'—'}</div></div></div>`).join('')}</div>`;
  h+=lineChart(i);
  h+=seasons(i,y);
+ h+=sub('item');
  h+=fb('item:'+id,'이 정보, 도움 됐나요?');
  if(false){const cells=y.g.slice(-52).map(([,g])=>`<i class="${g<=-5?'t':g>=5?'m':''}"></i>`).join('');
   h+=`<div class="sec"><div class="sech"><h2>지난 1년, 어디가 쌌나</h2><span>한 칸 = 한 주</span></div><div class="strip">${cells}</div><div class="legend"><span><i style="background:#2f6fed"></i>시장이 쌈 ${y.trad}주</span><span><i style="background:#e8ebf0"></i>비슷 ${y.same}주</span><span><i style="background:#b8c0cc"></i>마트가 쌈 ${y.mart}주</span></div><p class="note">전통시장(복조리·경동)과 대형마트의 주별 가운데 값을 비교해, 5% 넘게 차이 나면 싼 쪽으로 셌어요.</p></div>`}
@@ -342,6 +350,7 @@ function route(){
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#item/"]');if(a)track('item_click',{item_id:a.getAttribute('href').slice(6),from:where(a),view:curView,market:mk});
+ const sb=e.target.closest('[data-sub]');if(sb)track('subscribe_click',{where:sb.dataset.sub,view:curView,market:mk});
  const vb=e.target.closest('[data-vote]');if(vb){const box=vb.closest('.fb'),key=box.dataset.fbkey,v=vb.dataset.vote;fbSet(key,v);
   const [ctx,item]=key.split(':');track('feedback',{vote:v,context:ctx,item_id:item||'',view:curView,market:mk});
   if(v==='up'){box.innerHTML='<p class="fbq">좋게 봐주셔서 고마워요</p>'}

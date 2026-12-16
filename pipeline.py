@@ -139,8 +139,12 @@ def make_news(data, P):
         if not added: break
     return {'auto': out, 'ys': YS}
 
+def cfg():
+    f = os.path.join(HERE, 'data', 'config.json')
+    return json.load(open(f)) if os.path.exists(f) else {}
+
 def analytics():
-    c = json.load(open(os.path.join(HERE, 'data', 'config.json'))) if os.path.exists(os.path.join(HERE, 'data', 'config.json')) else {}
+    c = cfg()
     ga, cl = c.get('ga', ''), c.get('clarity', '')
     out = ''
     if ga:
@@ -156,7 +160,8 @@ def build():
     out = (t.replace('/*IC*/', ic).replace('/*DATA*/null', j('data.json')).replace('/*SURVEY*/null', j('survey.json'))
             .replace('/*YEAR*/{}', j('year.json')).replace('/*NEWS*/null', j('news.json'))
             .replace('%SITE%', (os.environ.get('SITE_URL') or 'https://sinjhya.github.io/dr-market').rstrip('/'))
-            .replace('<!--ANALYTICS-->', analytics()))
+            .replace('<!--ANALYTICS-->', analytics())
+            .replace("/*CHAT*/''", json.dumps(cfg().get('chat', ''))))
     os.makedirs(os.path.join(HERE, 'site'), exist_ok=True)
     open(os.path.join(HERE, 'site', 'index.html'), 'w', encoding='utf-8').write(out)
     print('built site/index.html')
