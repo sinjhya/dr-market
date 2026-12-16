@@ -216,8 +216,7 @@ function renderNews(){
  }
  const R=reasons();const k=R.length?dayIdx()%R.length:0;const r=R[k];
  h+=`<p class="date">${M.full} · ${md(D.end)} 업데이트</p>`;
- if(r){h+=`<p class="pre">${r.pre}</p><h1 class="hero">${r.id?`<a href="#item/${r.id}">${r.main}</a>`:esc(r.main)}</h1><p class="herosub">${esc(r.sub)}</p>`;
-  if(R.length>1)h+=`<div class="dots" aria-label="오늘의 이유 ${k+1}/${R.length}, 날마다 바뀌어요">${R.map((_,j)=>`<b class="${j===k?'on':''}"></b>`).join('')}</div>`}
+ if(r){h+=`<p class="pre">${r.pre}</p><h1 class="hero">${r.id?`<a href="#item/${r.id}">${r.main}</a>`:esc(r.main)}</h1><p class="herosub">${esc(r.sub)}</p>`}
  const auto=mk==='bokjori'?autoNews():[];
  const field=NEWS.filter(n=>n.market===mk).map(n=>({photo:n.photo,title:n.type==='new'?`${n.title} 들어왔어요`:n.title,desc:n.desc}));
  const all=[...field,...auto];
