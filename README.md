@@ -10,6 +10,6 @@
 
 ## 설정 (한 번만)
 1. Settings → Secrets and variables → Actions → **Secrets**: `KAMIS_KEY` = 공공데이터포털 인증키
-2. 같은 화면 **Variables**: `SITE_URL` = 사이트 주소 (예: https://아이디.github.io/baechu-dosa)
+2. (선택) 주소를 바꿀 때만 Variables에 `SITE_URL` 설정. 기본값은 https://sinjhya.github.io/baechu-dosa
 3. Settings → Pages → Source: **GitHub Actions**
 4. Actions 탭 → "가격 갱신과 배포" → Run workflow 로 첫 배포
