@@ -139,6 +139,16 @@ def make_news(data, P):
         if not added: break
     return {'auto': out, 'ys': YS}
 
+def analytics():
+    c = json.load(open(os.path.join(HERE, 'data', 'config.json'))) if os.path.exists(os.path.join(HERE, 'data', 'config.json')) else {}
+    ga, cl = c.get('ga', ''), c.get('clarity', '')
+    out = ''
+    if ga:
+        out += f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{ga}",{{send_page_view:false}});</script>\n'
+    if cl:
+        out += f'<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{cl}");</script>\n'
+    return out
+
 def build():
     j = lambda f: json.dumps(json.load(open(os.path.join(HERE, 'data', f))), ensure_ascii=False).replace('<', '\\u003c')
     t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
@@ -146,7 +156,7 @@ def build():
     out = (t.replace('/*IC*/', ic).replace('/*DATA*/null', j('data.json')).replace('/*SURVEY*/null', j('survey.json'))
             .replace('/*YEAR*/{}', j('year.json')).replace('/*NEWS*/null', j('news.json'))
             .replace('%SITE%', (os.environ.get('SITE_URL') or 'https://sinjhya.github.io/baechu-dosa').rstrip('/'))
-            .replace('<!--ANALYTICS-->', os.environ.get('ANALYTICS_SNIPPET', '')))
+            .replace('<!--ANALYTICS-->', analytics()))
     os.makedirs(os.path.join(HERE, 'site'), exist_ok=True)
     open(os.path.join(HERE, 'site', 'index.html'), 'w', encoding='utf-8').write(out)
     print('built site/index.html')

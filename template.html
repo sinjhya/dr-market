@@ -117,6 +117,8 @@ footer a{text-decoration:underline}
 <li>이번 주 가격은 최근 5개 조사일의 가운데 값(중앙값), 지난주는 그 직전 5개 조사일이에요. 변동률 = 이번 주 ÷ 지난주 − 1.</li></ol>
 <h3>첫 문장은 이렇게 골라요</h3>
 <p>그 주에 사실인 것만 써요. 순서는 ① 시장 행사 ② 새로 들어온 상품 ③ 지난주보다 15% 넘게 내린 품목 ④ 마트보다 5% 넘게 싼 품목(많이 사는 품목 먼저)이에요. 후보가 여러 개면 날마다 바꿔서 보여줘요. 하나도 없으면 지난 1년 중 75% 넘는 주에 시장이 쌌던 품목을 보여줘요.</p>
+<h3>방문 통계</h3>
+<p>더 나은 화면을 만들기 위해 Google Analytics와 Microsoft Clarity로 어떤 화면을 보고 무엇을 눌렀는지 익명으로 모아요. 이름·연락처 같은 개인정보는 받지 않아요.</p>
 <h3>알아두세요</h3>
 <p>시장 가격은 가게·크기·시간대마다 달라요. aT 조사는 시장 안 몇몇 가게의 값이라, 며칠씩 같은 값이 이어지기도 해요. 어느 가게에서 살지는 직접 보고 골라주세요.</p>
 </section>
@@ -306,6 +308,13 @@ function renderItem(id){
   h+=`<div class="sec"><div class="sech"><h2>지난 1년, 어디가 쌌나</h2><span>한 칸 = 한 주</span></div><div class="strip">${cells}</div><div class="legend"><span><i style="background:#2f6fed"></i>시장이 쌈 ${y.trad}주</span><span><i style="background:#e8ebf0"></i>비슷 ${y.same}주</span><span><i style="background:#b8c0cc"></i>마트가 쌈 ${y.mart}주</span></div><p class="note">전통시장(복조리·경동)과 대형마트의 주별 가운데 값을 비교해, 5% 넘게 차이 나면 싼 쪽으로 셌어요.</p></div>`}
  return h;
 }
+const CH=(()=>{try{const q=new URLSearchParams(location.search);return q.get('ch')||q.get('utm_source')||'direct'}catch(e){return 'direct'}})();
+function track(ev,p){p=Object.assign({ch:CH},p||{});try{if(window.gtag)gtag('event',ev,p)}catch(e){}try{if(window.clarity){clarity('event',ev);if(p.item_id)clarity('set','item',p.item_id)}}catch(e){}}
+try{if(window.gtag)gtag('set','user_properties',{ch:CH});if(window.clarity)clarity('set','ch',CH)}catch(e){}
+let seenScroll={},seenShelf={},curView='';
+function where(el){if(el.closest('.hero'))return 'headline';if(el.closest('.news'))return 'news';if(el.closest('.row'))return 'list';const s=el.closest('.sec');const h=s&&s.querySelector('h2');return h?h.textContent:'etc'}
+window.addEventListener('scroll',()=>{const h=document.documentElement;const pct=(h.scrollTop+innerHeight)/h.scrollHeight*100;[50,90].forEach(x=>{const k=curView+x;if(pct>=x&&!seenScroll[k]){seenScroll[k]=1;track('scroll_depth',{view:curView,percent:x})}})},{passive:true});
+document.addEventListener('scroll',e=>{const s=e.target;if(!(s instanceof Element)||!s.classList.contains('shelf'))return;const h=s.closest('.sec')?.querySelector('h2')?.textContent||'';const k=curView+h;if(s.scrollLeft>40&&!seenShelf[k]){seenShelf[k]=1;track('shelf_scroll',{view:curView,shelf:h})}},{capture:true,passive:true});
 function route(){
  const hs=location.hash.slice(1)||'news';const [v,arg]=hs.split('/');
  const view=['news','price','item','about'].includes(v)?v:'news';
@@ -316,14 +325,20 @@ function route(){
  const tab=view==='item'||view==='about'?null:view;
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0);
+ curView=view;seenScroll={};seenShelf={};
+ track('page_view',{page_title:view==='item'?'item:'+(arg||''):view,page_location:location.href,page_path:'/'+(location.hash||'#news'),market:mk});
+ if(view==='item')track('view_item_detail',{item_id:arg});
 }
 document.addEventListener('click',e=>{
- const m=e.target.closest('[data-mk]');if(m){mk=m.dataset.mk;try{localStorage.setItem('mk',mk)}catch(_){}document.getElementById('v-news').innerHTML=renderNews();return}
+ const a=e.target.closest('a[href^="#item/"]');if(a)track('item_click',{item_id:a.getAttribute('href').slice(6),from:where(a),view:curView,market:mk});
+ const tb=e.target.closest('nav.tabs a');if(tb)track('tab_click',{tab:tb.dataset.tab});
+ if(e.target.closest('a[href="#about"]'))track('about_click',{});
+ const m=e.target.closest('[data-mk]');if(m){track('market_select',{market:m.dataset.mk});mk=m.dataset.mk;try{localStorage.setItem('mk',mk)}catch(_){}document.getElementById('v-news').innerHTML=renderNews();return}
  if(e.target.closest('[data-back]')){if(history.length>1)history.back();else location.hash='#price';return}
- const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;document.getElementById('v-price').innerHTML=renderPrice()}
+ const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;track('category_select',{category:cat});document.getElementById('v-price').innerHTML=renderPrice()}
 });
 const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
-document.getElementById('shareBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('링크를 복사했어요. 카톡에 붙여넣어 보내세요')}catch(e){toast('주소창의 링크를 복사해 주세요')}});
+document.getElementById('shareBtn').addEventListener('click',async()=>{track('share_click',{view:curView});try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('링크를 복사했어요. 카톡에 붙여넣어 보내세요')}catch(e){toast('주소창의 링크를 복사해 주세요')}});
 window.addEventListener('hashchange',route);
 route();
 </script>
