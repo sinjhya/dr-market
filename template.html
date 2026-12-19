@@ -141,13 +141,14 @@ const Y=/*YEAR*/{};
 const CHAT=/*CHAT*/'';
 const NJ=/*NEWS*/null;const YS=(NJ&&NJ.ys)||{};
 /*IC*/
+IC.jjokpa=IC.jjokpa||IC.leek;
 const ico=(id,sz=40)=>`<svg width="${sz}" height="${sz}" viewBox="6 6 36 36" aria-hidden="true">${IC[id]||'<circle cx="24" cy="24" r="14" fill="#cfe0fb"/>'}</svg>`;
 const MKT=[
  {id:'bokjori',name:'복조리',full:'길동복조리시장'},
  {id:'dunchon',name:'둔촌',full:'둔촌역전통시장'},
  {id:'amsa',name:'암사',full:'암사종합시장'}];
 const FIRST='12월 21일';
-const W={apple:2.3,tangerine:1.8,strawberry:1.5,cabbage:1.3,tomato:1.3,garlic:1.3,sweetpotato:1.0,leek:.9,onion:.7,lettuce:.6,radish:.6,potato:.6,cucumber:.6,pepper:.6,paprika:.6,zucchini:.5,spinach:.3,oyster:.3,enoki:.3,king:.3,hallabong:.5};
+const W={apple:2.3,tangerine:1.8,strawberry:1.5,cabbage:1.3,tomato:1.3,garlic:1.3,sweetpotato:1.0,leek:.9,onion:.7,lettuce:.6,radish:.6,potato:.6,cucumber:.6,pepper:.6,paprika:.6,zucchini:.5,spinach:.3,jjokpa:.3,oyster:.3,enoki:.3,king:.3,hallabong:.5};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const num=n=>Math.round(n).toLocaleString('ko-KR');
@@ -155,9 +156,9 @@ const r10=n=>Math.round(n/10)*10;
 const ga=w=>{const c=w.charCodeAt(w.length-1);return(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'가'};
 const ymd=s=>new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));
 const md=s=>{const d=ymd(s);return `${d.getMonth()+1}월 ${d.getDate()}일`};
-const UNIT={spinach:['한 근',3.75,'375g'],lettuce:['한 근',3.75,'375g'],pepper:['한 봉',2,'200g'],potato:['1kg',10,''],oyster:['한 팩',2,'200g'],king:['한 팩',4,'400g'],enoki:['한 봉',1,'150g'],cucumber:['1개',.1,''],apple:['1개',.1,''],tangerine:['1개',.1,''],leek:['한 단',1,'1kg'],strawberry:['한 팩',1,'500g']};
+const UNIT={spinach:['한 근',3.75,'375g'],lettuce:['한 근',3.75,'375g'],pepper:['한 봉',2,'200g'],potato:['1kg',10,''],oyster:['한 팩',2,'200g'],king:['한 팩',4,'400g'],enoki:['한 봉',1,'150g'],cucumber:['1개',.1,''],apple:['1개',.1,''],tangerine:['3kg',3,'','1kg'],leek:['한 단',1,'1kg'],strawberry:['한 팩',1,'500g']};
 const PK=['bokjori','gyeongdong','mart','martLo','martHi','dept','ssm'];
-D.items.forEach(i=>{const u=UNIT[i.id];if(!u)return;const f=u[1];const sc=o=>{if(o)PK.forEach(k=>{if(typeof o[k]==='number')o[k]=Math.round(o[k]*f/10)*10})};sc(i.cur);sc(i.prv);(i.weeks||[]).forEach(sc);i.unit=u[0]+(u[2]?`(${u[2]})`:'');i.aunit=true});
+D.items.forEach(i=>{const u=UNIT[i.id];if(!u||(u[3]&&i.unit!==u[3]))return;const f=u[1];const sc=o=>{if(o)PK.forEach(k=>{if(typeof o[k]==='number')o[k]=Math.round(o[k]*f/10)*10})};sc(i.cur);sc(i.prv);(i.weeks||[]).forEach(sc);i.unit=u[0]+(u[2]?`(${u[2]})`:'');i.aunit=true});
 const ALL=D.items.filter(i=>i.cur);
 const IT=Object.fromEntries(D.items.map(i=>[i.id,i]));
 const NEWS=(SURVEY&&SURVEY.news)||[];

@@ -13,10 +13,11 @@ from kamis import get
 ITEMS = [('cabbage','배추',200,211,'채소',0),('leek','대파',200,246,'채소',0),('radish','무',200,231,'채소',0),('onion','양파',200,245,'채소',0),
 ('garlic','깐마늘',200,258,'채소',0),('tomato','토마토',200,225,'채소',0),('potato','감자',100,152,'채소',0),('cucumber','오이',200,223,'채소',0),
 ('lettuce','상추',200,214,'채소',0),('pepper','풋고추',200,242,'채소',0),('paprika','파프리카',200,256,'채소',0),('zucchini','애호박',200,224,'채소',0),
-('oyster','느타리버섯',300,315,'버섯',0),('enoki','팽이버섯',300,316,'버섯',0),('king','새송이버섯',300,317,'버섯',0),('apple','사과',400,411,'과일',0),
+('jjokpa','쪽파',200,246,'채소',0),('oyster','느타리버섯',300,315,'버섯',0),('enoki','팽이버섯',300,316,'버섯',0),('king','새송이버섯',300,317,'버섯',0),('apple','사과',400,411,'과일',0),
 ('spinach','시금치',200,213,'채소',1),('sweetpotato','고구마',100,151,'채소',1),('tangerine','감귤',400,415,'과일',1),('strawberry','딸기',200,226,'과일',1),('hallabong','한라봉',400,439,'과일',1)]
-W = {'apple':2.3,'tangerine':1.8,'strawberry':1.5,'cabbage':1.3,'tomato':1.3,'garlic':1.3,'sweetpotato':1.0,'leek':.9,'onion':.7,'lettuce':.6,'radish':.6,'potato':.6,'cucumber':.6,'pepper':.6,'paprika':.6,'zucchini':.5,'spinach':.3,'oyster':.3,'enoki':.3,'king':.3}
-PREF = {'pepper':'풋고추(녹광 등)','lettuce':'청'}
+W = {'apple':2.3,'tangerine':1.8,'strawberry':1.5,'cabbage':1.3,'tomato':1.3,'garlic':1.3,'sweetpotato':1.0,'leek':.9,'onion':.7,'lettuce':.6,'radish':.6,'potato':.6,'cucumber':.6,'pepper':.6,'paprika':.6,'zucchini':.5,'spinach':.3,'jjokpa':.3,'oyster':.3,'enoki':.3,'king':.3}
+PREF = {'pepper':'풋고추(녹광 등)','lettuce':'청','leek':'대파','jjokpa':'쪽파'}
+PROBE = {}
 
 def grp(n):
     if n == '복조리': return 'bokjori'
@@ -48,7 +49,22 @@ def main():
         r = []
         for a, b in halves: r += fetch(c, i, a.strftime('%Y%m%d'), b.strftime('%Y%m%d'))
         r = [x for x in r if x['grd_nm'] in ('상품','M과') and grp(x['mrkt_nm'])]
-        if iid in PREF and any(x['vrty_nm'] == PREF[iid] for x in r): r = [x for x in r if x['vrty_nm'] == PREF[iid]]
+        if c == 200 and i == 246: PROBE['파_품종'] = dict(Counter(x['vrty_nm'] for x in r))
+        if iid in PREF:
+            hit = [x for x in r if PREF[iid] in (x['vrty_nm'] or '')]
+            if not hit and iid == 'jjokpa':
+                for a, b in halves: hit += [x for x in fetch(c, 247, a.strftime('%Y%m%d'), b.strftime('%Y%m%d')) if x['grd_nm'] in ('상품','M과') and grp(x['mrkt_nm'])]
+                PROBE['쪽파_247'] = len(hit)
+            if hit or iid == 'jjokpa': r = hit
+        if iid == 'tangerine' and r:
+            PROBE['감귤_필드'] = {k: v for k, v in r[0].items() if k != 'serviceKey'}
+            def num(v):
+                try: return float(str(v).replace(',', '')) > 0
+                except ValueError: return False
+            kk = next((k for k in r[0] if 'kg' in k.lower() and k != 'unit' and num(r[0].get(k))), None)
+            PROBE['감귤_kg필드'] = kk
+            if kk:
+                r = [dict(x, exmn_dd_prc=str(x[kk]).replace(',', ''), unit='kg', unit_sz='1') for x in r if num(x.get(kk))]
         recent_from = (e - dt.timedelta(days=34)).strftime('%Y%m%d')
         rr = [x for x in r if x['exmn_ymd'] >= recent_from]
         if not rr:
@@ -98,7 +114,7 @@ def main():
     data['end'] = max(alldates) if alldates else END
     news = make_news(data, prices)
     os.makedirs(os.path.join(HERE, 'data'), exist_ok=True)
-    for f, o in [('data.json', data), ('year.json', year), ('news.json', news)]:
+    for f, o in [('data.json', data), ('year.json', year), ('news.json', news), ('probe.json', PROBE)]:
         json.dump(o, open(os.path.join(HERE, 'data', f), 'w'), ensure_ascii=False)
     build()
 
