@@ -83,6 +83,10 @@ main{padding-bottom:110px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .seas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sea{background:var(--sub);border-radius:14px;padding:12px 10px;border:2px solid transparent}.sea.now{border-color:var(--blue);background:#fff}.sea .sn{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:2px;flex-wrap:wrap}.sea .sn .tag{margin-left:2px;padding:1px 5px;font-size:11px}.sea .sr{font-size:17px;margin-top:6px}.sea .sr b{font-weight:700}.sea .ss{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}
 .sub{display:flex;align-items:center;gap:12px;margin:32px 0 0;padding:16px 18px;border-radius:18px;background:var(--bluebg)}.sub div{flex:1}.sub b{display:block;font-size:15px;color:var(--blue2)}.sub small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}.subbtn{flex:none;font-size:15px;font-weight:700;color:#fff;background:var(--blue);padding:10px 14px;border-radius:12px}
+.cmp{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:16px;background:var(--sub);margin-top:10px;font-size:15px;color:var(--ink2)}.cmp b{color:var(--ink);font-size:17px}.cmp.win{background:var(--bluebg);color:var(--blue2)}.cmp.win b{color:var(--blue)}
+.regchip{font-size:14px;padding:7px 14px}.more{display:block;font-size:14px;color:var(--blue);padding:12px 0 0;font-weight:600}
+.regs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}.regs button{padding:14px 0;border-radius:14px;background:var(--sub);font-size:16px;font-weight:600}.regs button.on{background:var(--bluebg);color:var(--blue);outline:2px solid var(--blue)}
+.cpbtn{display:flex;align-items:center;justify-content:space-between;margin:28px 0 0;padding:16px 18px;border-radius:16px;background:var(--sub)}.cpbtn b{display:block;font-size:15px}.cpbtn small{display:block;font-size:13px;color:var(--mute);margin-top:2px}.cpbtn span{font-size:22px;color:var(--mute)}
 .fb{margin:44px 0 0;padding:20px;border-radius:18px;background:var(--sub);text-align:center}.fbq{margin:0;font-size:15px;font-weight:600;color:var(--ink)}.fbb{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}.fbb button{font-size:15px;font-weight:600;padding:10px 16px;border-radius:12px;background:#fff;border:1px solid var(--line)}.fbb button:active{background:var(--bluebg);border-color:var(--blue)}.fbb.why button{font-size:14px;font-weight:500;padding:8px 12px}
 .about h3{font-size:17px;margin:28px 0 8px}
 .about li,.about p{font-size:15px;line-height:1.7;color:var(--ink2)}
@@ -109,6 +113,7 @@ footer a{text-decoration:underline}
 <section class="view" id="v-price" aria-label="오늘 가격"></section>
 <section class="view" id="v-item" aria-label="품목 상세"></section>
 <section class="view" id="v-msg" aria-label="소식 메시지"></section>
+<section class="view" id="v-region" aria-label="지역 선택"></section>
 <section class="view about" id="v-about" aria-label="조사 방법">
 <a class="back" href="#news">‹ 돌아가기</a>
 <h1 class="title">이렇게 조사하고 비교해요</h1>
@@ -129,8 +134,9 @@ footer a{text-decoration:underline}
 </div></main>
 
 <nav class="tabs" aria-label="메뉴"><div class="wrap">
-<a href="#news" data-tab="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l8-6 8 6v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>시장 소식</a>
-<a href="#price" data-tab="price"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M5 15l4-4 3 3 6-7"/></svg>오늘 가격</a>
+<a href="#news" data-tab="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l8-6 8 6v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>이번 주</a>
+<a href="#price" data-tab="price"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>품목별 가격</a>
+<a href="/*CHATURL*/" target="_blank" rel="noopener" data-sub="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg>소식 받기</a>
 </div></nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -156,9 +162,9 @@ const r10=n=>Math.round(n/10)*10;
 const ga=w=>{const c=w.charCodeAt(w.length-1);return(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'가'};
 const ymd=s=>new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));
 const md=s=>{const d=ymd(s);return `${d.getMonth()+1}월 ${d.getDate()}일`};
-const UNIT={spinach:['한 근',3.75,'375g'],lettuce:['한 근',3.75,'375g'],pepper:['한 봉',2,'200g'],potato:['1kg',10,''],oyster:['한 팩',2,'200g'],king:['한 팩',4,'400g'],enoki:['한 봉',1,'150g'],cucumber:['1개',.1,''],apple:['1개',.1,''],tangerine:['3kg',3,'','1kg'],leek:['한 단',1,'1kg'],strawberry:['한 팩',1,'500g']};
+const UNIT={spinach:['한 근',3.75,'375g'],lettuce:['한 근',3.75,'375g'],pepper:['한 봉',2,'200g'],potato:['1kg',10,''],oyster:['한 팩',2,'200g'],king:['한 팩',4,'400g'],enoki:['한 봉',1,'150g'],cucumber:['1개',.1,''],apple:['1개',.1,''],tangerine:['3kg',3/0.9,'','10개'],leek:['한 단',1,'1kg'],strawberry:['한 팩',1,'500g']};
 const PK=['bokjori','gyeongdong','mart','martLo','martHi','dept','ssm'];
-D.items.forEach(i=>{const u=UNIT[i.id];if(!u||(u[3]&&i.unit!==u[3]))return;const f=u[1];const sc=o=>{if(o)PK.forEach(k=>{if(typeof o[k]==='number')o[k]=Math.round(o[k]*f/10)*10})};sc(i.cur);sc(i.prv);(i.weeks||[]).forEach(sc);i.unit=u[0]+(u[2]?`(${u[2]})`:'');i.aunit=true});
+D.items.forEach(i=>{const u=UNIT[i.id];if(!u||(u[3]&&i.unit!==u[3]))return;const f=u[1];const sc=o=>{if(o)PK.forEach(k=>{if(typeof o[k]==='number')o[k]=Math.round(o[k]*f/10)*10})};sc(i.cur);sc(i.prv);(i.weeks||[]).forEach(sc);Object.values(D.regions||{}).forEach(R=>{const o=R[i.id];if(o)['t','m','tp','mp','mLo','mHi'].forEach(k=>{if(typeof o[k]==='number')o[k]=Math.round(o[k]*f/10)*10})});i.unit=u[0]+(u[2]?`(${u[2]})`:'');i.aunit=true});
 const ALL=D.items.filter(i=>i.cur);
 const IT=Object.fromEntries(D.items.map(i=>[i.id,i]));
 const NEWS=(SURVEY&&SURVEY.news)||[];
@@ -320,7 +326,7 @@ function buildMsg(){
  return {text:L.join('\n'),tag};
 }
 function renderMsg(){
- const m=buildMsg();
+ const m=buildMsg2();
  return `<h1 class="title">오늘 소식 메시지</h1><p class="date" style="margin-top:4px">${md(D.end)} 조사 데이터로 만들었어요 · 꼬리표 ${m.tag}</p>
  <pre id="msgtext" style="white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.6;background:var(--sub);border-radius:18px;padding:18px;margin:20px 0 0">${esc(m.text)}</pre>
  <button class="btn" type="button" id="copyMsg" style="width:100%;margin-top:16px;padding:14px;font-size:16px">메시지 복사하기</button>
@@ -349,6 +355,91 @@ function renderItem(id){
   h+=`<div class="sec"><div class="sech"><h2>지난 1년, 어디가 쌌나</h2><span>한 칸 = 한 주</span></div><div class="strip">${cells}</div><div class="legend"><span><i style="background:#2f6fed"></i>시장이 쌈 ${y.trad}주</span><span><i style="background:#e8ebf0"></i>비슷 ${y.same}주</span><span><i style="background:#b8c0cc"></i>마트가 쌈 ${y.mart}주</span></div><p class="note">전통시장(복조리·경동)과 대형마트의 주별 가운데 값을 비교해, 5% 넘게 차이 나면 싼 쪽으로 셌어요.</p></div>`}
  return h;
 }
+/* ===== 가격비교 (시장·마트·쿠팡) ===== */
+const CP=/*CP*/null;
+const REGS=D.regionList||['서울'];
+let REG='서울';try{const s=localStorage.getItem('reg');if(REGS.includes(s))REG=s}catch(e){}
+const SN={t:'전통시장',m:'대형마트',c:'쿠팡'},SN2={t:'시장',m:'마트',c:'쿠팡'};
+if(!D.regions||!Object.keys(D.regions).length){D.regions={'서울':{}};D.items.forEach(i=>{if(!i.cur)return;const c=i.cur,v=i.prv||{},o={};const tt=c.bokjori??c.gyeongdong;if(tt)o.t=tt;const tp=v.bokjori??v.gyeongdong;if(tp)o.tp=tp;if(c.mart)o.m=c.mart;if(v.mart)o.mp=v.mart;if(c.martLo)o.mLo=c.martLo;if(c.martHi)o.mHi=c.martHi;o.tn=c.bokjori?['복조리']:['경동'];D.regions['서울'][i.id]=o});D.regionList=['서울']}
+const rp=id=>((D.regions||{})[REG]||{})[id]||{};
+const cpOf=id=>{const c=CP&&CP.items&&CP.items[id];return c?{p:Math.round(c.price/c.per/10)*10,c}:null};
+function prices(i){const r=rp(i.id),o={};if(r.t)o.t=r.t;if(r.m)o.m=r.m;const c=cpOf(i.id);if(c)o.c=c.p;return o}
+const STORES=()=>{const has=k=>ALL.some(i=>prices(i)[k]);return ['t','c','m'].filter(has)};
+function basket(){
+ const S=STORES(),L=ALL.filter(i=>{const p=prices(i);return S.every(k=>p[k])});
+ const tot=k=>L.reduce((a,i)=>a+prices(i)[k],0);
+ const single=S.map(k=>({k,v:tot(k)})).sort((a,b)=>a.v-b.v);
+ const pairs=[];for(let a=0;a<S.length;a++)for(let b=a+1;b<S.length;b++){const ks=[S[a],S[b]];pairs.push({ks,v:L.reduce((s,i)=>s+Math.min(...ks.map(k=>prices(i)[k])),0)})}
+ pairs.sort((a,b)=>a.v-b.v);
+ const best=pairs[0]||{ks:[single[0].k],v:single[0].v};
+ const G={};S.forEach(k=>G[k]=[]);
+ L.forEach(i=>{const p=prices(i);const sorted=S.slice().sort((a,b)=>p[a]-p[b]||(best.ks.includes(b)-best.ks.includes(a)));const w=sorted[0];G[w].push({i,p:p[w],gap:p[sorted[1]]-p[w],second:sorted[1]})});
+ Object.values(G).forEach(a=>a.sort((x,y)=>y.gap-x.gap));
+ return {S,L,single,best,G};
+}
+function regionChip(){return `<button class="chip regchip" type="button" data-goreg="1" aria-label="지역 바꾸기">📍 ${esc(REG)} ▾</button>`}
+function renderWeek(){
+ const B=basket(),end=md(D.end);
+ let h=`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">${regionChip()}<span class="date" style="margin:0">${end} 기준</span></div>`;
+ if(!B.L.length){return h+`<div class="sec"><div class="empty">${esc(REG)}은 아직 비교할 가격이 모이지 않았어요.</div></div>`}
+ const sv=B.single[0].v-B.best.v,spread=(B.single[B.single.length-1].v/B.single[0].v-1)*100;
+ const pairName=B.best.ks.map(k=>SN2[k]).join(' + ');
+ h+=`<p class="pre" style="margin-top:22px">이번 주 장보기 ${B.L.length}개,</p>`;
+ if(sv>=500)h+=`<h1 class="hero">나눠 사면 <em>${num(r10(sv))}원</em> 아껴요</h1><p class="herosub">한 곳에서 다 사면 세 곳 차이는 ${spread<1?'1%':Math.round(spread)+'%'}${spread<5?'도 안 나요':' 정도예요'}</p>`;
+ else h+=`<h1 class="hero"><em>${SN[B.single[0].k]}</em> 한 곳에서<br>사도 충분해요</h1><p class="herosub">나눠 사도 ${num(r10(sv))}원 차이예요</p>`;
+ h+=`<div class="cmp"><span>${SN[B.single[0].k]}에서만</span><b>${won(B.single[0].v)}</b></div><div class="cmp win"><span>${pairName} 나눠 사기</span><b>${won(B.best.v)}</b></div>`;
+ const ICN={t:'🥬',c:'🛒',m:'🏬'};
+ ['c','t','m'].filter(k=>B.G[k]&&B.G[k].length).forEach(k=>{
+  h+=`<div class="sec"><div class="sech"><h2>${ICN[k]} ${SN2[k]}에서 사세요</h2><span>${B.G[k].length}개</span></div>`+B.G[k].slice(0,4).map(x=>`<a class="row" href="#item/${x.i.id}">${ico(x.i.id,32)}<div class="l"><div class="nm">${esc(x.i.name)} <span style="font-size:13px;color:var(--mute);font-weight:400">${esc(x.i.unit)}</span></div><div class="un">${SN2[x.second]}보다 ${num(r10(x.gap))}원 싸요</div></div><div class="r"><div class="pr blue">${won(x.p)}</div></div></a>`).join('')+(B.G[k].length>4?`<a class="more" href="#price">${SN2[k]}이 싼 품목 ${B.G[k].length}개 모두 보기 ›</a>`:'')+`</div>`});
+ if(REG==='서울'){const an=autoNews().slice(0,3);if(an.length)h+=`<div class="sec"><div class="sech"><h2>이번 주 시장 소식</h2><span>길동복조리시장</span></div>${an.map(n=>`<a class="news" href="${n.href}"><div class="thumb">${ico(n.icon,40)}</div><div><b>${esc(n.title)}</b><small>${esc(n.desc)}</small></div></a>`).join('')}</div>`}
+ h+=sub('week');
+ h+=`<p class="note">비교 기준: 세 곳 가격이 모두 있는 품목을 하나씩 담은 장바구니예요. 시장·마트는 한국농수산식품유통공사(aT) ${esc(REG)} 소매가격(최근 5개 조사일 가운데 값), 쿠팡은 로켓프레시 상품을 시장박사가 ${CP?md(CP.date):''}에 직접 조사해 같은 단위로 환산했어요.</p>`;
+ h+=fb('week','이번 주 비교, 도움 됐나요?');
+ return h;
+}
+function renderPrice2(){
+ const cats=['전체','채소','과일','버섯','제철'];
+ const L=ALL.filter(i=>cat==='전체'||(cat==='제철'?i.season:i.cat===cat)).filter(i=>Object.keys(prices(i)).length);
+ let h=`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">${regionChip()}<span class="date" style="margin:0">${md(D.end)} 기준</span></div><h1 class="title">품목별 가격</h1>`;
+ h+=`<div class="chips" role="group" aria-label="분류" style="margin-top:16px">${cats.map(c=>`<button class="chip" type="button" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}</div><div class="sec" style="margin-top:16px">`;
+ h+=L.map(i=>{const p=prices(i),ks=Object.keys(p).sort((a,b)=>p[a]-p[b]),w=ks[0];
+  const others=ks.slice(1).map(k=>`${SN2[k]} ${num(p[k])}`).join(' · ');
+  return `<a class="row" href="#item/${i.id}">${ico(i.id,36)}<div class="l"><div class="nm">${esc(i.name)} <span style="font-size:13px;color:var(--mute);font-weight:400">${esc(i.unit)}</span></div><div class="un">${others}</div></div><div class="r"><div class="mk" style="margin:0 0 2px">${SN2[w]} 최저</div><div class="pr blue">${won(p[w])}</div></div></a>`}).join('');
+ h+=`</div><p class="note">시장·마트는 aT ${esc(REG)} 조사값, 쿠팡은 로켓프레시 상품을 직접 조사해 같은 단위로 환산한 값이에요. 감귤은 aT가 10개 단위로 조사해서, 한 개 90g으로 보고 3kg 가격으로 바꿨어요.</p>`;
+ return h;
+}
+function renderItem2(id){
+ const i=IT[id];if(!i||!i.cur)return '<button class="back" type="button" data-back>‹ 뒤로</button><p class="herosub">아직 조사된 가격이 없어요.</p>';
+ const p=prices(i),ks=Object.keys(p).sort((a,b)=>p[a]-p[b]),r=rp(id),cp=cpOf(id);
+ let h=`<button class="back" type="button" data-back>‹ 뒤로</button><div style="margin-top:16px">${ico(id,56)}</div><p class="pre">${esc(i.name)} ${esc(i.unit)} · ${esc(REG)}</p>`;
+ if(ks.length>=2){const g=p[ks[1]]-p[ks[0]],pct=g/p[ks[1]]*100;
+  h+=pct<5?`<h1 class="hero">이번 주는<br>어디서 사도 비슷해요</h1><p class="herosub">가장 싼 ${SN2[ks[0]]}와 ${SN2[ks[1]]} 차이가 ${num(r10(g))}원이에요</p>`
+   :`<h1 class="hero">이번 주는<br><em>${SN[ks[0]]}</em>${ga(SN[ks[0]])} 제일 싸요</h1><p class="herosub">두 번째로 싼 ${SN2[ks[1]]}보다 ${num(r10(g))}원 아껴요</p>`}
+ else if(ks.length)h+=`<h1 class="hero">${SN[ks[0]]} ${won(p[ks[0]])}</h1>`;
+ const subs={t:()=>{const c=r.tp?(p.t/r.tp-1)*100:null;return `aT 조사${r.tn&&r.tn.length?' · '+r.tn.join('·'):''}${c!==null&&Math.round(c)?` · 지난주보다 ${c<0?'▼':'▲'}${Math.abs(Math.round(c))}%`:''}`},
+  c:()=>`로켓프레시 ${cp.c.name} 환산 · ${md(CP.date)} 조사`,
+  m:()=>{const c=r.mp?(p.m/r.mp-1)*100:null;return `aT 조사${r.mLo&&r.mHi&&r.mLo!==r.mHi?` · 마트마다 ${num(r.mLo)}~${num(r.mHi)}원`:''}${c!==null&&Math.round(c)?` · 지난주보다 ${c<0?'▼':'▲'}${Math.abs(Math.round(c))}%`:''}`}};
+ h+=`<div class="sec ladder">${ks.map((k,n)=>`<div class="row"><div class="l"><div class="nm">${SN[k]}${n===0&&ks.length>1?'<span class="tag">최저</span>':''}</div><div class="un">${esc(subs[k]())}</div></div><div class="r"><div class="pr ${n===0?'blue':''}">${won(p[k])}</div></div></div>`).join('')}</div>`;
+ if(REG==='서울'){const y=yr(id);h+=seasons(i,y)}
+ if(cp)h+=`<a class="cpbtn" href="https://www.coupang.com/np/search?q=${encodeURIComponent(cp.c.q)}" target="_blank" rel="noopener" data-cp="${id}"><div><b>쿠팡에서 보기</b><small>쿠팡 검색 결과로 이동해요</small></div><span>›</span></a>`;
+ h+=sub('item');h+=fb('item:'+id,'이 정보, 도움 됐나요?');
+ return h;
+}
+function renderRegion(){
+ return `<button class="back" type="button" data-back>‹ 뒤로</button><h1 class="title">어디서 장 보세요?</h1><p class="herosub">가까운 조사 지역의 시장·마트 가격으로 비교해 드려요. 쿠팡은 전국 같은 가격이에요.</p>
+ <div class="regs">${REGS.map(r=>`<button type="button" class="${r===REG?'on':''}" data-reg="${esc(r)}">${esc(r)}</button>`).join('')}</div><p class="note">선택한 지역은 이 기기에 기억돼요. 전통시장 조사가 없는 지역은 마트와 쿠팡만 비교해요.</p>`;
+}
+function buildMsg2(){
+ const B=basket(),d=ymd(D.end),tag=`alarm-${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+ const sv=B.single[0].v-B.best.v,L=[`🥬 시장박사 이번 주 장보기 (${d.getMonth()+1}/${d.getDate()} 기준, ${REG})`,''];
+ L.push(sv>=500?`장보기 ${B.L.length}개, 나눠 사면 ${num(r10(sv))}원 아껴요`:`이번 주는 ${SN[B.single[0].k]} 한 곳에서 사도 충분해요`);
+ L.push(`· ${SN[B.single[0].k]}에서만 ${won(B.single[0].v)} → ${B.best.ks.map(k=>SN2[k]).join('+')} 나눠 사기 ${won(B.best.v)}`,'');
+ const ICN={t:'🥬',c:'🛒',m:'🏬'};
+ ['c','t','m'].filter(k=>B.G[k]&&B.G[k].length).forEach(k=>{L.push(`${ICN[k]} ${SN2[k]}에서: `+B.G[k].slice(0,3).map(x=>`${x.i.name} ${won(x.p)}`).join(', '))});
+ L.push('',`📲 품목별 가격 👉 ${location.origin}${location.pathname}?ch=${tag}`);
+ return {text:L.join('\n'),tag};
+}
+
 const CH=(()=>{try{const q=new URLSearchParams(location.search);return q.get('ch')||q.get('utm_source')||'direct'}catch(e){return 'direct'}})();
 function track(ev,p){p=Object.assign({ch:CH},p||{});try{if(window.gtag)gtag('event',ev,p)}catch(e){}try{if(window.clarity){clarity('event',ev);if(p.item_id)clarity('set','item',p.item_id)}}catch(e){}}
 try{if(window.gtag)gtag('set','user_properties',{ch:CH});if(window.clarity)clarity('set','ch',CH)}catch(e){}
@@ -358,22 +449,26 @@ window.addEventListener('scroll',()=>{const h=document.documentElement;const pct
 document.addEventListener('scroll',e=>{const s=e.target;if(!(s instanceof Element)||!s.classList.contains('shelf'))return;const h=s.closest('.sec')?.querySelector('h2')?.textContent||'';const k=curView+h;if(s.scrollLeft>40&&!seenShelf[k]){seenShelf[k]=1;track('shelf_scroll',{view:curView,shelf:h})}},{capture:true,passive:true});
 function route(){
  const hs=location.hash.slice(1)||'news';const [v,arg]=hs.split('/');
- const view=['news','price','item','about','msg'].includes(v)?v:'news';
+ const view=['news','price','item','about','msg','region'].includes(v)?v:'news';
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
- if(view==='news')document.getElementById('v-news').innerHTML=renderNews();
- if(view==='price')document.getElementById('v-price').innerHTML=renderPrice();
- if(view==='item')document.getElementById('v-item').innerHTML=renderItem(arg);
+ if(view==='news')document.getElementById('v-news').innerHTML=renderWeek();
+ if(view==='price')document.getElementById('v-price').innerHTML=renderPrice2();
+ if(view==='item')document.getElementById('v-item').innerHTML=renderItem2(arg);
+ if(view==='region')document.getElementById('v-region').innerHTML=renderRegion();
  if(view==='msg')document.getElementById('v-msg').innerHTML=renderMsg();
- const tab=view==='item'||view==='about'?null:view;
+ const tab=['item','about','region','msg'].includes(view)?null:view;
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0);
  curView=view;seenScroll={};seenShelf={};
- track('page_view',{page_title:view==='item'?'item:'+(arg||''):view,page_location:location.href,page_path:'/'+(location.hash||'#news'),market:mk});
+ track('page_view',{page_title:view==='item'?'item:'+(arg||''):view,page_location:location.href,page_path:'/'+(location.hash||'#news'),market:mk,region:REG});
  if(view==='item')track('view_item_detail',{item_id:arg});
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#item/"]');if(a)track('item_click',{item_id:a.getAttribute('href').slice(6),from:where(a),view:curView,market:mk});
  if(e.target.closest('#copyMsg')){const tx=document.getElementById('msgtext').textContent;navigator.clipboard.writeText(tx).then(()=>toast('복사했어요. 소식방에 붙여넣으세요'),()=>toast('글을 길게 눌러 직접 복사해 주세요'));return}
+ if(e.target.closest('[data-goreg]')){location.hash='#region';return}
+ const rg=e.target.closest('[data-reg]');if(rg){REG=rg.dataset.reg;try{localStorage.setItem('reg',REG)}catch(_){}track('region_select',{region:REG});location.hash='#news';return}
+ const cpb=e.target.closest('[data-cp]');if(cpb)track('coupang_click',{item_id:cpb.dataset.cp,region:REG});
  const sb=e.target.closest('[data-sub]');if(sb)track('subscribe_click',{where:sb.dataset.sub,view:curView,market:mk});
  const vb=e.target.closest('[data-vote]');if(vb){const box=vb.closest('.fb'),key=box.dataset.fbkey,v=vb.dataset.vote;fbSet(key,v);
   const [ctx,item]=key.split(':');track('feedback',{vote:v,context:ctx,item_id:item||'',view:curView,market:mk});
@@ -385,7 +480,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('a[href="#about"]'))track('about_click',{});
  const m=e.target.closest('[data-mk]');if(m){track('market_select',{market:m.dataset.mk});mk=m.dataset.mk;try{localStorage.setItem('mk',mk)}catch(_){}document.getElementById('v-news').innerHTML=renderNews();return}
  if(e.target.closest('[data-back]')){if(history.length>1)history.back();else location.hash='#price';return}
- const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;track('category_select',{category:cat});document.getElementById('v-price').innerHTML=renderPrice()}
+ const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;track('category_select',{category:cat});document.getElementById('v-price').innerHTML=renderPrice2()}
 });
 const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
 document.getElementById('shareBtn').addEventListener('click',async()=>{const sl=location.origin+location.pathname+'?ch=share'+(location.hash&&location.hash!=='#msg'?location.hash:'');

@@ -8,7 +8,7 @@ import os, json, html, datetime as dt
 
 UNIT = {'spinach': ('한 근', 3.75, '375g'), 'lettuce': ('한 근', 3.75, '375g'), 'pepper': ('한 봉', 2, '200g'),
         'potato': ('1kg', 10, ''), 'oyster': ('한 팩', 2, '200g'), 'king': ('한 팩', 4, '400g'), 'enoki': ('한 봉', 1, '150g'),
-        'cucumber': ('1개', .1, ''), 'apple': ('1개', .1, ''), 'tangerine': ('3kg', 3, '', '1kg'), 'leek': ('한 단', 1, '1kg'),
+        'cucumber': ('1개', .1, ''), 'apple': ('1개', .1, ''), 'tangerine': ('3kg', 3 / 0.9, '', '10개'), 'leek': ('한 단', 1, '1kg'),
         'strawberry': ('한 팩', 1, '500g')}
 W = {'apple': 2.3, 'tangerine': 1.8, 'strawberry': 1.5, 'cabbage': 1.3, 'tomato': 1.3, 'garlic': 1.3, 'sweetpotato': 1.0, 'leek': .9,
      'onion': .7, 'lettuce': .6, 'radish': .6, 'potato': .6, 'cucumber': .6, 'pepper': .6, 'paprika': .6, 'zucchini': .5,

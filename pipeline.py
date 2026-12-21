@@ -39,32 +39,28 @@ def fetch(c, i, d1, d2):
     print(f'::warning title=aT 수집 실패::{c}-{i} {last}', flush=True)
     raise RuntimeError('fetch failed')
 
+def fetch_nat(c, i, d1, d2):
+    for t in range(4):
+        try: return get(c, i, d1, d2, {'cond[se_cd::EQ]':'01'})
+        except Exception as ex:
+            print('  retry nat', type(ex).__name__, flush=True); time.sleep(5)
+    raise RuntimeError('national fetch failed')
+
+REG = {}
+
 def main():
     END = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().strftime('%Y%m%d')
     e = dt.datetime.strptime(END, '%Y%m%d').date()
     start = e - dt.timedelta(days=400)
     halves = [(start, start + dt.timedelta(days=200)), (start + dt.timedelta(days=201), e)]
     data = {'items': [], 'end': None}; year = {}; prices = {}; alldates = set()
+    global REG; REG = {}
     for iid, name, c, i, cat, season in ITEMS:
         r = []
         for a, b in halves: r += fetch(c, i, a.strftime('%Y%m%d'), b.strftime('%Y%m%d'))
         r = [x for x in r if x['grd_nm'] in ('상품','M과') and grp(x['mrkt_nm'])]
-        if c == 200 and i == 246: PROBE['파_품종'] = dict(Counter(x['vrty_nm'] for x in r))
         if iid in PREF:
-            hit = [x for x in r if PREF[iid] in (x['vrty_nm'] or '')]
-            if not hit and iid == 'jjokpa':
-                for a, b in halves: hit += [x for x in fetch(c, 247, a.strftime('%Y%m%d'), b.strftime('%Y%m%d')) if x['grd_nm'] in ('상품','M과') and grp(x['mrkt_nm'])]
-                PROBE['쪽파_247'] = len(hit)
-            if hit or iid == 'jjokpa': r = hit
-        if iid == 'tangerine' and r:
-            PROBE['감귤_필드'] = {k: v for k, v in r[0].items() if k != 'serviceKey'}
-            def num(v):
-                try: return float(str(v).replace(',', '')) > 0
-                except ValueError: return False
-            kk = next((k for k in r[0] if 'kg' in k.lower() and k != 'unit' and num(r[0].get(k))), None)
-            PROBE['감귤_kg필드'] = kk
-            if kk:
-                r = [dict(x, exmn_dd_prc=str(x[kk]).replace(',', ''), unit='kg', unit_sz='1') for x in r if num(x.get(kk))]
+            r = [x for x in r if PREF[iid] in (x['vrty_nm'] or '')]
         recent_from = (e - dt.timedelta(days=34)).strftime('%Y%m%d')
         rr = [x for x in r if x['exmn_ymd'] >= recent_from]
         if not rr:
@@ -92,6 +88,28 @@ def main():
             return o
         cur = agg(set(days[-5:])); prv = agg(set(days[-10:-5]))
         data['items'].append(dict(id=iid, name=name, variety=k[0] if k[0] != name else '', cat=cat, season=bool(season), unit=unit, lastDay=days[-1], cur=cur, prv=prv, weeks=weeks[-6:]))
+        # 전국 지역별 최근 가격 (같은 품종·단위)
+        try:
+            nat = fetch_nat(c, i, (e - dt.timedelta(days=24)).strftime('%Y%m%d'), END)
+            nat = [x for x in nat if x['grd_nm'] in ('상품','M과') and (x['unit_sz'] or '1') + x['unit'] == unit
+                   and (iid in ('cabbage', 'radish') or x['vrty_nm'] == k[0])]
+            by = defaultdict(list)
+            for x in nat: by[x['sgg_nm']].append(x)
+            for reg, xs in by.items():
+                ds = sorted({x['exmn_ymd'] for x in xs}); cd, pd = set(ds[-5:]), set(ds[-10:-5])
+                def md_(rows, kind):
+                    v = [float(x['exmn_dd_prc']) for x in rows if ('유통' in x['mrkt_nm']) == (kind == 'm')]
+                    return v
+                o = {}
+                for kind in ('t', 'm'):
+                    cv = md_([x for x in xs if x['exmn_ymd'] in cd], kind); pv = md_([x for x in xs if x['exmn_ymd'] in pd], kind)
+                    if cv: o[kind] = round(st.median(cv))
+                    if pv: o[kind + 'p'] = round(st.median(pv))
+                    if kind == 'm' and cv: o['mLo'], o['mHi'] = round(min(cv)), round(max(cv))
+                o['tn'] = sorted({x['mrkt_nm'] for x in xs if '유통' not in x['mrkt_nm']})
+                REG.setdefault(reg, {})[iid] = o
+        except Exception as ex:
+            print('  national failed', name, ex, flush=True)
         # 1년치: 같은 단위끼리 주별 가운데 값
         # 같은 단위, 같은 품종끼리 (배추·무는 철마다 품종 이름이 바뀌어서 단위만 맞춤)
         ry = [x for x in r if (x['unit_sz'] or '1') + x['unit'] == unit and (iid in ('cabbage', 'radish') or x['vrty_nm'] == k[0])]
@@ -112,9 +130,12 @@ def main():
                          'chg': sum(1 for a, b in zip(lab, lab[1:]) if a != b), 'g': gaps}
         print(name, unit, len(ser), 'weeks', flush=True)
     data['end'] = max(alldates) if alldates else END
+    order = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종']
+    data['regions'] = REG
+    data['regionList'] = sorted(REG, key=lambda r: (order.index(r) if r in order else 99, r))
     news = make_news(data, prices)
     os.makedirs(os.path.join(HERE, 'data'), exist_ok=True)
-    for f, o in [('data.json', data), ('year.json', year), ('news.json', news), ('probe.json', PROBE)]:
+    for f, o in [('data.json', data), ('year.json', year), ('news.json', news)]:
         json.dump(o, open(os.path.join(HERE, 'data', f), 'w'), ensure_ascii=False)
     build()
 
@@ -174,10 +195,10 @@ def build():
     t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     ic = open(os.path.join(HERE, 'ic.js'), encoding='utf-8').read()
     out = (t.replace('/*IC*/', ic).replace('/*DATA*/null', j('data.json')).replace('/*SURVEY*/null', j('survey.json'))
-            .replace('/*YEAR*/{}', j('year.json')).replace('/*NEWS*/null', j('news.json'))
+            .replace('/*YEAR*/{}', j('year.json')).replace('/*NEWS*/null', j('news.json')).replace('/*CP*/null', j('coupang.json'))
             .replace('%SITE%', (os.environ.get('SITE_URL') or 'https://sinjhya.github.io/dr-market').rstrip('/'))
             .replace('<!--ANALYTICS-->', analytics())
-            .replace("/*CHAT*/''", json.dumps(cfg().get('chat', ''))))
+            .replace("/*CHAT*/''", json.dumps(cfg().get('chat', ''))).replace('/*CHATURL*/', cfg().get('chat', '#')))
     os.makedirs(os.path.join(HERE, 'site'), exist_ok=True)
     open(os.path.join(HERE, 'site', 'index.html'), 'w', encoding='utf-8').write(out)
     import seo
