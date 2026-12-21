@@ -46,7 +46,60 @@ def fetch_nat(c, i, d1, d2):
             print('  retry nat', type(ex).__name__, flush=True); time.sleep(5)
     raise RuntimeError('national fetch failed')
 
-REG = {}
+def national(data, END):
+    """전체 품목 × 전국 지역 최근 가격 (표시 단위로 환산)"""
+    import catalog
+    e = dt.datetime.strptime(END, '%Y%m%d').date()
+    d1 = (e - dt.timedelta(days=24)).strftime('%Y%m%d')
+    try:
+        od = json.load(open(os.path.join(HERE, 'data', 'data.json')))
+        old = od.get('regions') or {} if od.get('catalog') else {}
+    except Exception: old = {}
+    REG, codes, ok = {}, defaultdict(list), set()
+    for row in catalog.C: codes[(row[3], row[4])].append(row)
+    for (c, i), rows in codes.items():
+        try: nat = fetch_nat(c, i, d1, END)
+        except Exception as ex:
+            print('  national failed', c, i, ex, flush=True); continue
+        for iid, name, grp_, _, _, vr, gr, raw, disp, f, _b in rows:
+            xs = [x for x in nat if (vr == '*' or x['vrty_nm'] == vr) and (x['unit_sz'] or '') + x['unit'] == raw
+                  and ((gr == '*') or (x['grd_nm'] == gr) or (gr is None and x['grd_nm'] in ('상품', '-')))]
+            if not xs: continue
+            ok.add(iid)
+            by = defaultdict(list)
+            for x in xs: by[x['sgg_nm']].append(x)
+            for reg, rr in by.items():
+                ds = sorted({x['exmn_ymd'] for x in rr}); cd, pd = set(ds[-5:]), set(ds[-10:-5])
+                kind = lambda x: 'a' if not x['mrkt_nm'] else ('m' if '유통' in x['mrkt_nm'] else 't')
+                o = {}
+                for k in ('t', 'm', 'a'):
+                    cv = [float(x['exmn_dd_prc']) * f for x in rr if x['exmn_ymd'] in cd and kind(x) == k]
+                    pv = [float(x['exmn_dd_prc']) * f for x in rr if x['exmn_ymd'] in pd and kind(x) == k]
+                    if cv: o[k] = int(round(st.median(cv), -1))
+                    if pv: o[k + 'p'] = int(round(st.median(pv), -1))
+                    if k == 'm' and cv: o['mLo'], o['mHi'] = int(round(min(cv), -1)), int(round(max(cv), -1))
+                tn = sorted({x['mrkt_nm'] for x in rr if x['mrkt_nm'] and '유통' not in x['mrkt_nm']})
+                if tn: o['tn'] = tn
+                if o: REG.setdefault(reg, {})[iid] = o
+        print('  national', name, len(nat), flush=True)
+    cities = sorted({r for r in REG if r not in set(catalog.SIDO.values()) and r != '전국'})
+    for city, sido in catalog.SIDO.items():
+        if sido in REG: REG.setdefault(city, {})
+    for city in list(REG):
+        sido = catalog.SIDO.get(city, city)
+        if sido != city and sido in REG:
+            for iid, o in REG[sido].items(): REG[city].setdefault(iid, o)
+    for r in list(REG):
+        if r in set(catalog.SIDO.values()) or r == '전국': del REG[r]
+    for r, items in old.items():  # 이번에 못 받은 품목은 지난 값 유지
+        for iid, o in items.items():
+            if iid not in ok: REG.setdefault(r, {}).setdefault(iid, o)
+    order = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종']
+    data['regions'] = REG
+    data['regionList'] = sorted(REG, key=lambda r: (order.index(r) if r in order else 99, r))
+    data['catalog'] = [dict(id=r[0], name=r[1], g=r[2], u=r[8], b=list(r[10])) for r in catalog.C]
+    data['groups'] = catalog.G
+    data['fav'] = [x for x in catalog.FAV if any(r[0] == x for r in catalog.C)]
 
 def main():
     END = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().strftime('%Y%m%d')
@@ -54,7 +107,6 @@ def main():
     start = e - dt.timedelta(days=400)
     halves = [(start, start + dt.timedelta(days=200)), (start + dt.timedelta(days=201), e)]
     data = {'items': [], 'end': None}; year = {}; prices = {}; alldates = set()
-    global REG; REG = {}
     for iid, name, c, i, cat, season in ITEMS:
         r = []
         for a, b in halves: r += fetch(c, i, a.strftime('%Y%m%d'), b.strftime('%Y%m%d'))
@@ -88,28 +140,6 @@ def main():
             return o
         cur = agg(set(days[-5:])); prv = agg(set(days[-10:-5]))
         data['items'].append(dict(id=iid, name=name, variety=k[0] if k[0] != name else '', cat=cat, season=bool(season), unit=unit, lastDay=days[-1], cur=cur, prv=prv, weeks=weeks[-6:]))
-        # 전국 지역별 최근 가격 (같은 품종·단위)
-        try:
-            nat = fetch_nat(c, i, (e - dt.timedelta(days=24)).strftime('%Y%m%d'), END)
-            nat = [x for x in nat if x['grd_nm'] in ('상품','M과') and (x['unit_sz'] or '1') + x['unit'] == unit
-                   and (iid in ('cabbage', 'radish') or x['vrty_nm'] == k[0])]
-            by = defaultdict(list)
-            for x in nat: by[x['sgg_nm']].append(x)
-            for reg, xs in by.items():
-                ds = sorted({x['exmn_ymd'] for x in xs}); cd, pd = set(ds[-5:]), set(ds[-10:-5])
-                def md_(rows, kind):
-                    v = [float(x['exmn_dd_prc']) for x in rows if ('유통' in x['mrkt_nm']) == (kind == 'm')]
-                    return v
-                o = {}
-                for kind in ('t', 'm'):
-                    cv = md_([x for x in xs if x['exmn_ymd'] in cd], kind); pv = md_([x for x in xs if x['exmn_ymd'] in pd], kind)
-                    if cv: o[kind] = round(st.median(cv))
-                    if pv: o[kind + 'p'] = round(st.median(pv))
-                    if kind == 'm' and cv: o['mLo'], o['mHi'] = round(min(cv)), round(max(cv))
-                o['tn'] = sorted({x['mrkt_nm'] for x in xs if '유통' not in x['mrkt_nm']})
-                REG.setdefault(reg, {})[iid] = o
-        except Exception as ex:
-            print('  national failed', name, ex, flush=True)
         # 1년치: 같은 단위끼리 주별 가운데 값
         # 같은 단위, 같은 품종끼리 (배추·무는 철마다 품종 이름이 바뀌어서 단위만 맞춤)
         ry = [x for x in r if (x['unit_sz'] or '1') + x['unit'] == unit and (iid in ('cabbage', 'radish') or x['vrty_nm'] == k[0])]
@@ -130,9 +160,7 @@ def main():
                          'chg': sum(1 for a, b in zip(lab, lab[1:]) if a != b), 'g': gaps}
         print(name, unit, len(ser), 'weeks', flush=True)
     data['end'] = max(alldates) if alldates else END
-    order = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종']
-    data['regions'] = REG
-    data['regionList'] = sorted(REG, key=lambda r: (order.index(r) if r in order else 99, r))
+    national(data, END)
     news = make_news(data, prices)
     os.makedirs(os.path.join(HERE, 'data'), exist_ok=True)
     for f, o in [('data.json', data), ('year.json', year), ('news.json', news)]:
@@ -190,7 +218,24 @@ def analytics():
         out += f'<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{cl}");</script>\n'
     return out
 
+def coupang_from_csv():
+    """coupang/조사목록.csv → data/coupang.json"""
+    import csv
+    f = os.path.join(HERE, 'coupang', '조사목록.csv')
+    if not os.path.exists(f): return
+    items, dates = {}, []
+    for r in csv.DictReader(open(f, encoding='utf-8-sig')):
+        try: price = float(str(r['가격']).replace(',', '')); amt = float(str(r['용량']).replace(',', ''))
+        except (ValueError, KeyError): continue
+        if price <= 0 or amt <= 0 or (r.get('용량단위') or '').strip() != r['기준단위'].strip(): continue
+        d = (r.get('조사일') or '').strip()
+        items[r['id']] = {'name': r['상품명'].strip(), 'price': int(price), 'amount': amt, 'kind': r['기준단위'].strip(), 'q': r['검색어'].strip(), 'date': d}
+        if d: dates.append(d)
+    json.dump({'date': max(dates) if dates else '', 'items': items}, open(os.path.join(HERE, 'data', 'coupang.json'), 'w'), ensure_ascii=False, indent=1)
+    print('coupang items', len(items))
+
 def build():
+    coupang_from_csv()
     j = lambda f: json.dumps(json.load(open(os.path.join(HERE, 'data', f))), ensure_ascii=False).replace('<', '\\u003c')
     t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     ic = open(os.path.join(HERE, 'ic.js'), encoding='utf-8').read()
