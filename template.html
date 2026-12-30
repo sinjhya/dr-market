@@ -467,7 +467,7 @@ function renderItem2(id){
  h+=`<div class="sec ladder">${ks.map((k,n)=>`<div class="row">${mark(k,n===0)}<div class="l"><div class="nm">${SN[k]}${n===0&&ks.length>1?'<span class="tag">최저</span>':''}</div><div class="un">${esc(subs[k]())}</div></div><div class="r"><div class="pr ${n===0?'blue':''}">${won(p[k])}</div></div></div>`).join('')}</div>`;
  h+=`<button type="button" class="ctb cartb" data-tog="${id}" data-from="item">${inCart(id)?'✓ 장바구니에 담겨 있어요 (빼기)':'장바구니에 담기'}</button>`;
  if(REG==='서울'&&IT[id]&&IT[id].cur){const y=yr(id);if(y)h+=seasons(IT[id],y)}
- if(cp)h+=`<a class="cpbtn" href="https://www.coupang.com/np/search?q=${encodeURIComponent(cp.c.q||ci.name)}" target="_blank" rel="noopener" data-cp="${id}"><div><b>쿠팡에서 보기</b><small>쿠팡 검색 결과로 이동해요</small></div><span>›</span></a>`;
+ if(cp)h+=`<a class="cpbtn" href="${/^https:\/\/(www\.|link\.)?coupang\.com\//.test(cp.c.url||'')?esc(cp.c.url):'https://www.coupang.com/np/search?q='+encodeURIComponent(cp.c.q||ci.name)}" target="_blank" rel="noopener" data-cp="${id}"><div><b>쿠팡에서 보기</b><small>쿠팡 검색 결과로 이동해요</small></div><span>›</span></a>`;
  return h+sub('item')+fb('item:'+id,'이 정보, 도움 됐나요?');
 }
 function renderRegion(){

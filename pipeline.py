@@ -219,20 +219,33 @@ def analytics():
     return out
 
 def coupang_from_csv():
-    """coupang/조사목록.csv → data/coupang.json"""
-    import csv
-    f = os.path.join(HERE, 'coupang', '조사목록.csv')
-    if not os.path.exists(f): return
-    items, dates = {}, []
-    for r in csv.DictReader(open(f, encoding='utf-8-sig')):
-        try: price = float(str(r['가격']).replace(',', '')); amt = float(str(r['용량']).replace(',', ''))
-        except (ValueError, KeyError): continue
-        if price <= 0 or amt <= 0 or (r.get('용량단위') or '').strip() != r['기준단위'].strip(): continue
-        d = (r.get('조사일') or '').strip()
-        items[r['id']] = {'name': r['상품명'].strip(), 'price': int(price), 'amount': amt, 'kind': r['기준단위'].strip(), 'q': r['검색어'].strip(), 'date': d}
-        if d: dates.append(d)
-    json.dump({'date': max(dates) if dates else '', 'items': items}, open(os.path.join(HERE, 'data', 'coupang.json'), 'w'), ensure_ascii=False, indent=1)
-    print('coupang items', len(items))
+    """coupang/daily/YYYYMMDD.csv 들 → data/coupang.json (품목별 최신값) + data/coupang_history.json"""
+    import csv, glob
+    spec = {r['id']: r for r in csv.DictReader(open(os.path.join(HERE, 'coupang', '목록.csv'), encoding='utf-8-sig'))}
+    latest, hist, bad = {}, defaultdict(dict), []
+    for f in sorted(glob.glob(os.path.join(HERE, 'coupang', 'daily', '*.csv'))):
+        for r in csv.DictReader(open(f, encoding='utf-8-sig')):
+            iid = (r.get('id') or '').strip()
+            if iid not in spec or not (r.get('가격') or '').strip(): continue
+            sp = spec[iid]
+            d = (r.get('조사일') or '').strip() or os.path.basename(f)[:8]
+            try: price = float(r['가격'].replace(',', '').replace('원', '')); amt = float(r['용량'].replace(',', ''))
+            except (ValueError, KeyError, AttributeError): bad.append((d, iid, '숫자 아님')); continue
+            if (r.get('용량단위') or '').strip() != sp['기준단위']: bad.append((d, iid, '단위 다름: ' + (r.get('용량단위') or ''))); continue
+            if price <= 0 or amt <= 0: bad.append((d, iid, '0 이하')); continue
+            unitp = round(price / (amt / float(sp['기준량'])), -1)
+            prev = [v for k, v in sorted(hist[iid].items()) if k < d]
+            if prev and not (0.6 <= unitp / prev[-1] <= 1.67): bad.append((d, iid, f'급변 {prev[-1]:.0f}→{unitp:.0f}, 보류')); continue
+            hist[iid][d] = unitp
+            if iid not in latest or d >= latest[iid]['date']:
+                latest[iid] = {'name': (r.get('상품명') or '').strip(), 'price': int(price), 'amount': amt, 'kind': sp['기준단위'],
+                               'q': sp['검색어'], 'date': d, 'url': (r.get('상품링크') or '').strip()}
+    dates = [v['date'] for v in latest.values()]
+    json.dump({'date': max(dates) if dates else '', 'items': latest}, open(os.path.join(HERE, 'data', 'coupang.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(hist, open(os.path.join(HERE, 'data', 'coupang_history.json'), 'w'), ensure_ascii=False)
+    json.dump(bad, open(os.path.join(HERE, 'data', 'coupang_rejected.json'), 'w'), ensure_ascii=False, indent=1)
+    print('coupang items', len(latest), 'rejected', len(bad))
+    for x in bad[-20:]: print('  ::warning::쿠팡 제외', *x)
 
 def build():
     coupang_from_csv()
