@@ -381,7 +381,8 @@ let CART=[];try{CART=JSON.parse(localStorage.getItem('cart')||'[]').filter(x=>CI
 const saveCart=()=>{try{localStorage.setItem('cart',JSON.stringify(CART))}catch(e){}};
 const SN={t:'전통시장',m:'대형마트',a:'평균 소매가',c:'쿠팡'},SN2={t:'시장',m:'마트',a:'평균',c:'쿠팡'},MK={t:'시',m:'마',a:'평',c:'쿠'};
 const rp=id=>((D.regions||{})[REG]||{})[id]||{};
-const cpOf=id=>{const c=CP&&CP.items&&CP.items[id],b=CI[id]&&CI[id].b;if(!c)return null;const per=c.per??(b&&c.kind===b[1]?c.amount/b[0]:null);return per?{p:Math.round(c.price/per/10)*10,c}:null};
+const cpFresh=c=>{const d=String(c.date||CP.date||'');if(d.length!==8)return false;return (Date.now()-new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)))/864e5<=14};
+const cpOf=id=>{const c=CP&&CP.items&&CP.items[id],b=CI[id]&&CI[id].b;if(!c||!cpFresh(c))return null;const per=c.per??(b&&c.kind===b[1]?c.amount/b[0]:null);return per?{p:Math.round(c.price/per/10)*10,c}:null};
 function prices(id){const r=rp(id),o={};['t','m','a'].forEach(k=>{if(r[k])o[k]=r[k]});const c=cpOf(id);if(c)o.c=c.p;return o}
 const ord=p=>Object.keys(p).sort((a,b)=>p[a]-p[b]);
 const mark=(k,big)=>`<span class="mk2 k-${k}${big?' L':''}" title="${SN[k]}">${MK[k]}</span>`;
