@@ -390,6 +390,8 @@ const marks=p=>{const ks=ord(p).reverse();return `<span class="mks">${ks.map((k,
 const thumb=(id,sz=36)=>IC[id]?ico(id,sz):`<span class="ini" style="width:${sz}px;height:${sz}px">${esc(CI[id].name[0])}</span>`;
 const inCart=id=>CART.includes(id);
 function togCart(id,from){if(inCart(id)){CART=CART.filter(x=>x!==id);track('cart_remove',{item_id:id,from})}else{CART.push(id);track('cart_add',{item_id:id,from})}saveCart()}
+const HASCP=()=>CAT.some(c=>cpOf(c.id));
+const STN=()=>HASCP()?'시장·마트·쿠팡':'시장·마트';
 function regionBar(){return hasReg?`<div class="regbar on"><button type="button" class="regw" data-goreg="1">📍 ${esc(REG)} ▾</button><span>${md(D.end)} 조사 기준</span></div>`
  :`<button type="button" class="regbar" data-goreg="1"><span class="regw">📍 ${esc(REG)} ▾</span><b>지역 선택하고 가격 보기 ›</b></button><p class="date" style="text-align:right;margin:6px 0 0">${md(D.end)} 조사 기준</p>`}
 function storeGroups(){
@@ -406,7 +408,7 @@ function cartCalc(){
 function renderWeek(){
  let h=regionBar();
  if(!CART.length){
-  h+=`<div class="cta"><div class="ct1">내 장바구니,<br>어디서 사야 제일 쌀까요?</div><div class="ct2">살 것만 고르면 시장·마트·쿠팡 중<br>어디가 싼지 알려드려요</div><a class="ctb" href="#pick" data-pick="empty">상품 고르고 가격 비교하기</a></div>`;
+  h+=`<div class="cta"><div class="ct1">내 장바구니,<br>어디서 사야 제일 쌀까요?</div><div class="ct2">살 것만 고르면 ${STN()} 중<br>어디가 싼지 알려드려요</div><a class="ctb" href="#pick" data-pick="empty">상품 고르고 가격 비교하기</a></div>`;
   const G=storeGroups();
   h+=`<div class="sec"><div class="sech"><h2>이번 주 여기서 사면 싸요</h2><span>${esc(REG)}</span></div>`+['t','m','c'].filter(k=>G[k].length).map(k=>`<div class="sbox"><div class="sbh">${mark(k)}<b>${SN2[k]}에서 사면 싼 것</b><span>${G[k].length}개</span></div><div class="sbg">${G[k].slice(0,7).map(x=>`<a href="#item/${x.id}">${thumb(x.id,30)}<span>${esc(CI[x.id].name)}</span></a>`).join('')}</div><a class="more" href="#price" data-store="${k}">${G[k].length>7?`${SN2[k]}에서 싼 제품 ${G[k].length}개 모두 보기 ›`:'가격 자세히 보기 ›'}</a></div>`).join('')+`</div>`;
  } else {
@@ -418,14 +420,14 @@ function renderWeek(){
   else if(R.single)h+=`<div class="s2">${cs}<br>나눠 사면 <em>${num(save)}원</em> 아껴요</div><div class="s3">제일 싼 곳에서만 사면 ${won(R.split)}<br>한 곳(${SN2[R.single.k]})에서 다 사면 ${won(R.single.v)}</div>`;
   else h+=`<div class="s2">${cs}<br>제일 싸게 사면 <em>${won(R.split)}</em></div><div class="s3">담은 품목을 한 곳에서 다 파는 데이터가 없어서, 품목마다 제일 싼 곳 가격을 더했어요</div>`;
   if(R.nA)h+=`<div class="s3" style="margin-top:6px">고기·계란·우유 ${R.nA}개는 aT가 지역 평균값만 내서, 시장·마트 어디서 사도 같은 값으로 계산했어요</div>`;
-  if(CP&&R.noC)h+=`<div class="s3" style="margin-top:6px">쿠팡 가격은 ${R.L.length-R.noC}개만 조사돼 있어요</div>`;
+  if(HASCP()&&R.noC)h+=`<div class="s3" style="margin-top:6px">쿠팡 가격은 ${R.L.length-R.noC}개만 조사돼 있어요</div>`;
   h+=`</div><div class="sec" style="margin-top:28px"><div class="sech"><h2>내 장바구니</h2><a href="#pick" data-pick="more" style="color:var(--blue);font-size:15px;font-weight:600">+ 더 담기</a></div>`;
   h+=CART.map(id=>{const p=prices(id),ks=ord(p),c=CI[id];return `<a class="row crow" href="#item/${id}">${thumb(id,32)}<div class="l"><div class="nm">${esc(c.name)}</div><div class="un">${esc(c.u)}</div></div>${ks.length?marks(p)+`<div class="pr">${won(p[ks[0]])}</div>`:'<div class="un">가격 없음</div>'}</a>`}).join('');
   h+=`<div class="legend">${['t','m','c','a'].map(k=>`<span>${mark(k)} ${SN[k]}</span>`).join('')}</div><p class="note">아이콘은 오른쪽으로 갈수록 싸요. 제일 오른쪽 큰 아이콘이 가장 싼 곳이고, 그곳 가격을 보여드려요. 품목을 누르면 세 곳 가격을 모두 볼 수 있어요.</p></div>`;
  }
  if(REG==='서울'){const an=autoNews().slice(0,3);if(an.length)h+=`<div class="sec"><div class="sech"><h2>이번 주 시장 소식</h2><span>길동복조리시장</span></div>${an.map(n=>`<a class="news" href="${n.href}"><div class="thumb">${ico(n.icon,40)}</div><div><b>${esc(n.title)}</b><small>${esc(n.desc)}</small></div></a>`).join('')}</div>`}
  h+=sub('week');
- h+=`<p class="note">시장·마트 가격은 한국농수산식품유통공사(aT) ${esc(REG)} 소매가격(최근 5개 조사일 가운데 값)이에요. 고기·계란·우유는 aT가 시장·마트를 나누지 않고 지역 평균만 내서 '평균 소매가'로 보여드려요. 쿠팡은 로켓프레시 상품을 시장박사가 직접 조사해 같은 단위로 환산했어요.</p>`;
+ h+=`<p class="note">시장·마트 가격은 한국농수산식품유통공사(aT) ${esc(REG)} 소매가격(최근 5개 조사일 가운데 값)이에요. 고기·계란·우유는 aT가 시장·마트를 나누지 않고 지역 평균만 내서 '평균 소매가'로 보여드려요. ${HASCP()?'쿠팡은 로켓프레시 상품을 시장박사가 직접 조사해 같은 단위로 환산했어요.':'쿠팡 가격은 조사 방법을 바꾸는 중이라 잠시 빼고 비교해요.'}</p>`;
  return h+fb('week','이번 주 비교, 도움 됐나요?');
 }
 let pcat='자주 사는 것',pq='';
@@ -462,7 +464,7 @@ function renderItem2(id){
  else if(ks.length)h+=`<h1 class="hero">${SN[ks[0]]} ${won(p[ks[0]])}</h1><p class="herosub">아직 다른 곳 가격이 없어요</p>`;
  else h+=`<h1 class="hero">${esc(REG)} 가격이<br>아직 없어요</h1>`;
  const wk=(a,b)=>{const c=b?(a/b-1)*100:null;return c!==null&&Math.round(c)?` · 지난주보다 ${c<0?'▼':'▲'}${Math.abs(Math.round(c))}%`:''};
- const subs={t:()=>`aT 조사${r.tn?' · '+r.tn.join('·'):''}${wk(p.t,r.tp)}`,c:()=>`로켓프레시 ${cp.c.name} 환산 · ${md(cp.c.date||CP.date)} 조사`,
+ const subs={t:()=>`aT 조사${r.tn?' · '+r.tn.join('·'):''}${wk(p.t,r.tp)}`,c:()=>`로켓프레시 ${cp.c.name} 환산 · ${md(cp.c.date||CP.date)}${cp.c.time&&cp.c.time!=='00'?' '+(+cp.c.time)+'시':''} 조사`,
   m:()=>`aT 조사${r.mLo&&r.mHi&&r.mLo!==r.mHi?` · 마트마다 ${num(r.mLo)}~${num(r.mHi)}원`:''}${wk(p.m,r.mp)}`,a:()=>`aT 조사 · ${esc(REG)} 지역 평균${wk(p.a,r.ap)}`};
  h+=`<div class="sec ladder">${ks.map((k,n)=>`<div class="row">${mark(k,n===0)}<div class="l"><div class="nm">${SN[k]}${n===0&&ks.length>1?'<span class="tag">최저</span>':''}</div><div class="un">${esc(subs[k]())}</div></div><div class="r"><div class="pr ${n===0?'blue':''}">${won(p[k])}</div></div></div>`).join('')}</div>`;
  h+=`<button type="button" class="ctb cartb" data-tog="${id}" data-from="item">${inCart(id)?'✓ 장바구니에 담겨 있어요 (빼기)':'장바구니에 담기'}</button>`;
