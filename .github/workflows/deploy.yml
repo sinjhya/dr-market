@@ -53,6 +53,13 @@ jobs:
           git add data/*.json
           git diff --cached --quiet || git commit -m "가격 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
           git push
+      - name: 쿠팡 결과 저장
+        if: steps.collect.outcome != 'success'
+        run: |
+          git config user.name "baechu-bot"
+          git config user.email "baechu-bot@users.noreply.github.com"
+          git add data/coupang*.json
+          git diff --cached --quiet || (git commit -m "쿠팡 가격 반영 $(TZ=Asia/Seoul date +%Y-%m-%d)" && git push)
       - name: 정적 파일 복사
         run: cp -r static/. site/
       - uses: actions/upload-pages-artifact@v3

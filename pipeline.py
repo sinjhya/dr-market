@@ -245,6 +245,17 @@ def coupang_from_csv():
     json.dump(hist, open(os.path.join(HERE, 'data', 'coupang_history.json'), 'w'), ensure_ascii=False)
     json.dump(bad, open(os.path.join(HERE, 'data', 'coupang_rejected.json'), 'w'), ensure_ascii=False, indent=1)
     print('coupang items', len(latest), 'rejected', len(bad))
+    sm = os.environ.get('GITHUB_STEP_SUMMARY')
+    if sm:
+        from datetime import date
+        new = sorted({d for h in hist.values() for d in h})[-1:] or ['']
+        today_n = sum(1 for h in hist.values() if new[0] in h)
+        stale = [i for i, v in latest.items() if (date.today() - date(int(v['date'][:4]), int(v['date'][4:6]), int(v['date'][6:8]))).days > 14]
+        L = ['## 쿠팡 가격 반영 결과', '', f'- 가장 최근 조사일 **{new[0]}**: {today_n}개 반영',
+             f'- 화면에 쓰는 품목 {len(latest) - len(stale)}개 / 전체 {len(spec)}개 (14일 지나 숨긴 품목 {len(stale)}개)', f'- 제외된 값 {len(bad)}개', '']
+        if bad:
+            L += ['| 조사일 | id | 이유 |', '|---|---|---|'] + [f'| {d} | {i} | {w} |' for d, i, w in bad[-30:]]
+        open(sm, 'a').write('\n'.join(L) + '\n')
     for x in bad[-20:]: print('  ::warning::쿠팡 제외', *x)
 
 def build():
