@@ -74,12 +74,13 @@
   "cucumber": {
    "name": "못생겨도 맛있는 백오이, 5개입, 1개, 500g",
    "price": 5800,
-   "amount": 5.0,
+   "amount": 2.3255813953488373,
    "kind": "개",
    "q": "오이",
    "date": "20270101",
    "time": "13",
-   "url": "https://www.coupang.com/vp/products/6640702737?itemId=15179344178&vendorItemId=82400627602"
+   "url": "https://www.coupang.com/vp/products/6640702737?itemId=15179344178&vendorItemId=82400627602",
+   "g": 500
   },
   "zucchini": {
    "name": "못생겨도 맛있는 애호박 1입, 1개입, 2개, 200g",
@@ -144,12 +145,13 @@
   "apple": {
    "name": "부사 사과, 1개, 1.5kg(소과, 8~10입)",
    "price": 7850,
-   "amount": 9.0,
+   "amount": 4.201680672268908,
    "kind": "개",
    "q": "부사 사과",
    "date": "20270101",
    "time": "13",
-   "url": "https://www.coupang.com/vp/products/8397584509?itemId=24273060371&vendorItemId=91289547063"
+   "url": "https://www.coupang.com/vp/products/8397584509?itemId=24273060371&vendorItemId=91289547063",
+   "g": 1500
   },
   "potato": {
    "name": "밀양 수미 감자(햇), 2kg, 1개",
@@ -414,32 +416,35 @@
   "apple2": {
    "name": "곰곰 시나노골드 못난이 사과, 1개, 1kg(소과, 5~6개입)",
    "price": 4550,
-   "amount": 5.5,
+   "amount": 2.8011204481792715,
    "kind": "개",
    "q": "시나노골드 사과",
    "date": "20270101",
    "time": "13",
-   "url": "https://www.coupang.com/vp/products/9787084631?itemId=29303142357&vendorItemId=96218643286"
+   "url": "https://www.coupang.com/vp/products/9787084631?itemId=29303142357&vendorItemId=96218643286",
+   "g": 1000
   },
   "pear": {
    "name": "당도선별 신고배, 1.5kg(3입), 1팩",
    "price": 7480,
-   "amount": 3.0,
+   "amount": 2.3006134969325154,
    "kind": "개",
    "q": "배",
    "date": "20270101",
    "time": "13",
-   "url": "https://www.coupang.com/vp/products/6108054195?itemId=11493471303&vendorItemId=78768747024"
+   "url": "https://www.coupang.com/vp/products/6108054195?itemId=11493471303&vendorItemId=78768747024",
+   "g": 1500
   },
   "persimmon": {
    "name": "유명산지 경남단감 소과 5입, 700g, 1개",
    "price": 2750,
-   "amount": 5.0,
+   "amount": 3.0434782608695654,
    "kind": "개",
    "q": "단감",
    "date": "20270101",
    "time": "13",
-   "url": "https://www.coupang.com/vp/products/9210647745?itemId=27171771371&vendorItemId=94099797693"
+   "url": "https://www.coupang.com/vp/products/9210647745?itemId=27171771371&vendorItemId=94099797693",
+   "g": 700
   },
   "shine": {
    "name": "모아바이오팜 당도선별 샤인머스캣, 1개, 1kg",
@@ -474,12 +479,13 @@
   "lemon": {
    "name": "썬키스트 미국산 레몬, 350g, 1개",
    "price": 2990,
-   "amount": 1.0,
+   "amount": 2.9166666666666665,
    "kind": "개",
    "q": "레몬",
    "date": "20270101",
    "time": "13",
-   "url": "https://www.coupang.com/vp/products/6398289615?itemId=590968019&vendorItemId=4547350726"
+   "url": "https://www.coupang.com/vp/products/6398289615?itemId=590968019&vendorItemId=4547350726",
+   "g": 350
   },
   "mango": {
    "name": "수플린 베트남산 께오 망고, 1개, 750g(2입)",

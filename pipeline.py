@@ -218,15 +218,29 @@ def analytics():
         out += f'<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{cl}");</script>\n'
     return out
 
+def name_grams(name):
+    """상품명에서 총 무게(g). '350g, 1개' → 350, '2개, 200g' → 400, 없으면 None"""
+    import re
+    m = re.search(r'(\d+(?:\.\d+)?)\s*(kg|g)(?![a-z])', name, re.I)
+    if not m: return None
+    g = float(m.group(1)) * (1000 if m.group(2).lower() == 'kg' else 1)
+    n = [int(x) for x in re.findall(r',\s*(\d+)\s*(?:개|팩|봉|봉지)(?=\s*(?:,|$))', name)]
+    return g * max(n + [1])
+
 def coupang_from_csv():
     """coupang/daily/YYYYMMDD.csv 들 → data/coupang.json (품목별 최신값) + data/coupang_history.json"""
-    import csv, glob
+    import csv, glob, math, catalog
+    try: seoul = json.load(open(os.path.join(HERE, 'data', 'data.json')))['regions']['서울']
+    except Exception: seoul = {}
     spec = {r['id']: r for r in csv.DictReader(open(os.path.join(HERE, 'coupang', '목록.csv'), encoding='utf-8-sig'))}
     latest, hist, bad = {}, defaultdict(dict), []
     for f in sorted(glob.glob(os.path.join(HERE, 'coupang', 'daily', '*.csv'))):
         for r in csv.DictReader(open(f, encoding='utf-8-sig')):
             iid = (r.get('id') or '').strip()
-            if iid not in spec or not (r.get('가격') or '').strip(): continue
+            if iid not in spec: continue
+            if not (r.get('가격') or '').strip():
+                if (r.get('상품명') or '').strip() == '없음': latest.pop(iid, None)  # 맞는 상품이 없다고 확인 → 예전 값도 내림
+                continue
             sp = spec[iid]
             d = (r.get('조사일') or '').strip()[:8] or os.path.basename(f)[:8]
             fn = os.path.basename(f)[:-4]
@@ -234,15 +248,22 @@ def coupang_from_csv():
             key = d + hh
             try: price = float(r['가격'].replace(',', '').replace('원', '')); amt = float(r['용량'].replace(',', ''))
             except (ValueError, KeyError, AttributeError): bad.append((d, iid, '숫자 아님')); continue
-            if (r.get('용량단위') or '').strip() != sp['기준단위']: bad.append((d, iid, '단위 다름: ' + (r.get('용량단위') or ''))); continue
+            unit, grams = (r.get('용량단위') or '').strip(), None
+            if iid in catalog.PIECE:
+                grams = amt if unit == 'g' else name_grams(r.get('상품명') or '')
+                if grams: amt, unit = grams / catalog.PIECE[iid], sp['기준단위']
+            if unit != sp['기준단위']: bad.append((d, iid, '단위 다름: ' + (r.get('용량단위') or ''))); continue
             if price <= 0 or amt <= 0: bad.append((d, iid, '0 이하')); continue
             unitp = round(price / (amt / float(sp['기준량'])), -1)
             prev = [v for k, v in sorted(hist[iid].items()) if k < key]
-            if prev and not (0.6 <= unitp / prev[-1] <= 1.67): bad.append((d, iid, f'급변 {prev[-1]:.0f}→{unitp:.0f}, 보류')); continue
+            at = seoul.get(iid, {}); ref = at.get('m') or at.get('t') or at.get('a')
+            fixed = bool(prev and ref and unitp > 0 and abs(math.log(unitp / ref)) < abs(math.log(prev[-1] / ref)))  # aT 가격에 더 가까워졌으면 바로잡은 값
+            if prev and not fixed and not (0.6 <= unitp / prev[-1] <= 1.67): bad.append((d, iid, f'급변 {prev[-1]:.0f}→{unitp:.0f}, 보류')); continue
             hist[iid][key] = unitp
             if iid not in latest or key >= latest[iid]['date'] + latest[iid]['time']:
                 latest[iid] = {'name': (r.get('상품명') or '').strip(), 'price': int(price), 'amount': amt, 'kind': sp['기준단위'],
                                'q': sp['검색어'], 'date': d, 'time': hh, 'url': (r.get('상품링크') or '').strip()}
+                if grams: latest[iid]['g'] = round(grams)
     dates = [v['date'] for v in latest.values()]
     json.dump({'date': max(dates) if dates else '', 'items': latest}, open(os.path.join(HERE, 'data', 'coupang.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump(hist, open(os.path.join(HERE, 'data', 'coupang_history.json'), 'w'), ensure_ascii=False)
