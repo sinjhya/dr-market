@@ -1,115 +1,115 @@
 ﻿조사일,조사시각,id,품목,기준단위,상품명,가격,용량,용량단위,로켓,상품링크
-20270101,13,cabbage,배추,포기,"국내산 배추, 1개입, 1개",2950,1,포기,Y,https://www.coupang.com/vp/products/2305469305?itemId=3979180714&vendorItemId=71891807056
-20270101,13,alb,알배기배추,포기,"국내산 알배기, 1개입, 1개",1960,1,포기,Y,https://www.coupang.com/vp/products/2305469336?itemId=3979180772&vendorItemId=71891807634
-20270101,13,napa2,얼갈이배추,g,"국내산 얼갈이, 1kg, 1개",5240,1000,g,Y,https://www.coupang.com/vp/products/7077139340?itemId=17907671658&vendorItemId=86617102495
-20270101,13,cabbage2,양배추,포기,"국내산 양배추, 1개입, 1개",2850,1,포기,Y,https://www.coupang.com/vp/products/4778232493?itemId=6106533654&vendorItemId=73402883858
-20270101,13,radish,무,개,"국내산 무, 1개입, 1개",1580,1,개,Y,https://www.coupang.com/vp/products/4618503633?itemId=5720086446&vendorItemId=73018834165
-20270101,13,yeolmu,열무,g,"국내산 열무, 500g, 2개",5390,1000,g,Y,https://www.coupang.com/vp/products/6518854833?itemId=20053920109&vendorItemId=87150074337
-20270101,13,gat,갓,g,"국내산 돌산갓, 1kg, 1개",4990,1000,g,Y,https://www.coupang.com/vp/products/8416982808?itemId=24341413599&vendorItemId=91356905768
-20270101,13,spinach,시금치,g,"국내산 시금치, 300g, 1개",3720,300,g,Y,https://www.coupang.com/vp/products/6525861606?itemId=13505288432&vendorItemId=80759387680
-20270101,13,lettuce,청상추,g,"국내산 청상추, 400g, 1봉",7480,400,g,Y,https://www.coupang.com/vp/products/1547900023?itemId=20623713478&vendorItemId=87697840250
-20270101,13,lettuce2,적상추,g,"국내산 적상추, 300g, 1봉",5680,300,g,Y,https://www.coupang.com/vp/products/4618265931?itemId=20623713432&vendorItemId=87697840197
-20270101,13,perilla,깻잎,g,"국내산 깻잎, 60g, 1팩",3420,60,g,Y,https://www.coupang.com/vp/products/7427249606?itemId=19282093504&vendorItemId=86397060224
-20270101,13,minari,미나리,g,"국내산 청도미나리, 200g, 1개",4480,200,g,Y,https://www.coupang.com/vp/products/4792422670?itemId=6142331986&vendorItemId=73438575721
-20270101,13,buchu,부추,g,"국내산 부추, 150g, 1봉",2400,150,g,Y,https://www.coupang.com/vp/products/4760601434?itemId=19850971535&vendorItemId=86952167307
-20270101,13,leek,대파,g,"흙대파, 1kg, 1개",2900,1000,g,Y,https://www.coupang.com/vp/products/6528172171?itemId=5911958170&vendorItemId=73210037048
+20270101,13,cabbage,배추,포기,"국내산 배추, 1개입, 1개",2950,1,포기,Y,https://www.coupang.com/vp/products/2305469305?itemId=3973733722&vendorItemId=71958076222&lptag=AF7397733
+20270101,13,alb,알배기배추,포기,"국내산 알배기, 1개입, 1개",1960,1,포기,Y,https://www.coupang.com/vp/products/2305469336?itemId=3979180772&vendorItemId=71891807634&lptag=AF7397733
+20270101,13,napa2,얼갈이배추,g,"국내산 얼갈이, 1kg, 1개",5240,1000,g,Y,https://www.coupang.com/vp/products/7077139340?itemId=17907671658&vendorItemId=86617102495&lptag=AF7397733
+20270101,13,cabbage2,양배추,포기,"국내산 양배추, 1개입, 1개",2850,1,포기,Y,https://www.coupang.com/vp/products/4778232493?itemId=6106533654&vendorItemId=73402883858&lptag=AF7397733
+20270101,13,radish,무,개,"국내산 무, 1개입, 1개",1580,1,개,Y,https://www.coupang.com/vp/products/4618503633?itemId=5720086446&vendorItemId=73018834165&lptag=AF7397733
+20270101,13,yeolmu,열무,g,"국내산 열무, 500g, 2개",5390,1000,g,Y,https://www.coupang.com/vp/products/6518854833?itemId=20053920109&vendorItemId=87150074337&lptag=AF7397733
+20270101,13,gat,갓,g,"국내산 돌산갓, 1kg, 1개",4990,1000,g,Y,https://www.coupang.com/vp/products/8416982808?itemId=24341413599&vendorItemId=91356905768&lptag=AF7397733
+20270101,13,spinach,시금치,g,"국내산 시금치, 300g, 1개",3720,300,g,Y,https://www.coupang.com/vp/products/6525861606?itemId=13505288432&vendorItemId=80759387680&lptag=AF7397733
+20270101,13,lettuce,청상추,g,"국내산 청상추, 400g, 1봉",7480,400,g,Y,https://www.coupang.com/vp/products/1547900023?itemId=20623713478&vendorItemId=87697840250&lptag=AF7397733
+20270101,13,lettuce2,적상추,g,"국내산 적상추, 300g, 1봉",5680,300,g,Y,https://www.coupang.com/vp/products/4618265931?itemId=20623713432&vendorItemId=87697840197&lptag=AF7397733
+20270101,13,perilla,깻잎,g,"국내산 깻잎, 60g, 1팩",3420,60,g,Y,https://www.coupang.com/vp/products/7427249606?itemId=19282093504&vendorItemId=86397060224&lptag=AF7397733
+20270101,13,minari,미나리,g,"국내산 청도미나리, 200g, 1개",4480,200,g,Y,https://www.coupang.com/vp/products/4792422670?itemId=6142331986&vendorItemId=73438575721&lptag=AF7397733
+20270101,13,buchu,부추,g,"국내산 부추, 150g, 1봉",2400,150,g,Y,https://www.coupang.com/vp/products/4760601434?itemId=19850971535&vendorItemId=86952167307&lptag=AF7397733
+20270101,13,leek,대파,g,"흙대파, 1kg, 1개",2900,1000,g,Y,https://www.coupang.com/vp/products/6528172171?itemId=5911958170&vendorItemId=73210037048&lptag=AF7397733
 20270101,13,jjokpa,쪽파,g,,,,,,
-20270101,13,onion,양파,g,"국내산 양파(소), 1kg, 1개",2380,1000,g,Y,https://www.coupang.com/vp/products/6734473196?itemId=15701115744&vendorItemId=82915645045
-20270101,13,garlic,깐마늘,g,"국내산 깐마늘, 1kg, 1개",11120,1000,g,Y,https://www.coupang.com/vp/products/6610618007?itemId=3845019360&vendorItemId=71829825174
-20270101,13,ginger,생강,g,"국내산 흙생강, 1kg, 1개",10900,1000,g,Y,https://www.coupang.com/vp/products/4882077922?itemId=6357828817&vendorItemId=73653107659
-20270101,13,carrot,당근,g,"국내산 흙당근, 1kg, 1개",3270,1000,g,Y,https://www.coupang.com/vp/products/1771785217?itemId=3016815201&vendorItemId=71004989271
-20270101,13,cucumber,오이,개,"못생겨도 맛있는 백오이, 5개입, 1개, 500g",5800,5,개,Y,https://www.coupang.com/vp/products/6640702737?itemId=15179344178&vendorItemId=82400627602
-20270101,13,cucumber2,취청오이,개,"국내산 취청오이, 3입, 1개",10140,3,개,Y,https://www.coupang.com/vp/products/6640702733?itemId=19221351237&vendorItemId=86337477476
+20270101,13,onion,양파,g,"국내산 양파(소), 1kg, 1개",2380,1000,g,Y,https://www.coupang.com/vp/products/6734473196?itemId=15701115744&vendorItemId=82915645045&lptag=AF7397733
+20270101,13,garlic,깐마늘,g,"국내산 깐마늘, 1kg, 1개",11120,1000,g,Y,https://www.coupang.com/vp/products/6610618007?itemId=3845019360&vendorItemId=71829825174&lptag=AF7397733
+20270101,13,ginger,생강,g,"국내산 흙생강, 1kg, 1개",10900,1000,g,Y,https://www.coupang.com/vp/products/4882077922?itemId=6357828817&vendorItemId=73653107659&lptag=AF7397733
+20270101,13,carrot,당근,g,"국내산 흙당근, 1kg, 1개",3270,1000,g,Y,https://www.coupang.com/vp/products/1771785217?itemId=3016815201&vendorItemId=71004989271&lptag=AF7397733
+20270101,13,cucumber,오이,개,"못생겨도 맛있는 백오이, 5개입, 1개, 500g",5800,5,개,Y,https://www.coupang.com/vp/products/6640702737?itemId=15179344178&vendorItemId=82400627602&lptag=AF7397733
+20270101,13,cucumber2,취청오이,개,"국내산 취청오이, 3입, 1개",10140,3,개,Y,https://www.coupang.com/vp/products/6640702733?itemId=19221351237&vendorItemId=86337477476&lptag=AF7397733
 20270101,13,cucumber3,가시오이,개,,,,,,
-20270101,13,zucchini,애호박,개,"못생겨도 맛있는 애호박 1입, 1개입, 2개, 200g",5390,2,개,Y,https://www.coupang.com/vp/products/6640702742?itemId=19223907050&vendorItemId=86340590147
+20270101,13,zucchini,애호박,개,"못생겨도 맛있는 애호박 1입, 1개입, 2개, 200g",5390,2,개,Y,https://www.coupang.com/vp/products/6640702742?itemId=19223907050&vendorItemId=86340590147&lptag=AF7397733
 20270101,13,zucchini2,쥬키니,개,,,,,,
-20270101,13,eggplant,가지,개,"못생겨도 맛있는 가지, 5개입, 1개",4740,5,개,Y,https://www.coupang.com/vp/products/6653786138?itemId=15254919011&vendorItemId=82475585513
-20270101,13,tomato,토마토,g,"광식이 농장 완숙 토마토, 2kg, 1팩",10980,2000,g,Y,https://www.coupang.com/vp/products/7217231257?itemId=11201163269&vendorItemId=78478873360
-20270101,13,pepper,풋고추,g,"국내산 풋고추, 300g, 2개",11600,600,g,Y,https://www.coupang.com/vp/products/4778058800?itemId=19584423049&vendorItemId=86691902135
-20270101,13,cheongyang,청양고추,g,"못생겨도 맛있는 청양고추, 300g, 1개",4790,300,g,Y,https://www.coupang.com/vp/products/6639183562?itemId=15169319391&vendorItemId=82390667171
-20270101,13,kkwari,꽈리고추,g,"국내산 꽈리고추, 150g, 3개",11610,450,g,Y,https://www.coupang.com/vp/products/2320455679?itemId=19223678455&vendorItemId=86340363918
-20270101,13,oimat,오이맛고추,g,"못생겨도 맛있는 오이맛고추, 300g, 1개",4990,300,g,Y,https://www.coupang.com/vp/products/6639183561?itemId=15169319390&vendorItemId=82390667175
-20270101,13,redpepper,붉은고추,g,"못생겨도 맛있는 홍고추, 100g, 3개",6860,300,g,Y,https://www.coupang.com/vp/products/7088725924?itemId=19223537114&vendorItemId=86340224450
-20270101,13,pimang,피망,g,"못생겨도 맛있는 피망, 2개입, 2개, 100g",9480,200,g,Y,https://www.coupang.com/vp/products/6653956838?itemId=19224257201&vendorItemId=86340931479
-20270101,13,paprika,파프리카,개,"파프리카 혼합 4입, 4개입, 1개",5510,4,개,Y,https://www.coupang.com/vp/products/4792356812?itemId=11078643009&vendorItemId=78358079086
-20270101,13,broccoli,브로콜리,개,"국내산 브로콜리, 2개입, 2개",8120,4,개,Y,https://www.coupang.com/vp/products/4874444452?itemId=19223782469&vendorItemId=86340469271
-20270101,13,drypepper,건고추,g,"국내산 건고추, 40g, 4봉",10120,160,g,Y,https://www.coupang.com/vp/products/5387749976?itemId=19224384680&vendorItemId=86341056538
-20270101,13,gochugaru,고춧가루,g,"곰곰 국내산 고춧가루, 600g, 1개",16510,600,g,Y,https://www.coupang.com/vp/products/188717799?itemId=538933207&vendorItemId=4408475788
-20270101,13,strawberry,딸기,g,"설향 딸기 중과, 500g, 1개",9900,500,g,Y,https://www.coupang.com/vp/products/8785655895?itemId=25820485069&vendorItemId=79852251776
-20270101,13,tangerine,감귤,g,"곰곰 당도선별 10brix 감귤, 1.5kg(로열과), 1개",6790,1500,g,Y,https://www.coupang.com/vp/products/8174436562?itemId=22891010587&vendorItemId=89925580322
-20270101,13,apple,사과,개,"부사 사과, 1개, 1.5kg(소과, 8~10입)",7850,9,개,Y,https://www.coupang.com/vp/products/8397584509?itemId=24273060371&vendorItemId=91289547063
-20270101,13,apple2,시나노골드 사과,개,"곰곰 시나노골드 못난이 사과, 1개, 1kg(소과, 5~6개입)",4550,5.5,개,Y,https://www.coupang.com/vp/products/9787084631?itemId=29303142357&vendorItemId=96218643286
-20270101,13,pear,배,개,"당도선별 신고배, 1.5kg(3입), 1팩",7480,3,개,Y,https://www.coupang.com/vp/products/6108054195?itemId=11493471303&vendorItemId=78768747024
-20270101,13,persimmon,단감,개,"유명산지 경남단감 소과 5입, 700g, 1개",2750,5,개,Y,https://www.coupang.com/vp/products/9210647745?itemId=27171771371&vendorItemId=94099797693
-20270101,13,shine,샤인머스켓,g,"모아바이오팜 당도선별 샤인머스캣, 1개, 1kg",7680,1000,g,Y,https://www.coupang.com/vp/products/9010033984?itemId=26431145625&vendorItemId=93406926317
-20270101,13,banana,바나나,g,"(수입)돌 코리아 바나나, 1kg내외, 1개",2780,1000,g,Y,https://www.coupang.com/vp/products/6398359177?itemId=591060021&vendorItemId=4547871436
-20270101,13,pineapple,파인애플,개,"(수입)감숙왕 파인애플, 1개",3690,1,개,Y,https://www.coupang.com/vp/products/8558779590?itemId=24812223781&vendorItemId=91600805334
-20270101,13,lemon,레몬,개,"썬키스트 미국산 레몬, 350g, 1개",2990,1,개,Y,https://www.coupang.com/vp/products/6398289615?itemId=590968019&vendorItemId=4547350726
-20270101,13,mango,망고,개,"수플린 베트남산 께오 망고, 1개, 750g(2입)",9250,2,개,Y,https://www.coupang.com/vp/products/9203860383?itemId=27172841623&vendorItemId=94141064373
-20270101,13,avocado,아보카도,개,"Dole 칠레산 아보카도, 1개, 200g",2890,1,개,Y,https://www.coupang.com/vp/products/9265082613?itemId=27416782655&vendorItemId=94382343481
-20270101,13,blueberry,냉동 블루베리,g,"애드웰스 블루베리 (냉동), 1개, 1kg",7850,1000,g,Y,https://www.coupang.com/vp/products/9580807454?itemId=28598751440&vendorItemId=95542445310
-20270101,13,watermelon,수박,통,"사계절 달콤아삭 수박, 1개, 3kg 이상",18980,1,통,Y,https://www.coupang.com/vp/products/9475113724?itemId=28205291412&vendorItemId=95304101558
-20270101,13,melon,멜론,개,"곰곰 머스크멜론, 1개, 1.6kg",13800,1,개,Y,https://www.coupang.com/vp/products/6111223480?itemId=11500146640&vendorItemId=78775735995
-20270101,13,rice,쌀,g,"의성군농협 2026년산 햅쌀 바른고을 의성진쌀 백미 상등급, 10kg, 1개",25980,10000,g,Y,https://www.coupang.com/vp/products/8238734773?itemId=23711550036&vendorItemId=90736511490
-20270101,13,rice20,쌀 20kg,g,"한음미가 햅쌀 혼합쌀, 20kg, 1개",57800,20000,g,Y,https://www.coupang.com/vp/products/9445893291?itemId=28103443231&vendorItemId=95098702253
-20270101,13,glutinous,찹쌀,g,"미소담은 국내산 찹쌀, 2kg, 1개",5980,2000,g,Y,https://www.coupang.com/vp/products/8224038912?itemId=23632596214&vendorItemId=90663146336
-20270101,13,brownrice,찰현미,g,"곰곰 소중한 찰현미, 3kg, 1개",9890,3000,g,Y,https://www.coupang.com/vp/products/9702357096?itemId=29024634955&vendorItemId=95952236530
-20270101,13,barley,찰보리쌀,g,"농협 농협에서 만든 찰보리쌀, 3kg, 1개",7980,3000,g,Y,https://www.coupang.com/vp/products/8803617373?itemId=25637275502&vendorItemId=92627327243
-20270101,13,mixgrain,혼합곡,g,"대구농산 국산 혼합 17곡, 2kg, 1개",10800,2000,g,Y,https://www.coupang.com/vp/products/1848953441?itemId=18799671534&vendorItemId=71130533211
-20270101,13,bean,흰콩,g,"무주반딧불 국내산 굿잡 농협 백태, 800g, 1개",6100,800,g,Y,https://www.coupang.com/vp/products/9600054829?itemId=28658838671&vendorItemId=95601056175
-20270101,13,redbean,팥,g,"이코에코 국내산 적두, 1kg, 1개",11980,1000,g,Y,https://www.coupang.com/vp/products/9816383264?itemId=29399720433&vendorItemId=96310571685
-20270101,13,mungbean,녹두,g,"무주반딧불 국내산 굿잡 농협 녹두, 500g, 1개",9900,500,g,Y,https://www.coupang.com/vp/products/9600054731?itemId=28658838387&vendorItemId=95601055929
-20270101,13,potato,감자,g,"밀양 수미 감자(햇), 2kg, 1개",5980,2000,g,Y,https://www.coupang.com/vp/products/4612515526?itemId=5703840917&vendorItemId=73002632260
-20270101,13,sweetpotato,고구마,g,"해남 꿀맛 밤고구마(대), 2kg, 1봉",8990,2000,g,Y,https://www.coupang.com/vp/products/6056913578?itemId=11122190290&vendorItemId=78400873069
-20270101,13,pork_belly,돼지 삼겹살,g,"한돈 삼겹살 구이용 (냉장), 1kg, 1개",22800,1000,g,Y,https://www.coupang.com/vp/products/4399008896?itemId=5222929033&vendorItemId=72532026516
-20270101,13,pork_neck,돼지 목심,g,"한돈 목심 구이용 (냉장), 1kg, 1개",21400,1000,g,Y,https://www.coupang.com/vp/products/4399008539?itemId=5222928336&vendorItemId=72532025847
-20270101,13,pork_front,돼지 앞다리,g,"곰곰 한돈 앞다리살 수육용 (냉장), 1kg, 1팩",15100,1000,g,Y,https://www.coupang.com/vp/products/1465326792?itemId=2520044798&vendorItemId=70512939979
-20270101,13,pork_rib,돼지 갈비,g,"곰곰 한돈 1등급 갈비찜용 (냉장), 1kg, 1팩",16800,1000,g,Y,https://www.coupang.com/vp/products/1519587018?itemId=19353911563&vendorItemId=86467090990
-20270101,13,beef_sirloin,한우 등심(1+),g,"농협안심한우 숙성등심 1+등급 구이용 (냉장), 200g, 2개",38780,400,g,Y,https://www.coupang.com/vp/products/7073093428?itemId=19224501432&vendorItemId=86341168880
-20270101,13,beef_tender,한우 안심(1+),g,"농협안심한우 안심 1+등급 구이용 (냉장), 200g, 2개",54800,400,g,Y,https://www.coupang.com/vp/products/7073094088?itemId=25240311161&vendorItemId=92236378150
-20270101,13,beef_brisket,한우 양지(1+),g,"한우 양지 덩어리 1+등급 찜 / 국거리 / 장조림용 (냉장), 1개, 1kg",59900,1000,g,Y,https://www.coupang.com/vp/products/8955049296?itemId=26197913033&vendorItemId=93177183699
-20270101,13,beef_round,한우 설도(1+),g,"육교시 한우 설도 1+등급 구이용 (냉장), 3개, 200g",33910,600,g,Y,https://www.coupang.com/vp/products/9200493322?itemId=27242353474&vendorItemId=94209314682
-20270101,13,beef_rib,한우 갈비(1+),g,"농협안심한우 생갈비 1+등급 (냉장), 2개, 450g",127840,900,g,Y,https://www.coupang.com/vp/products/9512148487?itemId=28371192639&vendorItemId=95323548058
-20270101,13,chicken,닭고기(생닭),g,"사조원 육계 11호 두마리 (냉장), 2.1kg, 1개",12570,2100,g,Y,https://www.coupang.com/vp/products/5463332429?itemId=8369165420&vendorItemId=75656896292
-20270101,13,egg30,계란 30구,구,"농업회사법인(주)이도팜 안심 신선특란 1.8kg, 1개, 30구",7980,30,구,Y,https://www.coupang.com/vp/products/9604034080?itemId=28670354738&vendorItemId=95612321062
-20270101,13,egg10,계란 10구,구,"곰곰 신선한 특란, 10구, 1개",4340,10,구,Y,https://www.coupang.com/vp/products/7704535833?itemId=20636817799&vendorItemId=87710459878
-20270101,13,milk,흰우유,ml,"곰곰 신선한 1A 우유, 900ml, 2개",3690,1800,ml,Y,https://www.coupang.com/vp/products/1232968322?itemId=2189623987&vendorItemId=70187605147
-20270101,13,mackerel,고등어(염장),손,"해맑음 the 푸짐한 국내산 손질 완벽 자반 고등어 2미 (냉장), 1개, 480g",9690,1,손,Y,https://www.coupang.com/vp/products/9546290728?itemId=28479989770&vendorItemId=95430149140
-20270101,13,mackerel2,고등어(생물),마리,"해맑음 the 푸짐한 국내산 생물 고등어 조림용 (냉장), 1개, 350g",8900,1,마리,Y,https://www.coupang.com/vp/products/9711752622?itemId=29057634951&vendorItemId=95984180016
+20270101,13,eggplant,가지,개,"못생겨도 맛있는 가지, 5개입, 1개",4740,5,개,Y,https://www.coupang.com/vp/products/6653786138?itemId=15254919011&vendorItemId=82475585513&lptag=AF7397733
+20270101,13,tomato,토마토,g,"광식이 농장 완숙 토마토, 2kg, 1팩",10980,2000,g,Y,https://www.coupang.com/vp/products/7217231257?itemId=11201163269&vendorItemId=78478873360&lptag=AF7397733
+20270101,13,pepper,풋고추,g,"국내산 풋고추, 300g, 2개",11600,600,g,Y,https://www.coupang.com/vp/products/4778058800?itemId=19584423049&vendorItemId=86691902135&lptag=AF7397733
+20270101,13,cheongyang,청양고추,g,"못생겨도 맛있는 청양고추, 300g, 1개",4790,300,g,Y,https://www.coupang.com/vp/products/6639183562?itemId=15169319391&vendorItemId=82390667171&lptag=AF7397733
+20270101,13,kkwari,꽈리고추,g,"국내산 꽈리고추, 150g, 3개",11610,450,g,Y,https://www.coupang.com/vp/products/2320455679?itemId=19223678455&vendorItemId=86340363918&lptag=AF7397733
+20270101,13,oimat,오이맛고추,g,"못생겨도 맛있는 오이맛고추, 300g, 1개",4990,300,g,Y,https://www.coupang.com/vp/products/6639183561?itemId=15169319390&vendorItemId=82390667175&lptag=AF7397733
+20270101,13,redpepper,붉은고추,g,"못생겨도 맛있는 홍고추, 100g, 3개",6860,300,g,Y,https://www.coupang.com/vp/products/7088725924?itemId=19223537114&vendorItemId=86340224450&lptag=AF7397733
+20270101,13,pimang,피망,g,"못생겨도 맛있는 피망, 2개입, 2개, 100g",9480,200,g,Y,https://www.coupang.com/vp/products/6653956838?itemId=19224257201&vendorItemId=86340931479&lptag=AF7397733
+20270101,13,paprika,파프리카,개,"파프리카 혼합 4입, 4개입, 1개",5510,4,개,Y,https://www.coupang.com/vp/products/4792356812?itemId=11078643009&vendorItemId=78358079086&lptag=AF7397733
+20270101,13,broccoli,브로콜리,개,"국내산 브로콜리, 2개입, 2개",8120,4,개,Y,https://www.coupang.com/vp/products/4874444452?itemId=19223782469&vendorItemId=86340469271&lptag=AF7397733
+20270101,13,drypepper,건고추,g,"국내산 건고추, 40g, 4봉",10120,160,g,Y,https://www.coupang.com/vp/products/5387749976?itemId=19224384680&vendorItemId=86341056538&lptag=AF7397733
+20270101,13,gochugaru,고춧가루,g,"곰곰 국내산 고춧가루, 600g, 1개",16510,600,g,Y,https://www.coupang.com/vp/products/188717799?itemId=538933207&vendorItemId=4408475788&lptag=AF7397733
+20270101,13,strawberry,딸기,g,"설향 딸기 중과, 500g, 1개",9900,500,g,Y,https://www.coupang.com/vp/products/8785655895?itemId=25820485069&vendorItemId=79852251776&lptag=AF7397733
+20270101,13,tangerine,감귤,g,"곰곰 당도선별 10brix 감귤, 1.5kg(로열과), 1개",6790,1500,g,Y,https://www.coupang.com/vp/products/8174436562?itemId=22891010587&vendorItemId=89925580322&lptag=AF7397733
+20270101,13,apple,사과,개,"부사 사과, 1개, 1.5kg(소과, 8~10입)",7850,9,개,Y,https://www.coupang.com/vp/products/8397584509?itemId=24273060371&vendorItemId=91289547063&lptag=AF7397733
+20270101,13,apple2,시나노골드 사과,개,"곰곰 시나노골드 못난이 사과, 1개, 1kg(소과, 5~6개입)",4550,5.5,개,Y,https://www.coupang.com/vp/products/9787084631?itemId=29303142357&vendorItemId=96218643286&lptag=AF7397733
+20270101,13,pear,배,개,"당도선별 신고배, 1.5kg(3입), 1팩",7480,3,개,Y,https://www.coupang.com/vp/products/6108054195?itemId=11493471303&vendorItemId=78768747024&lptag=AF7397733
+20270101,13,persimmon,단감,개,"유명산지 경남단감 소과 5입, 700g, 1개",2750,5,개,Y,https://www.coupang.com/vp/products/9210647745?itemId=27171771371&vendorItemId=94099797693&lptag=AF7397733
+20270101,13,shine,샤인머스켓,g,"모아바이오팜 당도선별 샤인머스캣, 1개, 1kg",7680,1000,g,Y,https://www.coupang.com/vp/products/9010033984?itemId=26431145625&vendorItemId=93406926317&lptag=AF7397733
+20270101,13,banana,바나나,g,"(수입)돌 코리아 바나나, 1kg내외, 1개",2780,1000,g,Y,https://www.coupang.com/vp/products/6398359177?itemId=591060021&vendorItemId=4547871436&lptag=AF7397733
+20270101,13,pineapple,파인애플,개,"(수입)감숙왕 파인애플, 1개",3690,1,개,Y,https://www.coupang.com/vp/products/8558779590?itemId=24812223781&vendorItemId=91600805334&lptag=AF7397733
+20270101,13,lemon,레몬,개,"썬키스트 미국산 레몬, 350g, 1개",2990,1,개,Y,https://www.coupang.com/vp/products/6398289615?itemId=590968019&vendorItemId=4547350726&lptag=AF7397733
+20270101,13,mango,망고,개,"수플린 베트남산 께오 망고, 1개, 750g(2입)",9250,2,개,Y,https://www.coupang.com/vp/products/9203860383?itemId=27172841623&vendorItemId=94141064373&lptag=AF7397733
+20270101,13,avocado,아보카도,개,"Dole 칠레산 아보카도, 1개, 200g",2890,1,개,Y,https://www.coupang.com/vp/products/9265082613?itemId=27416782655&vendorItemId=94382343481&lptag=AF7397733
+20270101,13,blueberry,냉동 블루베리,g,"애드웰스 블루베리 (냉동), 1개, 1kg",7850,1000,g,Y,https://www.coupang.com/vp/products/9580807454?itemId=28598751440&vendorItemId=95542445310&lptag=AF7397733
+20270101,13,watermelon,수박,통,"사계절 달콤아삭 수박, 1개, 3kg 이상",18980,1,통,Y,https://www.coupang.com/vp/products/9475113724?itemId=28205291412&vendorItemId=95304101558&lptag=AF7397733
+20270101,13,melon,멜론,개,"곰곰 머스크멜론, 1개, 1.6kg",13800,1,개,Y,https://www.coupang.com/vp/products/6111223480?itemId=11500146640&vendorItemId=78775735995&lptag=AF7397733
+20270101,13,rice,쌀,g,"의성군농협 2026년산 햅쌀 바른고을 의성진쌀 백미 상등급, 10kg, 1개",25980,10000,g,Y,https://www.coupang.com/vp/products/8238734773?itemId=23711550036&vendorItemId=90736511490&lptag=AF7397733
+20270101,13,rice20,쌀 20kg,g,"한음미가 햅쌀 혼합쌀, 20kg, 1개",57800,20000,g,Y,https://www.coupang.com/vp/products/9445893291?itemId=28103443231&vendorItemId=95098702253&lptag=AF7397733
+20270101,13,glutinous,찹쌀,g,"미소담은 국내산 찹쌀, 2kg, 1개",5980,2000,g,Y,https://www.coupang.com/vp/products/8224038912?itemId=23632596214&vendorItemId=90663146336&lptag=AF7397733
+20270101,13,brownrice,찰현미,g,"곰곰 소중한 찰현미, 3kg, 1개",9890,3000,g,Y,https://www.coupang.com/vp/products/9702357096?itemId=29024634955&vendorItemId=95952236530&lptag=AF7397733
+20270101,13,barley,찰보리쌀,g,"농협 농협에서 만든 찰보리쌀, 3kg, 1개",7980,3000,g,Y,https://www.coupang.com/vp/products/8803617373?itemId=25637275502&vendorItemId=92627327243&lptag=AF7397733
+20270101,13,mixgrain,혼합곡,g,"대구농산 국산 혼합 17곡, 2kg, 1개",10800,2000,g,Y,https://www.coupang.com/vp/products/1848953441?itemId=18799671534&vendorItemId=71130533211&lptag=AF7397733
+20270101,13,bean,흰콩,g,"무주반딧불 국내산 굿잡 농협 백태, 800g, 1개",6100,800,g,Y,https://www.coupang.com/vp/products/9600054829?itemId=28658838671&vendorItemId=95601056175&lptag=AF7397733
+20270101,13,redbean,팥,g,"이코에코 국내산 적두, 1kg, 1개",11980,1000,g,Y,https://www.coupang.com/vp/products/9816383264?itemId=29399720433&vendorItemId=96310571685&lptag=AF7397733
+20270101,13,mungbean,녹두,g,"무주반딧불 국내산 굿잡 농협 녹두, 500g, 1개",9900,500,g,Y,https://www.coupang.com/vp/products/9600054731?itemId=28658838387&vendorItemId=95601055929&lptag=AF7397733
+20270101,13,potato,감자,g,"밀양 수미 감자(햇), 2kg, 1개",5980,2000,g,Y,https://www.coupang.com/vp/products/4612515526?itemId=5703840917&vendorItemId=73002632260&lptag=AF7397733
+20270101,13,sweetpotato,고구마,g,"해남 꿀맛 밤고구마(대), 2kg, 1봉",8990,2000,g,Y,https://www.coupang.com/vp/products/6056913578?itemId=11122190290&vendorItemId=78400873069&lptag=AF7397733
+20270101,13,pork_belly,돼지 삼겹살,g,"한돈 삼겹살 구이용 (냉장), 1kg, 1개",22800,1000,g,Y,https://www.coupang.com/vp/products/4399008896?itemId=5222929033&vendorItemId=72532026516&lptag=AF7397733
+20270101,13,pork_neck,돼지 목심,g,"한돈 목심 구이용 (냉장), 1kg, 1개",21400,1000,g,Y,https://www.coupang.com/vp/products/4399008539?itemId=5222928336&vendorItemId=72532025847&lptag=AF7397733
+20270101,13,pork_front,돼지 앞다리,g,"곰곰 한돈 앞다리살 수육용 (냉장), 1kg, 1팩",15100,1000,g,Y,https://www.coupang.com/vp/products/1465326792?itemId=2520044798&vendorItemId=70512939979&lptag=AF7397733
+20270101,13,pork_rib,돼지 갈비,g,"곰곰 한돈 1등급 갈비찜용 (냉장), 1kg, 1팩",16800,1000,g,Y,https://www.coupang.com/vp/products/1519587018?itemId=19353911563&vendorItemId=86467090990&lptag=AF7397733
+20270101,13,beef_sirloin,한우 등심(1+),g,"농협안심한우 숙성등심 1+등급 구이용 (냉장), 200g, 2개",38780,400,g,Y,https://www.coupang.com/vp/products/7073093428?itemId=19224501432&vendorItemId=86341168880&lptag=AF7397733
+20270101,13,beef_tender,한우 안심(1+),g,"농협안심한우 안심 1+등급 구이용 (냉장), 200g, 2개",54800,400,g,Y,https://www.coupang.com/vp/products/7073094088?itemId=25240311161&vendorItemId=92236378150&lptag=AF7397733
+20270101,13,beef_brisket,한우 양지(1+),g,"한우 양지 덩어리 1+등급 찜 / 국거리 / 장조림용 (냉장), 1개, 1kg",59900,1000,g,Y,https://www.coupang.com/vp/products/8955049296?itemId=26197913033&vendorItemId=93177183699&lptag=AF7397733
+20270101,13,beef_round,한우 설도(1+),g,"육교시 한우 설도 1+등급 구이용 (냉장), 3개, 200g",33910,600,g,Y,https://www.coupang.com/vp/products/9200493322?itemId=27242353474&vendorItemId=94209314682&lptag=AF7397733
+20270101,13,beef_rib,한우 갈비(1+),g,"농협안심한우 생갈비 1+등급 (냉장), 2개, 450g",127840,900,g,Y,https://www.coupang.com/vp/products/9512148487?itemId=28371192639&vendorItemId=95323548058&lptag=AF7397733
+20270101,13,chicken,닭고기(생닭),g,"사조원 육계 11호 두마리 (냉장), 2.1kg, 1개",12570,2100,g,Y,https://www.coupang.com/vp/products/5463332429?itemId=8369165420&vendorItemId=75656896292&lptag=AF7397733
+20270101,13,egg30,계란 30구,구,"농업회사법인(주)이도팜 안심 신선특란 1.8kg, 1개, 30구",7980,30,구,Y,https://www.coupang.com/vp/products/9604034080?itemId=28670354738&vendorItemId=95612321062&lptag=AF7397733
+20270101,13,egg10,계란 10구,구,"곰곰 신선한 특란, 10구, 1개",4340,10,구,Y,https://www.coupang.com/vp/products/7704535833?itemId=20636817799&vendorItemId=87710459878&lptag=AF7397733
+20270101,13,milk,흰우유,ml,"곰곰 신선한 1A 우유, 900ml, 2개",3690,1800,ml,Y,https://www.coupang.com/vp/products/1232968322?itemId=2189623987&vendorItemId=70187605147&lptag=AF7397733
+20270101,13,mackerel,고등어(염장),손,"해맑음 the 푸짐한 국내산 손질 완벽 자반 고등어 2미 (냉장), 1개, 480g",9690,1,손,Y,https://www.coupang.com/vp/products/9546290728?itemId=28479989770&vendorItemId=95430149140&lptag=AF7397733
+20270101,13,mackerel2,고등어(생물),마리,"해맑음 the 푸짐한 국내산 생물 고등어 조림용 (냉장), 1개, 350g",8900,1,마리,Y,https://www.coupang.com/vp/products/9711752622?itemId=29057634951&vendorItemId=95984180016&lptag=AF7397733
 20270101,13,mackerel3,노르웨이 고등어,손,,,,,,
-20270101,13,mackfillet,고등어 필렛,g,"바다찬찬 국내산 우리바다 고등어살 (냉동), 1개, 1kg",16400,1000,g,Y,https://www.coupang.com/vp/products/8472299142?itemId=24513973785&vendorItemId=91526847973
-20270101,13,hairtail,갈치(생물),마리,"해맑음 the 푸짐한 국내산 손질 갈치 (생물), 1개, 250g",21900,1,마리,Y,https://www.coupang.com/vp/products/9711752638?itemId=29057635004&vendorItemId=95984180110
-20270101,13,hairtail2,갈치(냉동),마리,"제주어부 제주 손질 은갈치 특대 1마리(냉동), 300g, 1개",12160,1,마리,Y,https://www.coupang.com/vp/products/7350670711?itemId=18914645393&vendorItemId=86041914300
-20270101,13,gulbi,굴비,마리,"곰곰 국산 굴비 (냉동), 4미 280g, 1개",9900,4,마리,Y,https://www.coupang.com/vp/products/5925334064?itemId=9398879111&vendorItemId=76683884341
-20270101,13,croaker,참조기(냉동),마리,"해슬로 국내산 참조기 (냉동), 280g(4마리), 1개",8050,4,마리,Y,https://www.coupang.com/vp/products/8048368148?itemId=22564758101&vendorItemId=89606654500
-20270101,13,buse,부세(수입),마리,"곰곰 천일염으로 간한 부세 (냉동), 330g, 1개",10990,1,마리,Y,https://www.coupang.com/vp/products/6442152737?itemId=13949113791&vendorItemId=81198323601
-20270101,13,pollock,동태,마리,"사랑해어 한마리 그대로 얼린 절단 명태 (냉동), 750g, 1개",8080,1,마리,Y,https://www.coupang.com/vp/products/6971800269?itemId=17006780989&vendorItemId=84182632958
-20270101,13,spanish,삼치,마리,"해맑음 the 푸짐한 국내산 생물 삼치 스테이크용 (냉장), 1개, 300g",11900,1,마리,Y,https://www.coupang.com/vp/products/9711752633?itemId=29057634977&vendorItemId=95984180105
-20270101,13,saury,꽁치(냉동),마리,"오바다 원양산 꽁치 (냉동), 1개, 450g",5500,5,마리,Y,https://www.coupang.com/vp/products/9430387294?itemId=28037981984&vendorItemId=94994963204
-20270101,13,squid,오징어(생물),마리,"원양산 손질 오징어 중 3미 (냉장), 1개, 480g",10480,3,마리,Y,https://www.coupang.com/vp/products/9187302899?itemId=27104221747&vendorItemId=94072363775
-20270101,13,squid2,오징어(냉동),마리,"비비수산 손질 간편한 오징어 (냉동), 1개, 480g",9900,3,마리,Y,https://www.coupang.com/vp/products/9200663212?itemId=27165429093&vendorItemId=94133121035
-20270101,13,drysquid,마른오징어,마리,"곰곰 국산 마른오징어, 1개, 100g(2마리)",9990,2,마리,Y,https://www.coupang.com/vp/products/9710166496?itemId=29052139147&vendorItemId=95978901990
-20270101,13,anchovy,멸치(중멸),g,"완도건강해 고추장 조림용 중멸치 (냉동), 1개, 150g",5690,150,g,Y,https://www.coupang.com/vp/products/9580730279?itemId=28598523929&vendorItemId=95542225657
-20270101,13,gim,구운김,장,"바다모아 단맛이 나는 무조미 두번 구운 곱창김 10매, 1개, 24g",4360,10,장,Y,https://www.coupang.com/vp/products/8866321365?itemId=25858690793&vendorItemId=92931050677
-20270101,13,gim2,마른김,장,"멸치랑해초랑 국내산 구워먹는 무조미 최상급 특 햇 파래김 100장 160g 내외, 1개",10000,100,장,Y,https://www.coupang.com/vp/products/9788466079?itemId=29306798795&vendorItemId=96346734324
-20270101,13,seaweed,마른미역,g,"더국민 진도산 산모 미역, 140g, 1개",6300,140,g,Y,https://www.coupang.com/vp/products/7447729917?itemId=19381600618&vendorItemId=86494127946
-20270101,13,kelp,다시마,g,"무결점 해풍맞은 완도다시마, 100g, 1개",3700,100,g,Y,https://www.coupang.com/vp/products/322022462?itemId=18047096545&vendorItemId=85201288611
-20270101,13,oyster_sea,굴,g,"위드프레쉬 통영 산지직송 생굴 (냉장), 1개, 800g",15900,800,g,Y,https://www.coupang.com/vp/products/9744275421?itemId=29168830679&vendorItemId=96090521161
-20270101,13,mussel,홍합,g,"위드프레쉬 국내산 산지직송 생물 홍합 (냉장), 1개, 1kg",5190,1000,g,Y,https://www.coupang.com/vp/products/9684788447?itemId=28962140613&vendorItemId=95892249392
-20270101,13,clam,바지락,g,"곰곰 국산 참 바지락, 1kg, 1개",10950,1000,g,Y,https://www.coupang.com/vp/products/8026212445?itemId=22432320315&vendorItemId=89476952512
-20270101,13,cockle,꼬막,g,"아라보감 산지직송 생물 새꼬막 (냉장), 1개, 1kg",7990,1000,g,Y,https://www.coupang.com/vp/products/8490976994?itemId=24574927179&vendorItemId=91586836706
-20270101,13,scallop,홍가리비,g,"바다림 서해안 산지직송 생물 홍가리비 (냉장), 1kg, 1개",6660,1000,g,Y,https://www.coupang.com/vp/products/7060987736?itemId=17507577100&vendorItemId=84674871543
-20270101,13,abalone,전복,마리,"아라보감 산지직송 완도전복 (냉장), 5마리 (320g내외), 1개",11590,5,마리,Y,https://www.coupang.com/vp/products/8144875519?itemId=23155080886&vendorItemId=90187900545
-20270101,13,shrimp,냉동 새우,마리,"흰다리 새우살 (냉동), 300g(특특대, 11~13마리), 1개",9490,12,마리,Y,https://www.coupang.com/vp/products/7063269003?itemId=17519620759&vendorItemId=84686774647
-20270101,13,crab,꽃게(냉동),g,"절단꽃게 2L (냉동), 2개, 450g",10810,900,g,Y,https://www.coupang.com/vp/products/8247760864?itemId=23740682462&vendorItemId=90765291616
-20270101,13,octopus,낙지(냉동),g,"살맛나요 살아있는 상태 그대로 얼린 낙지 8미 (냉동), (8미)850g, 1팩",13230,850,g,Y,https://www.coupang.com/vp/products/1449222342?itemId=12310321887&vendorItemId=79580488584
-20270101,13,saeujeot,새우젓,g,"한성젓갈 한성 새우젓, 500g, 1개",6500,500,g,Y,https://www.coupang.com/vp/products/8142868367?itemId=23141845502&vendorItemId=90174727126
-20270101,13,fishsauce,멸치액젓,g,"청정원 대나무숙성 멸치액젓, 1kg, 1개",4900,1000,g,Y,https://www.coupang.com/vp/products/9830239216?itemId=29443653003&vendorItemId=3000131261
-20270101,13,salt,천일염,g,"곰곰 천일염 굵은소금, 1kg, 1개",3870,1000,g,Y,https://www.coupang.com/vp/products/8123508863?itemId=23052553463&vendorItemId=90086216069
-20270101,13,oyster,느타리버섯,g,"국내산 참맛 느타리버섯, 800g, 1팩",3980,800,g,Y,https://www.coupang.com/vp/products/4665612643?itemId=5828276360&vendorItemId=73126630810
-20270101,13,enoki,팽이버섯,g,"GAP 팽이버섯, 360g, 1개",1080,360,g,Y,https://www.coupang.com/vp/products/6258858430?itemId=12731402815&vendorItemId=79997956278
-20270101,13,king,새송이버섯,g,"못생겨도 맛있는 미니 새송이버섯, 500g, 1개",2480,500,g,Y,https://www.coupang.com/vp/products/7608447401?itemId=20144366275&vendorItemId=87237662250
-20270101,13,sesame,참깨(국산),g,"더담은 국산 참깨, 200g, 1개",10980,200,g,Y,https://www.coupang.com/vp/products/6612790100?itemId=15001957708&vendorItemId=82224813578
-20270101,13,peanut,땅콩(국산),g,"유기샘 햇살 볶은땅콩, 200g, 1개",9660,200,g,Y,https://www.coupang.com/vp/products/7534824635?itemId=13934356102&vendorItemId=92835932712
-20270101,13,walnut,호두,g,"그린너트 호두, 400g, 1개",5900,400,g,Y,https://www.coupang.com/vp/products/7778922018?itemId=1136050&vendorItemId=3001107761
-20270101,13,almond,아몬드,g,"넛츠팜 생아몬드, 400g, 1개",12700,400,g,Y,https://www.coupang.com/vp/products/2392081?itemId=3533563&vendorItemId=3004157301
+20270101,13,mackfillet,고등어 필렛,g,"바다찬찬 국내산 우리바다 고등어살 (냉동), 1개, 1kg",16400,1000,g,Y,https://www.coupang.com/vp/products/8472299142?itemId=24513973785&vendorItemId=91526847973&lptag=AF7397733
+20270101,13,hairtail,갈치(생물),마리,"해맑음 the 푸짐한 국내산 손질 갈치 (생물), 1개, 250g",21900,1,마리,Y,https://www.coupang.com/vp/products/9711752638?itemId=29057635004&vendorItemId=95984180110&lptag=AF7397733
+20270101,13,hairtail2,갈치(냉동),마리,"제주어부 제주 손질 은갈치 특대 1마리(냉동), 300g, 1개",12160,1,마리,Y,https://www.coupang.com/vp/products/7350670711?itemId=18914645393&vendorItemId=86041914300&lptag=AF7397733
+20270101,13,gulbi,굴비,마리,"곰곰 국산 굴비 (냉동), 4미 280g, 1개",9900,4,마리,Y,https://www.coupang.com/vp/products/5925334064?itemId=9398879111&vendorItemId=76683884341&lptag=AF7397733
+20270101,13,croaker,참조기(냉동),마리,"해슬로 국내산 참조기 (냉동), 280g(4마리), 1개",8050,4,마리,Y,https://www.coupang.com/vp/products/8048368148?itemId=22564758101&vendorItemId=89606654500&lptag=AF7397733
+20270101,13,buse,부세(수입),마리,"곰곰 천일염으로 간한 부세 (냉동), 330g, 1개",10990,1,마리,Y,https://www.coupang.com/vp/products/6442152737?itemId=13949113791&vendorItemId=81198323601&lptag=AF7397733
+20270101,13,pollock,동태,마리,"사랑해어 한마리 그대로 얼린 절단 명태 (냉동), 750g, 1개",8080,1,마리,Y,https://www.coupang.com/vp/products/6971800269?itemId=17006780989&vendorItemId=84182632958&lptag=AF7397733
+20270101,13,spanish,삼치,마리,"해맑음 the 푸짐한 국내산 생물 삼치 스테이크용 (냉장), 1개, 300g",11900,1,마리,Y,https://www.coupang.com/vp/products/9711752633?itemId=29057634977&vendorItemId=95984180105&lptag=AF7397733
+20270101,13,saury,꽁치(냉동),마리,"오바다 원양산 꽁치 (냉동), 1개, 450g",5500,5,마리,Y,https://www.coupang.com/vp/products/9430387294?itemId=28037981984&vendorItemId=94994963204&lptag=AF7397733
+20270101,13,squid,오징어(생물),마리,"원양산 손질 오징어 중 3미 (냉장), 1개, 480g",10480,3,마리,Y,https://www.coupang.com/vp/products/9187302899?itemId=27104221747&vendorItemId=94072363775&lptag=AF7397733
+20270101,13,squid2,오징어(냉동),마리,"비비수산 손질 간편한 오징어 (냉동), 1개, 480g",9900,3,마리,Y,https://www.coupang.com/vp/products/9200663212?itemId=27165429093&vendorItemId=94133121035&lptag=AF7397733
+20270101,13,drysquid,마른오징어,마리,"곰곰 국산 마른오징어, 1개, 100g(2마리)",9990,2,마리,Y,https://www.coupang.com/vp/products/9710166496?itemId=29052139147&vendorItemId=95978901990&lptag=AF7397733
+20270101,13,anchovy,멸치(중멸),g,"완도건강해 고추장 조림용 중멸치 (냉동), 1개, 150g",5690,150,g,Y,https://www.coupang.com/vp/products/9580730279?itemId=28598523929&vendorItemId=95542225657&lptag=AF7397733
+20270101,13,gim,구운김,장,"바다모아 단맛이 나는 무조미 두번 구운 곱창김 10매, 1개, 24g",4360,10,장,Y,https://www.coupang.com/vp/products/8866321365?itemId=25858690793&vendorItemId=92931050677&lptag=AF7397733
+20270101,13,gim2,마른김,장,"멸치랑해초랑 국내산 구워먹는 무조미 최상급 특 햇 파래김 100장 160g 내외, 1개",10000,100,장,Y,https://www.coupang.com/vp/products/9788466079?itemId=29306798795&vendorItemId=96346734324&lptag=AF7397733
+20270101,13,seaweed,마른미역,g,"더국민 진도산 산모 미역, 140g, 1개",6300,140,g,Y,https://www.coupang.com/vp/products/7447729917?itemId=19381600618&vendorItemId=86494127946&lptag=AF7397733
+20270101,13,kelp,다시마,g,"무결점 해풍맞은 완도다시마, 100g, 1개",3700,100,g,Y,https://www.coupang.com/vp/products/322022462?itemId=18047096545&vendorItemId=85201288611&lptag=AF7397733
+20270101,13,oyster_sea,굴,g,"위드프레쉬 통영 산지직송 생굴 (냉장), 1개, 800g",15900,800,g,Y,https://www.coupang.com/vp/products/9744275421?itemId=29168830679&vendorItemId=96090521161&lptag=AF7397733
+20270101,13,mussel,홍합,g,"위드프레쉬 국내산 산지직송 생물 홍합 (냉장), 1개, 1kg",5190,1000,g,Y,https://www.coupang.com/vp/products/9684788447?itemId=28962140613&vendorItemId=95892249392&lptag=AF7397733
+20270101,13,clam,바지락,g,"곰곰 국산 참 바지락, 1kg, 1개",10950,1000,g,Y,https://www.coupang.com/vp/products/8026212445?itemId=22432320315&vendorItemId=89476952512&lptag=AF7397733
+20270101,13,cockle,꼬막,g,"아라보감 산지직송 생물 새꼬막 (냉장), 1개, 1kg",7990,1000,g,Y,https://www.coupang.com/vp/products/8490976994?itemId=24574927179&vendorItemId=91586836706&lptag=AF7397733
+20270101,13,scallop,홍가리비,g,"바다림 서해안 산지직송 생물 홍가리비 (냉장), 1kg, 1개",6660,1000,g,Y,https://www.coupang.com/vp/products/7060987736?itemId=17507577100&vendorItemId=84674871543&lptag=AF7397733
+20270101,13,abalone,전복,마리,"아라보감 산지직송 완도전복 (냉장), 5마리 (320g내외), 1개",11590,5,마리,Y,https://www.coupang.com/vp/products/8144875519?itemId=23155080886&vendorItemId=90187900545&lptag=AF7397733
+20270101,13,shrimp,냉동 새우,마리,"흰다리 새우살 (냉동), 300g(특특대, 11~13마리), 1개",9490,12,마리,Y,https://www.coupang.com/vp/products/7063269003?itemId=17519620759&vendorItemId=84686774647&lptag=AF7397733
+20270101,13,crab,꽃게(냉동),g,"절단꽃게 2L (냉동), 2개, 450g",10810,900,g,Y,https://www.coupang.com/vp/products/8247760864?itemId=23740682462&vendorItemId=90765291616&lptag=AF7397733
+20270101,13,octopus,낙지(냉동),g,"살맛나요 살아있는 상태 그대로 얼린 낙지 8미 (냉동), (8미)850g, 1팩",13230,850,g,Y,https://www.coupang.com/vp/products/1449222342?itemId=12310321887&vendorItemId=79580488584&lptag=AF7397733
+20270101,13,saeujeot,새우젓,g,"한성젓갈 한성 새우젓, 500g, 1개",6500,500,g,Y,https://www.coupang.com/vp/products/8142868367?itemId=23141845502&vendorItemId=90174727126&lptag=AF7397733
+20270101,13,fishsauce,멸치액젓,g,"청정원 대나무숙성 멸치액젓, 1kg, 1개",4900,1000,g,Y,https://www.coupang.com/vp/products/9830239216?itemId=29443653003&vendorItemId=3000131261&lptag=AF7397733
+20270101,13,salt,천일염,g,"곰곰 천일염 굵은소금, 1kg, 1개",3870,1000,g,Y,https://www.coupang.com/vp/products/8123508863?itemId=23052553463&vendorItemId=90086216069&lptag=AF7397733
+20270101,13,oyster,느타리버섯,g,"국내산 참맛 느타리버섯, 800g, 1팩",3980,800,g,Y,https://www.coupang.com/vp/products/4665612643?itemId=5828276360&vendorItemId=73126630810&lptag=AF7397733
+20270101,13,enoki,팽이버섯,g,"GAP 팽이버섯, 360g, 1개",1080,360,g,Y,https://www.coupang.com/vp/products/6258858430?itemId=12731402815&vendorItemId=79997956278&lptag=AF7397733
+20270101,13,king,새송이버섯,g,"못생겨도 맛있는 미니 새송이버섯, 500g, 1개",2480,500,g,Y,https://www.coupang.com/vp/products/7608447401?itemId=20144366275&vendorItemId=87237662250&lptag=AF7397733
+20270101,13,sesame,참깨(국산),g,"더담은 국산 참깨, 200g, 1개",10980,200,g,Y,https://www.coupang.com/vp/products/6612790100?itemId=15001957708&vendorItemId=82224813578&lptag=AF7397733
+20270101,13,peanut,땅콩(국산),g,"유기샘 햇살 볶은땅콩, 200g, 1개",9660,200,g,Y,https://www.coupang.com/vp/products/7534824635?itemId=13934356102&vendorItemId=92835932712&lptag=AF7397733
+20270101,13,walnut,호두,g,"그린너트 호두, 400g, 1개",5900,400,g,Y,https://www.coupang.com/vp/products/7778922018?itemId=1136050&vendorItemId=3001107761&lptag=AF7397733
+20270101,13,almond,아몬드,g,"넛츠팜 생아몬드, 400g, 1개",12700,400,g,Y,https://www.coupang.com/vp/products/2392081?itemId=3533563&vendorItemId=3004157301&lptag=AF7397733
