@@ -1,205 +1,1105 @@
 {
- "date": "20261218",
+ "date": "20270101",
  "items": {
   "cabbage": {
-   "name": "국내산 배추 1개입(1.6kg 이상)",
-   "price": 2980,
+   "name": "국내산 배추, 1개입, 1개",
+   "price": 2950,
    "amount": 1.0,
    "kind": "포기",
    "q": "배추",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/2305469305?itemId=3979180714&vendorItemId=71891807056"
   },
   "radish": {
-   "name": "국내산 무 1개입(900g)",
+   "name": "국내산 무, 1개입, 1개",
    "price": 1580,
    "amount": 1.0,
    "kind": "개",
    "q": "무",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4618503633?itemId=5720086446&vendorItemId=73018834165"
   },
   "spinach": {
-   "name": "국내산 시금치 300g",
-   "price": 3900,
+   "name": "국내산 시금치, 300g, 1개",
+   "price": 3720,
    "amount": 300.0,
    "kind": "g",
    "q": "시금치",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6525861606?itemId=13505288432&vendorItemId=80759387680"
   },
   "lettuce": {
-   "name": "국내산 청상추 150g",
-   "price": 1780,
-   "amount": 150.0,
+   "name": "국내산 청상추, 400g, 1봉",
+   "price": 7480,
+   "amount": 400.0,
    "kind": "g",
    "q": "청상추",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/1547900023?itemId=20623713478&vendorItemId=87697840250"
   },
   "leek": {
-   "name": "흙대파 1kg",
-   "price": 2980,
+   "name": "흙대파, 1kg, 1개",
+   "price": 2900,
    "amount": 1000.0,
    "kind": "g",
    "q": "대파",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6528172171?itemId=5911958170&vendorItemId=73210037048"
   },
   "onion": {
-   "name": "국내산 양파 1.5kg",
-   "price": 3600,
-   "amount": 1500.0,
+   "name": "국내산 양파(소), 1kg, 1개",
+   "price": 2380,
+   "amount": 1000.0,
    "kind": "g",
    "q": "양파",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6734473196?itemId=15701115744&vendorItemId=82915645045"
   },
   "garlic": {
-   "name": "국내산 깐마늘 500g",
-   "price": 5990,
-   "amount": 500.0,
+   "name": "국내산 깐마늘, 1kg, 1개",
+   "price": 11120,
+   "amount": 1000.0,
    "kind": "g",
    "q": "깐마늘",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6610618007?itemId=3845019360&vendorItemId=71829825174"
   },
   "cucumber": {
-   "name": "국내산 백오이 5개입",
-   "price": 6980,
+   "name": "못생겨도 맛있는 백오이, 5개입, 1개, 500g",
+   "price": 5800,
    "amount": 5.0,
    "kind": "개",
    "q": "오이",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6640702737?itemId=15179344178&vendorItemId=82400627602"
   },
   "zucchini": {
-   "name": "국내산 애호박 1개입",
-   "price": 2930,
-   "amount": 1.0,
-   "kind": "개",
-   "q": "애호박",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
-  },
-  "tomato": {
-   "name": "곰곰 완숙 토마토 1kg",
-   "price": 4380,
-   "amount": 1000.0,
-   "kind": "g",
-   "q": "완숙 토마토",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
-  },
-  "pepper": {
-   "name": "국내산 풋고추 150g",
-   "price": 2990,
-   "amount": 150.0,
-   "kind": "g",
-   "q": "풋고추",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
-  },
-  "paprika": {
-   "name": "파프리카 혼합 2입",
-   "price": 2990,
+   "name": "못생겨도 맛있는 애호박 1입, 1개입, 2개, 200g",
+   "price": 5390,
    "amount": 2.0,
    "kind": "개",
+   "q": "애호박",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6640702742?itemId=19223907050&vendorItemId=86340590147"
+  },
+  "tomato": {
+   "name": "광식이 농장 완숙 토마토, 2kg, 1팩",
+   "price": 10980,
+   "amount": 2000.0,
+   "kind": "g",
+   "q": "완숙 토마토",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7217231257?itemId=11201163269&vendorItemId=78478873360"
+  },
+  "pepper": {
+   "name": "국내산 풋고추, 300g, 2개",
+   "price": 11600,
+   "amount": 600.0,
+   "kind": "g",
+   "q": "풋고추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4778058800?itemId=19584423049&vendorItemId=86691902135"
+  },
+  "paprika": {
+   "name": "파프리카 혼합 4입, 4개입, 1개",
+   "price": 5510,
+   "amount": 4.0,
+   "kind": "개",
    "q": "파프리카",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4792356812?itemId=11078643009&vendorItemId=78358079086"
   },
   "strawberry": {
-   "name": "설향 딸기 중과 500g",
-   "price": 8800,
+   "name": "설향 딸기 중과, 500g, 1개",
+   "price": 9900,
    "amount": 500.0,
    "kind": "g",
    "q": "설향 딸기",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8785655895?itemId=25820485069&vendorItemId=79852251776"
   },
   "tangerine": {
-   "name": "곰곰 GAP 당도선별 감귤 2kg",
-   "price": 7970,
-   "amount": 2000.0,
+   "name": "곰곰 당도선별 10brix 감귤, 1.5kg(로열과), 1개",
+   "price": 6790,
+   "amount": 1500.0,
    "kind": "g",
    "q": "감귤",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8174436562?itemId=22891010587&vendorItemId=89925580322"
   },
   "apple": {
-   "name": "부사 사과 1.5kg(6~7입)",
-   "price": 7810,
-   "amount": 6.5,
+   "name": "부사 사과, 1개, 1.5kg(소과, 8~10입)",
+   "price": 7850,
+   "amount": 9.0,
    "kind": "개",
    "q": "부사 사과",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8397584509?itemId=24273060371&vendorItemId=91289547063"
   },
   "potato": {
-   "name": "국내산 햇 감자 1kg",
-   "price": 3280,
-   "amount": 1000.0,
+   "name": "밀양 수미 감자(햇), 2kg, 1개",
+   "price": 5980,
+   "amount": 2000.0,
    "kind": "g",
    "q": "감자",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4612515526?itemId=5703840917&vendorItemId=73002632260"
   },
   "sweetpotato": {
-   "name": "무농약 햇 밤고구마 1kg",
-   "price": 7390,
-   "amount": 1000.0,
+   "name": "해남 꿀맛 밤고구마(대), 2kg, 1봉",
+   "price": 8990,
+   "amount": 2000.0,
    "kind": "g",
    "q": "밤고구마",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6056913578?itemId=11122190290&vendorItemId=78400873069"
   },
   "oyster": {
-   "name": "친환경 느타리버섯 400g",
-   "price": 2480,
-   "amount": 400.0,
+   "name": "국내산 참맛 느타리버섯, 800g, 1팩",
+   "price": 3980,
+   "amount": 800.0,
    "kind": "g",
    "q": "느타리버섯",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4665612643?itemId=5828276360&vendorItemId=73126630810"
   },
   "enoki": {
-   "name": "친환경 국내산 팽이버섯 150g",
-   "price": 720,
-   "amount": 150.0,
+   "name": "GAP 팽이버섯, 360g, 1개",
+   "price": 1080,
+   "amount": 360.0,
    "kind": "g",
    "q": "팽이버섯",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6258858430?itemId=12731402815&vendorItemId=79997956278"
   },
   "king": {
-   "name": "친환경 새송이버섯 400g",
-   "price": 1980,
-   "amount": 400.0,
+   "name": "못생겨도 맛있는 미니 새송이버섯, 500g, 1개",
+   "price": 2480,
+   "amount": 500.0,
    "kind": "g",
    "q": "새송이버섯",
-   "date": "20261218",
-   "time": "00",
-   "url": ""
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7608447401?itemId=20144366275&vendorItemId=87237662250"
+  },
+  "alb": {
+   "name": "국내산 알배기, 1개입, 1개",
+   "price": 1960,
+   "amount": 1.0,
+   "kind": "포기",
+   "q": "알배기배추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/2305469336?itemId=3979180772&vendorItemId=71891807634"
+  },
+  "napa2": {
+   "name": "국내산 얼갈이, 1kg, 1개",
+   "price": 5240,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "얼갈이배추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7077139340?itemId=17907671658&vendorItemId=86617102495"
+  },
+  "cabbage2": {
+   "name": "국내산 양배추, 1개입, 1개",
+   "price": 2850,
+   "amount": 1.0,
+   "kind": "포기",
+   "q": "양배추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4778232493?itemId=6106533654&vendorItemId=73402883858"
+  },
+  "yeolmu": {
+   "name": "국내산 열무, 500g, 2개",
+   "price": 5390,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "열무",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6518854833?itemId=20053920109&vendorItemId=87150074337"
+  },
+  "gat": {
+   "name": "국내산 돌산갓, 1kg, 1개",
+   "price": 4990,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "갓",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8416982808?itemId=24341413599&vendorItemId=91356905768"
+  },
+  "lettuce2": {
+   "name": "국내산 적상추, 300g, 1봉",
+   "price": 5680,
+   "amount": 300.0,
+   "kind": "g",
+   "q": "적상추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4618265931?itemId=20623713432&vendorItemId=87697840197"
+  },
+  "perilla": {
+   "name": "국내산 깻잎, 60g, 1팩",
+   "price": 3420,
+   "amount": 60.0,
+   "kind": "g",
+   "q": "깻잎",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7427249606?itemId=19282093504&vendorItemId=86397060224"
+  },
+  "minari": {
+   "name": "국내산 청도미나리, 200g, 1개",
+   "price": 4480,
+   "amount": 200.0,
+   "kind": "g",
+   "q": "미나리",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4792422670?itemId=6142331986&vendorItemId=73438575721"
+  },
+  "buchu": {
+   "name": "국내산 부추, 150g, 1봉",
+   "price": 2400,
+   "amount": 150.0,
+   "kind": "g",
+   "q": "부추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4760601434?itemId=19850971535&vendorItemId=86952167307"
+  },
+  "ginger": {
+   "name": "국내산 흙생강, 1kg, 1개",
+   "price": 10900,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "생강",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4882077922?itemId=6357828817&vendorItemId=73653107659"
+  },
+  "carrot": {
+   "name": "국내산 흙당근, 1kg, 1개",
+   "price": 3270,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "당근",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/1771785217?itemId=3016815201&vendorItemId=71004989271"
+  },
+  "cucumber2": {
+   "name": "국내산 취청오이, 3입, 1개",
+   "price": 10140,
+   "amount": 3.0,
+   "kind": "개",
+   "q": "취청오이",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6640702733?itemId=19221351237&vendorItemId=86337477476"
+  },
+  "eggplant": {
+   "name": "못생겨도 맛있는 가지, 5개입, 1개",
+   "price": 4740,
+   "amount": 5.0,
+   "kind": "개",
+   "q": "가지",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6653786138?itemId=15254919011&vendorItemId=82475585513"
+  },
+  "cheongyang": {
+   "name": "못생겨도 맛있는 청양고추, 300g, 1개",
+   "price": 4790,
+   "amount": 300.0,
+   "kind": "g",
+   "q": "청양고추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6639183562?itemId=15169319391&vendorItemId=82390667171"
+  },
+  "kkwari": {
+   "name": "국내산 꽈리고추, 150g, 3개",
+   "price": 11610,
+   "amount": 450.0,
+   "kind": "g",
+   "q": "꽈리고추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/2320455679?itemId=19223678455&vendorItemId=86340363918"
+  },
+  "oimat": {
+   "name": "못생겨도 맛있는 오이맛고추, 300g, 1개",
+   "price": 4990,
+   "amount": 300.0,
+   "kind": "g",
+   "q": "오이맛고추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6639183561?itemId=15169319390&vendorItemId=82390667175"
+  },
+  "redpepper": {
+   "name": "못생겨도 맛있는 홍고추, 100g, 3개",
+   "price": 6860,
+   "amount": 300.0,
+   "kind": "g",
+   "q": "붉은고추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7088725924?itemId=19223537114&vendorItemId=86340224450"
+  },
+  "pimang": {
+   "name": "못생겨도 맛있는 피망, 2개입, 2개, 100g",
+   "price": 9480,
+   "amount": 200.0,
+   "kind": "g",
+   "q": "피망",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6653956838?itemId=19224257201&vendorItemId=86340931479"
+  },
+  "broccoli": {
+   "name": "국내산 브로콜리, 2개입, 2개",
+   "price": 8120,
+   "amount": 4.0,
+   "kind": "개",
+   "q": "브로콜리",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4874444452?itemId=19223782469&vendorItemId=86340469271"
+  },
+  "drypepper": {
+   "name": "국내산 건고추, 40g, 4봉",
+   "price": 10120,
+   "amount": 160.0,
+   "kind": "g",
+   "q": "건고추",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/5387749976?itemId=19224384680&vendorItemId=86341056538"
+  },
+  "gochugaru": {
+   "name": "곰곰 국내산 고춧가루, 600g, 1개",
+   "price": 16510,
+   "amount": 600.0,
+   "kind": "g",
+   "q": "고춧가루",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/188717799?itemId=538933207&vendorItemId=4408475788"
+  },
+  "apple2": {
+   "name": "곰곰 시나노골드 못난이 사과, 1개, 1kg(소과, 5~6개입)",
+   "price": 4550,
+   "amount": 5.5,
+   "kind": "개",
+   "q": "시나노골드 사과",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9787084631?itemId=29303142357&vendorItemId=96218643286"
+  },
+  "pear": {
+   "name": "당도선별 신고배, 1.5kg(3입), 1팩",
+   "price": 7480,
+   "amount": 3.0,
+   "kind": "개",
+   "q": "배",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6108054195?itemId=11493471303&vendorItemId=78768747024"
+  },
+  "persimmon": {
+   "name": "유명산지 경남단감 소과 5입, 700g, 1개",
+   "price": 2750,
+   "amount": 5.0,
+   "kind": "개",
+   "q": "단감",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9210647745?itemId=27171771371&vendorItemId=94099797693"
+  },
+  "shine": {
+   "name": "모아바이오팜 당도선별 샤인머스캣, 1개, 1kg",
+   "price": 7680,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "샤인머스켓",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9010033984?itemId=26431145625&vendorItemId=93406926317"
+  },
+  "banana": {
+   "name": "(수입)돌 코리아 바나나, 1kg내외, 1개",
+   "price": 2780,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "바나나",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6398359177?itemId=591060021&vendorItemId=4547871436"
+  },
+  "pineapple": {
+   "name": "(수입)감숙왕 파인애플, 1개",
+   "price": 3690,
+   "amount": 1.0,
+   "kind": "개",
+   "q": "파인애플",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8558779590?itemId=24812223781&vendorItemId=91600805334"
+  },
+  "lemon": {
+   "name": "썬키스트 미국산 레몬, 350g, 1개",
+   "price": 2990,
+   "amount": 1.0,
+   "kind": "개",
+   "q": "레몬",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6398289615?itemId=590968019&vendorItemId=4547350726"
+  },
+  "mango": {
+   "name": "수플린 베트남산 께오 망고, 1개, 750g(2입)",
+   "price": 9250,
+   "amount": 2.0,
+   "kind": "개",
+   "q": "망고",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9203860383?itemId=27172841623&vendorItemId=94141064373"
+  },
+  "avocado": {
+   "name": "Dole 칠레산 아보카도, 1개, 200g",
+   "price": 2890,
+   "amount": 1.0,
+   "kind": "개",
+   "q": "아보카도",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9265082613?itemId=27416782655&vendorItemId=94382343481"
+  },
+  "blueberry": {
+   "name": "애드웰스 블루베리 (냉동), 1개, 1kg",
+   "price": 7850,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "냉동 블루베리",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9580807454?itemId=28598751440&vendorItemId=95542445310"
+  },
+  "watermelon": {
+   "name": "사계절 달콤아삭 수박, 1개, 3kg 이상",
+   "price": 18980,
+   "amount": 1.0,
+   "kind": "통",
+   "q": "수박",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9475113724?itemId=28205291412&vendorItemId=95304101558"
+  },
+  "melon": {
+   "name": "곰곰 머스크멜론, 1개, 1.6kg",
+   "price": 13800,
+   "amount": 1.0,
+   "kind": "개",
+   "q": "멜론",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6111223480?itemId=11500146640&vendorItemId=78775735995"
+  },
+  "rice": {
+   "name": "의성군농협 2026년산 햅쌀 바른고을 의성진쌀 백미 상등급, 10kg, 1개",
+   "price": 25980,
+   "amount": 10000.0,
+   "kind": "g",
+   "q": "쌀",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8238734773?itemId=23711550036&vendorItemId=90736511490"
+  },
+  "rice20": {
+   "name": "한음미가 햅쌀 혼합쌀, 20kg, 1개",
+   "price": 57800,
+   "amount": 20000.0,
+   "kind": "g",
+   "q": "쌀 20kg",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9445893291?itemId=28103443231&vendorItemId=95098702253"
+  },
+  "glutinous": {
+   "name": "미소담은 국내산 찹쌀, 2kg, 1개",
+   "price": 5980,
+   "amount": 2000.0,
+   "kind": "g",
+   "q": "찹쌀",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8224038912?itemId=23632596214&vendorItemId=90663146336"
+  },
+  "brownrice": {
+   "name": "곰곰 소중한 찰현미, 3kg, 1개",
+   "price": 9890,
+   "amount": 3000.0,
+   "kind": "g",
+   "q": "찰현미",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9702357096?itemId=29024634955&vendorItemId=95952236530"
+  },
+  "barley": {
+   "name": "농협 농협에서 만든 찰보리쌀, 3kg, 1개",
+   "price": 7980,
+   "amount": 3000.0,
+   "kind": "g",
+   "q": "찰보리쌀",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8803617373?itemId=25637275502&vendorItemId=92627327243"
+  },
+  "mixgrain": {
+   "name": "대구농산 국산 혼합 17곡, 2kg, 1개",
+   "price": 10800,
+   "amount": 2000.0,
+   "kind": "g",
+   "q": "혼합곡",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/1848953441?itemId=18799671534&vendorItemId=71130533211"
+  },
+  "bean": {
+   "name": "무주반딧불 국내산 굿잡 농협 백태, 800g, 1개",
+   "price": 6100,
+   "amount": 800.0,
+   "kind": "g",
+   "q": "흰콩",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9600054829?itemId=28658838671&vendorItemId=95601056175"
+  },
+  "redbean": {
+   "name": "이코에코 국내산 적두, 1kg, 1개",
+   "price": 11980,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "팥",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9816383264?itemId=29399720433&vendorItemId=96310571685"
+  },
+  "mungbean": {
+   "name": "무주반딧불 국내산 굿잡 농협 녹두, 500g, 1개",
+   "price": 9900,
+   "amount": 500.0,
+   "kind": "g",
+   "q": "녹두",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9600054731?itemId=28658838387&vendorItemId=95601055929"
+  },
+  "pork_belly": {
+   "name": "한돈 삼겹살 구이용 (냉장), 1kg, 1개",
+   "price": 22800,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "돼지 삼겹살",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4399008896?itemId=5222929033&vendorItemId=72532026516"
+  },
+  "pork_neck": {
+   "name": "한돈 목심 구이용 (냉장), 1kg, 1개",
+   "price": 21400,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "돼지 목심",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/4399008539?itemId=5222928336&vendorItemId=72532025847"
+  },
+  "pork_front": {
+   "name": "곰곰 한돈 앞다리살 수육용 (냉장), 1kg, 1팩",
+   "price": 15100,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "돼지 앞다리",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/1465326792?itemId=2520044798&vendorItemId=70512939979"
+  },
+  "pork_rib": {
+   "name": "곰곰 한돈 1등급 갈비찜용 (냉장), 1kg, 1팩",
+   "price": 16800,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "돼지 갈비",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/1519587018?itemId=19353911563&vendorItemId=86467090990"
+  },
+  "beef_sirloin": {
+   "name": "농협안심한우 숙성등심 1+등급 구이용 (냉장), 200g, 2개",
+   "price": 38780,
+   "amount": 400.0,
+   "kind": "g",
+   "q": "한우 등심(1+)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7073093428?itemId=19224501432&vendorItemId=86341168880"
+  },
+  "beef_tender": {
+   "name": "농협안심한우 안심 1+등급 구이용 (냉장), 200g, 2개",
+   "price": 54800,
+   "amount": 400.0,
+   "kind": "g",
+   "q": "한우 안심(1+)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7073094088?itemId=25240311161&vendorItemId=92236378150"
+  },
+  "beef_brisket": {
+   "name": "한우 양지 덩어리 1+등급 찜 / 국거리 / 장조림용 (냉장), 1개, 1kg",
+   "price": 59900,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "한우 양지(1+)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8955049296?itemId=26197913033&vendorItemId=93177183699"
+  },
+  "beef_round": {
+   "name": "육교시 한우 설도 1+등급 구이용 (냉장), 3개, 200g",
+   "price": 33910,
+   "amount": 600.0,
+   "kind": "g",
+   "q": "한우 설도(1+)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9200493322?itemId=27242353474&vendorItemId=94209314682"
+  },
+  "beef_rib": {
+   "name": "농협안심한우 생갈비 1+등급 (냉장), 2개, 450g",
+   "price": 127840,
+   "amount": 900.0,
+   "kind": "g",
+   "q": "한우 갈비(1+)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9512148487?itemId=28371192639&vendorItemId=95323548058"
+  },
+  "chicken": {
+   "name": "사조원 육계 11호 두마리 (냉장), 2.1kg, 1개",
+   "price": 12570,
+   "amount": 2100.0,
+   "kind": "g",
+   "q": "닭고기(생닭)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/5463332429?itemId=8369165420&vendorItemId=75656896292"
+  },
+  "egg30": {
+   "name": "농업회사법인(주)이도팜 안심 신선특란 1.8kg, 1개, 30구",
+   "price": 7980,
+   "amount": 30.0,
+   "kind": "구",
+   "q": "계란 30구",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9604034080?itemId=28670354738&vendorItemId=95612321062"
+  },
+  "egg10": {
+   "name": "곰곰 신선한 특란, 10구, 1개",
+   "price": 4340,
+   "amount": 10.0,
+   "kind": "구",
+   "q": "계란 10구",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7704535833?itemId=20636817799&vendorItemId=87710459878"
+  },
+  "milk": {
+   "name": "곰곰 신선한 1A 우유, 900ml, 2개",
+   "price": 3690,
+   "amount": 1800.0,
+   "kind": "ml",
+   "q": "흰우유",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/1232968322?itemId=2189623987&vendorItemId=70187605147"
+  },
+  "mackerel": {
+   "name": "해맑음 the 푸짐한 국내산 손질 완벽 자반 고등어 2미 (냉장), 1개, 480g",
+   "price": 9690,
+   "amount": 1.0,
+   "kind": "손",
+   "q": "고등어(염장)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9546290728?itemId=28479989770&vendorItemId=95430149140"
+  },
+  "mackerel2": {
+   "name": "해맑음 the 푸짐한 국내산 생물 고등어 조림용 (냉장), 1개, 350g",
+   "price": 8900,
+   "amount": 1.0,
+   "kind": "마리",
+   "q": "고등어(생물)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9711752622?itemId=29057634951&vendorItemId=95984180016"
+  },
+  "mackfillet": {
+   "name": "바다찬찬 국내산 우리바다 고등어살 (냉동), 1개, 1kg",
+   "price": 16400,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "고등어 필렛",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8472299142?itemId=24513973785&vendorItemId=91526847973"
+  },
+  "hairtail": {
+   "name": "해맑음 the 푸짐한 국내산 손질 갈치 (생물), 1개, 250g",
+   "price": 21900,
+   "amount": 1.0,
+   "kind": "마리",
+   "q": "갈치(생물)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9711752638?itemId=29057635004&vendorItemId=95984180110"
+  },
+  "hairtail2": {
+   "name": "제주어부 제주 손질 은갈치 특대 1마리(냉동), 300g, 1개",
+   "price": 12160,
+   "amount": 1.0,
+   "kind": "마리",
+   "q": "갈치(냉동)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7350670711?itemId=18914645393&vendorItemId=86041914300"
+  },
+  "gulbi": {
+   "name": "곰곰 국산 굴비 (냉동), 4미 280g, 1개",
+   "price": 9900,
+   "amount": 4.0,
+   "kind": "마리",
+   "q": "굴비",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/5925334064?itemId=9398879111&vendorItemId=76683884341"
+  },
+  "croaker": {
+   "name": "해슬로 국내산 참조기 (냉동), 280g(4마리), 1개",
+   "price": 8050,
+   "amount": 4.0,
+   "kind": "마리",
+   "q": "참조기(냉동)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8048368148?itemId=22564758101&vendorItemId=89606654500"
+  },
+  "buse": {
+   "name": "곰곰 천일염으로 간한 부세 (냉동), 330g, 1개",
+   "price": 10990,
+   "amount": 1.0,
+   "kind": "마리",
+   "q": "부세(수입)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6442152737?itemId=13949113791&vendorItemId=81198323601"
+  },
+  "pollock": {
+   "name": "사랑해어 한마리 그대로 얼린 절단 명태 (냉동), 750g, 1개",
+   "price": 8080,
+   "amount": 1.0,
+   "kind": "마리",
+   "q": "동태",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6971800269?itemId=17006780989&vendorItemId=84182632958"
+  },
+  "spanish": {
+   "name": "해맑음 the 푸짐한 국내산 생물 삼치 스테이크용 (냉장), 1개, 300g",
+   "price": 11900,
+   "amount": 1.0,
+   "kind": "마리",
+   "q": "삼치",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9711752633?itemId=29057634977&vendorItemId=95984180105"
+  },
+  "saury": {
+   "name": "오바다 원양산 꽁치 (냉동), 1개, 450g",
+   "price": 5500,
+   "amount": 5.0,
+   "kind": "마리",
+   "q": "꽁치(냉동)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9430387294?itemId=28037981984&vendorItemId=94994963204"
+  },
+  "squid": {
+   "name": "원양산 손질 오징어 중 3미 (냉장), 1개, 480g",
+   "price": 10480,
+   "amount": 3.0,
+   "kind": "마리",
+   "q": "오징어(생물)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9187302899?itemId=27104221747&vendorItemId=94072363775"
+  },
+  "squid2": {
+   "name": "비비수산 손질 간편한 오징어 (냉동), 1개, 480g",
+   "price": 9900,
+   "amount": 3.0,
+   "kind": "마리",
+   "q": "오징어(냉동)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9200663212?itemId=27165429093&vendorItemId=94133121035"
+  },
+  "drysquid": {
+   "name": "곰곰 국산 마른오징어, 1개, 100g(2마리)",
+   "price": 9990,
+   "amount": 2.0,
+   "kind": "마리",
+   "q": "마른오징어",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9710166496?itemId=29052139147&vendorItemId=95978901990"
+  },
+  "anchovy": {
+   "name": "완도건강해 고추장 조림용 중멸치 (냉동), 1개, 150g",
+   "price": 5690,
+   "amount": 150.0,
+   "kind": "g",
+   "q": "멸치(중멸)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9580730279?itemId=28598523929&vendorItemId=95542225657"
+  },
+  "gim": {
+   "name": "바다모아 단맛이 나는 무조미 두번 구운 곱창김 10매, 1개, 24g",
+   "price": 4360,
+   "amount": 10.0,
+   "kind": "장",
+   "q": "구운김",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8866321365?itemId=25858690793&vendorItemId=92931050677"
+  },
+  "gim2": {
+   "name": "멸치랑해초랑 국내산 구워먹는 무조미 최상급 특 햇 파래김 100장 160g 내외, 1개",
+   "price": 10000,
+   "amount": 100.0,
+   "kind": "장",
+   "q": "마른김",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9788466079?itemId=29306798795&vendorItemId=96346734324"
+  },
+  "seaweed": {
+   "name": "더국민 진도산 산모 미역, 140g, 1개",
+   "price": 6300,
+   "amount": 140.0,
+   "kind": "g",
+   "q": "마른미역",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7447729917?itemId=19381600618&vendorItemId=86494127946"
+  },
+  "kelp": {
+   "name": "무결점 해풍맞은 완도다시마, 100g, 1개",
+   "price": 3700,
+   "amount": 100.0,
+   "kind": "g",
+   "q": "다시마",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/322022462?itemId=18047096545&vendorItemId=85201288611"
+  },
+  "oyster_sea": {
+   "name": "위드프레쉬 통영 산지직송 생굴 (냉장), 1개, 800g",
+   "price": 15900,
+   "amount": 800.0,
+   "kind": "g",
+   "q": "굴",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9744275421?itemId=29168830679&vendorItemId=96090521161"
+  },
+  "mussel": {
+   "name": "위드프레쉬 국내산 산지직송 생물 홍합 (냉장), 1개, 1kg",
+   "price": 5190,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "홍합",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9684788447?itemId=28962140613&vendorItemId=95892249392"
+  },
+  "clam": {
+   "name": "곰곰 국산 참 바지락, 1kg, 1개",
+   "price": 10950,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "바지락",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8026212445?itemId=22432320315&vendorItemId=89476952512"
+  },
+  "cockle": {
+   "name": "아라보감 산지직송 생물 새꼬막 (냉장), 1개, 1kg",
+   "price": 7990,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "꼬막",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8490976994?itemId=24574927179&vendorItemId=91586836706"
+  },
+  "scallop": {
+   "name": "바다림 서해안 산지직송 생물 홍가리비 (냉장), 1kg, 1개",
+   "price": 6660,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "홍가리비",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7060987736?itemId=17507577100&vendorItemId=84674871543"
+  },
+  "abalone": {
+   "name": "아라보감 산지직송 완도전복 (냉장), 5마리 (320g내외), 1개",
+   "price": 11590,
+   "amount": 5.0,
+   "kind": "마리",
+   "q": "전복",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8144875519?itemId=23155080886&vendorItemId=90187900545"
+  },
+  "shrimp": {
+   "name": "흰다리 새우살 (냉동), 300g(특특대, 11~13마리), 1개",
+   "price": 9490,
+   "amount": 12.0,
+   "kind": "마리",
+   "q": "냉동 새우",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7063269003?itemId=17519620759&vendorItemId=84686774647"
+  },
+  "crab": {
+   "name": "절단꽃게 2L (냉동), 2개, 450g",
+   "price": 10810,
+   "amount": 900.0,
+   "kind": "g",
+   "q": "꽃게(냉동)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8247760864?itemId=23740682462&vendorItemId=90765291616"
+  },
+  "octopus": {
+   "name": "살맛나요 살아있는 상태 그대로 얼린 낙지 8미 (냉동), (8미)850g, 1팩",
+   "price": 13230,
+   "amount": 850.0,
+   "kind": "g",
+   "q": "낙지(냉동)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/1449222342?itemId=12310321887&vendorItemId=79580488584"
+  },
+  "saeujeot": {
+   "name": "한성젓갈 한성 새우젓, 500g, 1개",
+   "price": 6500,
+   "amount": 500.0,
+   "kind": "g",
+   "q": "새우젓",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8142868367?itemId=23141845502&vendorItemId=90174727126"
+  },
+  "fishsauce": {
+   "name": "청정원 대나무숙성 멸치액젓, 1kg, 1개",
+   "price": 4900,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "멸치액젓",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/9830239216?itemId=29443653003&vendorItemId=3000131261"
+  },
+  "salt": {
+   "name": "곰곰 천일염 굵은소금, 1kg, 1개",
+   "price": 3870,
+   "amount": 1000.0,
+   "kind": "g",
+   "q": "천일염",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/8123508863?itemId=23052553463&vendorItemId=90086216069"
+  },
+  "sesame": {
+   "name": "더담은 국산 참깨, 200g, 1개",
+   "price": 10980,
+   "amount": 200.0,
+   "kind": "g",
+   "q": "참깨(국산)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/6612790100?itemId=15001957708&vendorItemId=82224813578"
+  },
+  "peanut": {
+   "name": "유기샘 햇살 볶은땅콩, 200g, 1개",
+   "price": 9660,
+   "amount": 200.0,
+   "kind": "g",
+   "q": "땅콩(국산)",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7534824635?itemId=13934356102&vendorItemId=92835932712"
+  },
+  "walnut": {
+   "name": "그린너트 호두, 400g, 1개",
+   "price": 5900,
+   "amount": 400.0,
+   "kind": "g",
+   "q": "호두",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/7778922018?itemId=1136050&vendorItemId=3001107761"
+  },
+  "almond": {
+   "name": "넛츠팜 생아몬드, 400g, 1개",
+   "price": 12700,
+   "amount": 400.0,
+   "kind": "g",
+   "q": "아몬드",
+   "date": "20270101",
+   "time": "13",
+   "url": "https://www.coupang.com/vp/products/2392081?itemId=3533563&vendorItemId=3004157301"
   }
  }
 }
